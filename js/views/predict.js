@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Forecast Lab view (SPEC §5 item 8)
+/* Halden Nutrition · Voice of the Customer — Forecast Lab view (SPEC §5 item 8)
    Model cards, live re-fit sliders for the Holt-Winters volume model, residuals and fold coverage,
    anomaly timeline, emerging-issue table and the detector backtest against planted events.
    Everything replays at an "as of" date: only records received on or before that day feed the models.
@@ -657,7 +657,7 @@
     S.cards.forecast = ui().chartCard({
       id: 'lab-forecast', title: 'Daily volume: history, fit and forecast',
       question: 'How many contacts arrive over the next ' + S.horizon + ' days, and how wide is the honest range?',
-      formula: HW_FORMULA, n: fc ? fc.n : 0, height: 340, csvName: 'lnutra-voc-forecast-daily.csv',
+      formula: HW_FORMULA, n: fc ? fc.n : 0, height: 340, csvName: 'halden-voc-forecast-daily.csv',
       render: function (canvas) {
         var spec = forecastSpec();
         if (!spec || !VOC.charts || !VOC.charts.line) return null;
@@ -671,7 +671,7 @@
     var lower = h('div', { class: 'lab-forecast-lower' });
     S.cards.residual = ui().chartCard({
       id: 'lab-residuals', title: 'Residuals, last ' + SIGMA_WINDOW + ' days', question: 'Where did the fitted model miss, and by how much?',
-      formula: RESIDUAL_FORMULA, n: residuals().length, height: 260, csvName: 'lnutra-voc-forecast-residuals.csv',
+      formula: RESIDUAL_FORMULA, n: residuals().length, height: 260, csvName: 'halden-voc-forecast-residuals.csv',
       render: function (canvas) {
         var spec = residualSpec();
         if (!spec || !VOC.charts || !VOC.charts.diverging) return null;
@@ -775,7 +775,7 @@
     S.cards.anomaly = ui().chartCard({
       id: 'lab-anomalies', title: (share ? 'Negative share' : 'Volume') + ' vs expected, ' + (S.anomalyGran === 'day' ? 'daily' : 'weekly'),
       question: 'Which ' + (S.anomalyGran === 'day' ? 'days' : 'weeks') + ' depart from their own weekday-adjusted baseline?',
-      formula: ANOMALY_FORMULA, n: res.points.filter(function (p) { return isNum(p.z); }).length, height: 300, csvName: 'lnutra-voc-anomalies-' + S.anomalyMode + '-' + S.anomalyGran + '.csv',
+      formula: ANOMALY_FORMULA, n: res.points.filter(function (p) { return isNum(p.z); }).length, height: 300, csvName: 'halden-voc-anomalies-' + S.anomalyMode + '-' + S.anomalyGran + '.csv',
       render: function (canvas) {
         var spec = anomalySpec();
         if (!spec || !VOC.charts || !VOC.charts.line) return null;

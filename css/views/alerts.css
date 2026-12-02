@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Alerts view styles (supplements css/views.css; link after it in index.html) */
+/* Halden Nutrition · Voice of the Customer — Alerts view styles (supplements css/views.css; link after it in index.html) */
 
 [data-view="alerts"] .alerts-explain { margin: 0; }
 [data-view="alerts"] .section-title { display: flex; align-items: baseline; gap: var(--sp-2); margin-top: 0; }

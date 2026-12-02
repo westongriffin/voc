@@ -53,7 +53,7 @@
     var base = {
       id: 'r_' + String(i).padStart(6, '0'), schema_version: 1, received_at: o.at, channel: o.channel || 'email', sales_channel: o.sales_channel || 'dtc_web',
       from_name: 'Customer ' + i, from_email: 'customer' + i + '@example.com', subject: o.subject, text: o.text, language: o.language || 'en', has_attachment: false,
-      product: o.product || 'prolon_5day', product_variant: null, kit_component: o.kit_component || null, product_class: VOC.enums.productClass(o.product || 'prolon_5day'),
+      product: o.product || 'renewa_5day', product_variant: null, kit_component: o.kit_component || null, product_class: VOC.enums.productClass(o.product || 'renewa_5day'),
       category: o.category, subcategory: o.subcategory, secondary_categories: [], sentiment: o.sentiment, sentiment_min: o.sentiment,
       sentiment_label: o.language === 'other' ? 'unscored' : (o.sentiment > 0.15 ? 'positive' : o.sentiment < -0.15 ? 'negative' : 'neutral'),
       nps: o.nps === undefined ? null : o.nps, rating: null, csat: o.csat === undefined ? null : o.csat, urgency: o.urgency || 'P2', status: o.status || 'resolved',
@@ -63,7 +63,7 @@
       contraindication_flags: [], food_safety: !!o.food, lot_number: o.lot || null, order_id: o.order || null, hcp_code: null, claim_related: false, cancel_intent: !!o.cancel,
       restricted: !!o.restricted, customer_id: 'c_' + String(o.cust || i).padStart(16, '0'), segment: o.segment || 'first_time', region: 'US', thread_id: 't_' + i, is_first_contact: true,
       message_id: '<m' + i + '@example.com>', source: 'seed', is_noise: !!o.noise, noise_reason: o.noise || null, assignee: o.assignee || null, tags: [], notes: [],
-      classifier: { confidence: 0.8, rule_category: o.rule_category || o.category, rule_subcategory: o.subcategory, rule_product: o.product || 'prolon_5day', manual_override: false, needs_review: !!o.needs_review }
+      classifier: { confidence: 0.8, rule_category: o.rule_category || o.category, rule_subcategory: o.subcategory, rule_product: o.product || 'renewa_5day', manual_override: false, needs_review: !!o.needs_review }
     };
     return base;
   }
@@ -71,7 +71,7 @@
     rec(1, { at: '2026-07-02T14:00:00Z', category: 'praise', subcategory: 'results_praise', sentiment: 0.7, subject: 'Lost 6 lbs', text: 'Lost 6 lbs and felt energized on day 4. Delicious soups.', nps: 10 }),
     rec(2, { at: '2026-07-06T15:30:00Z', category: 'subscription_billing', subcategory: 'cancel_friction', sentiment: -0.6, subject: 'No cancellation link', text: 'There is no cancellation link anywhere. I want to cancel my subscription.', nps: 3, segment: 'subscriber', cancel: true }),
     rec(3, { at: '2026-07-10T20:10:00Z', category: 'shipping_fulfillment', subcategory: 'late', sentiment: -0.4, subject: 'Order still not arrived', text: 'My order #123456 is late and still not arrived after 9 days.', order: '#123456' }),
-    rec(4, { at: '2026-07-14T16:00:00Z', category: 'taste_quality', subcategory: 'soup_taste', sentiment: -0.3, subject: 'Astronaut food', text: 'The minestrone tastes like astronaut food, bland and salty.', product: 'prolon_nextgen', kit_component: 'soup_minestrone', rating: 2 }),
+    rec(4, { at: '2026-07-14T16:00:00Z', category: 'taste_quality', subcategory: 'soup_taste', sentiment: -0.3, subject: 'Astronaut food', text: 'The minestrone tastes like astronaut food, bland and salty.', product: 'renewa_nextgen', kit_component: 'soup_minestrone', rating: 2 }),
     rec(5, { at: '2026-07-18T13:00:00Z', category: 'usage_guidance', subcategory: 'coffee_exercise', sentiment: 0.05, subject: 'Coffee during the fast?', text: 'Can I drink black coffee and do light exercise during the 5 day?' }),
     rec(6, { at: '2026-07-22T17:45:00Z', category: 'side_effects', subcategory: 'headache', sentiment: -0.45, subject: 'Day 3 headache', text: 'Day 3 headache and hunger, is that normal?', ae: true, urgency: 'P1' }),
     rec(7, { at: '2026-07-26T11:00:00Z', category: 'price_value', subcategory: 'too_expensive', sentiment: -0.35, subject: '$40 a day', text: '$40 a day is not worth it for soup and crackers.', nps: 5 }),
@@ -79,11 +79,11 @@
     rec(9, { at: '2026-08-03T14:20:00Z', category: 'efficacy_results', subcategory: 'no_results', sentiment: -0.5, subject: 'No results', text: 'Finished the cycle and lost nothing. Disappointed.', nps: 4 }),
     rec(10, { at: '2026-08-07T18:00:00Z', category: 'hcp_practitioner', subcategory: 'bulk_order', sentiment: 0.1, subject: 'Bulk order for clinic', text: 'We would like to order 20 kits for our clinic with practitioner pricing.', segment: 'hcp', sales_channel: 'hcp', channel: 'hcp_portal' }),
     rec(11, { at: '2026-08-11T15:00:00Z', category: 'checkout_website', subcategory: 'promo_code', sentiment: -0.2, subject: 'Promo code not working', text: 'The promo code from the email does not apply at checkout.' }),
-    rec(12, { at: '2026-08-15T12:00:00Z', category: 'missing_damaged', subcategory: 'leaking', sentiment: -0.55, subject: 'L-Drink leaked', text: 'The L-Drink bottle leaked all over the box.', product: 'prolon_nextgen', kit_component: 'l_drink', urgency: 'P1' }),
-    rec(13, { at: '2026-08-19T19:00:00Z', category: 'praise', subcategory: 'nextgen_taste', sentiment: 0.65, subject: 'Next Gen tastes great', text: 'The Next Gen soups are delicious and easy.', product: 'prolon_nextgen', nps: 9 }),
+    rec(12, { at: '2026-08-15T12:00:00Z', category: 'missing_damaged', subcategory: 'leaking', sentiment: -0.55, subject: 'Halden Drink leaked', text: 'The Halden Drink bottle leaked all over the box.', product: 'renewa_nextgen', kit_component: 'halden_drink', urgency: 'P1' }),
+    rec(13, { at: '2026-08-19T19:00:00Z', category: 'praise', subcategory: 'nextgen_taste', sentiment: 0.65, subject: 'Next Gen tastes great', text: 'The Next Gen soups are delicious and easy.', product: 'renewa_nextgen', nps: 9 }),
     rec(14, { at: '2026-08-23T21:00:00Z', category: 'marketing_email', subcategory: 'too_many_emails', sentiment: -0.25, subject: 'Too many emails', text: 'Please stop emailing me twice a day.', urgency: 'P3' }),
     rec(15, { at: '2026-08-27T14:00:00Z', category: 'other_noise', subcategory: 'auto_reply', sentiment: 0, subject: 'Automatic reply: Out of office', text: 'I am out of the office until Monday.', noise: 'auto_reply', status: 'closed_noise', urgency: 'P3', frt: null }),
-    rec(16, { at: '2026-08-31T13:30:00Z', category: 'usage_guidance', subcategory: 'medications', sentiment: -0.1, subject: 'A1c and metformin question', text: 'My A1c came down; my doctor prescribed metformin, can I continue the program?', segment: 'lnh_patient', sales_channel: 'lnutra_health', product: 'lnutra_health', restricted: true }),
+    rec(16, { at: '2026-08-31T13:30:00Z', category: 'usage_guidance', subcategory: 'medications', sentiment: -0.1, subject: 'A1c and metformin question', text: 'My A1c came down; my doctor prescribed metformin, can I continue the program?', segment: 'lnh_patient', sales_channel: 'halden_health', product: 'halden_health', restricted: true }),
     rec(17, { at: '2026-09-02T15:00:00Z', category: 'subscription_billing', subcategory: 'duplicate_charge', sentiment: -0.7, subject: 'Charged twice', text: 'I was charged twice for one order. Refund please.', urgency: 'P1', status: 'open', frt: null, nps: 2, segment: 'subscriber', cust: 2 }),
     rec(18, { at: '2026-09-02T18:30:00Z', category: 'subscription_billing', subcategory: 'duplicate_charge', sentiment: -0.65, subject: 'Double charge on my card', text: 'Two charges for the same kit showed up on my card.', urgency: 'P1', status: 'open', frt: null }),
     rec(19, { at: '2026-09-03T02:00:00Z', category: 'subscription_billing', subcategory: 'duplicate_charge', sentiment: -0.6, subject: 'Charged twice again', text: 'Charged twice, second time this happens.', urgency: 'P1', status: 'pending', segment: 'subscriber' }),
@@ -91,12 +91,12 @@
     rec(21, { at: '2026-09-07T14:00:00Z', category: 'customer_service', subcategory: 'no_response', sentiment: -0.5, subject: 'No response in a week', text: 'I emailed a week ago and nobody answered.', status: 'open', frt: null, nps: 3 }),
     rec(22, { at: '2026-09-08T13:00:00Z', category: 'efficacy_results', subcategory: 'weight_loss', sentiment: 0.6, subject: 'Down 5 pounds', text: 'Down 5 pounds and sleeping better. Energy on day 4 was real.', nps: 10, csat: 5 }),
     rec(23, { at: '2026-09-09T20:00:00Z', category: 'shipping_fulfillment', subcategory: 'tracking', sentiment: -0.1, subject: 'Tracking not updating', text: 'Tracking has not updated in three days.', status: 'pending', language: 'en' }),
-    rec(24, { at: '2026-09-10T15:00:00Z', category: 'adverse_event', subcategory: 'fainting', sentiment: -0.8, subject: 'Fainted on day 2', text: 'I fainted on day 2 and went to the ER. Taking L-Pill as well.', product: 'l_pill', ae: true, serious: true, urgency: 'P0', status: 'escalated', escalated_to: 'quality_regulatory', frt: '2026-09-10T15:40:00Z' }),
-    rec(25, { at: '2026-09-11T14:00:00Z', category: 'taste_quality', subcategory: 'l_drink_taste', sentiment: -0.2, subject: 'L-Drink zu süß', text: 'Das L-Drink ist viel zu süß für mich.', language: 'other', product: 'prolon_5day', kit_component: 'l_drink' }),
+    rec(24, { at: '2026-09-10T15:00:00Z', category: 'adverse_event', subcategory: 'fainting', sentiment: -0.8, subject: 'Fainted on day 2', text: 'I fainted on day 2 and went to the ER. Taking Halden Daily as well.', product: 'halden_daily', ae: true, serious: true, urgency: 'P0', status: 'escalated', escalated_to: 'quality_regulatory', frt: '2026-09-10T15:40:00Z' }),
+    rec(25, { at: '2026-09-11T14:00:00Z', category: 'taste_quality', subcategory: 'halden_drink_taste', sentiment: -0.2, subject: 'Halden Drink zu süß', text: 'Das Halden Drink ist viel zu süß für mich.', language: 'other', product: 'renewa_5day', kit_component: 'halden_drink' }),
     rec(26, { at: '2026-09-12T18:00:00Z', category: 'praise', subcategory: 'convenience', sentiment: 0.5, subject: 'So convenient', text: 'Everything in one box, so convenient for travel.', nps: 8, status: 'resolved' }),
     rec(27, { at: '2026-09-13T15:00:00Z', category: 'side_effects', subcategory: 'nausea_gi', sentiment: -0.4, subject: 'Nausea on day 1', text: 'Some nausea on day 1, went away by day 2.', ae: true, urgency: 'P1', status: 'resolved', needs_review: true, rule_category: 'usage_guidance' }),
     rec(28, { at: '2026-09-14T14:00:00Z', category: 'subscription_billing', subcategory: 'unauthorized_signup', sentiment: -0.75, subject: 'Signed up without permission', text: 'I was signed up for a subscription without permission. Cancel it now.', urgency: 'P1', status: 'new', frt: null, cancel: true, nps: 1 }),
-    rec(29, { at: '2026-09-15T20:00:00Z', category: 'foreign_material_allergen', subcategory: 'hard_bits', sentiment: -0.7, subject: 'Hard bits in the minestrone quinoa', text: 'Found hard bits like nut shell in the minestrone quinoa soup. Lot NG-0426-B.', product: 'prolon_nextgen', kit_component: 'soup_minestrone_quinoa', food: true, urgency: 'P0', status: 'open', frt: null, lot: 'NG-0426-B' }),
+    rec(29, { at: '2026-09-15T20:00:00Z', category: 'foreign_material_allergen', subcategory: 'hard_bits', sentiment: -0.7, subject: 'Hard bits in the minestrone quinoa', text: 'Found hard bits like nut shell in the minestrone quinoa soup. Lot NG-0426-B.', product: 'renewa_nextgen', kit_component: 'soup_minestrone_quinoa', food: true, urgency: 'P0', status: 'open', frt: null, lot: 'NG-0426-B' }),
     rec(30, { at: '2026-09-16T13:00:00Z', category: 'praise', subcategory: 'general_praise', sentiment: 0.6, subject: 'Love it', text: 'Third cycle done, love the routine.', nps: 9, status: 'new', frt: null, segment: 'repeat', cust: 1 })
   ];
   var seed = {
@@ -105,7 +105,7 @@
     customers: [{ customer_id: 'c_0000000000000001', display_name: 'Customer 1', email: 'customer1@example.com', segment: 'repeat', sales_channel: 'dtc_web', region: 'US', first_seen: '2026-07-02T14:00:00Z', orders_12m: 3, ltv_usd: 600, subscriber: false, subscription_status: 'none', subscription_cadence_months: null, subscription_value_12m_usd: null, cancelled_at: null, cancel_reason: null, hcp_code: null, practice_id: null, restricted: false },
       { customer_id: 'c_0000000000000002', display_name: 'Customer 2', email: 'customer2@example.com', segment: 'subscriber', sales_channel: 'dtc_web', region: 'US', first_seen: '2026-07-06T15:30:00Z', orders_12m: 4, ltv_usd: 800, subscriber: true, subscription_status: 'active', subscription_cadence_months: 1, subscription_value_12m_usd: 2400, cancelled_at: null, cancel_reason: null, hcp_code: null, practice_id: null, restricted: false }],
     practices: [{ practice_id: 'p_1', name: 'Lakeview Wellness', type: 'physician', region: 'US' }],
-    orders_by_month: { _total: { '2026-07': 3100, '2026-08': 2900, '2026-09': 3000 }, prolon_5day: { '2026-07': 1200, '2026-08': 1100, '2026-09': 1150 } }
+    orders_by_month: { _total: { '2026-07': 3100, '2026-08': 2900, '2026-09': 3000 }, renewa_5day: { '2026-07': 1200, '2026-08': 1100, '2026-09': 1150 } }
   };
 
   /* ---- init ---- */
@@ -140,7 +140,7 @@
   assert(r29.regulatory_clock === 'rfr_24h' && r29.regulatory_deadline === '2026-09-16T20:00:00.000Z' && typeof r29.hours_remaining === 'number' && r29.hours_remaining < 0, 'food safety on conventional food gets a 24h RFR clock (already past)');
   assert(r1.regulatory_clock === 'none' && r1.regulatory_deadline === null && r1.hours_remaining === null, 'no clock on ordinary records');
   /* clock semantics: RFR covers conventional food and supplements (not programs); MedWatch is statutory only on a supplement */
-  assert(r24.regulatory_clock_basis === 'statutory' && r29.regulatory_clock_basis === 'statutory' && r1.regulatory_clock_basis === null, 'serious AE on L-Pill and RFR on a kit are statutory; ordinary records carry no basis');
+  assert(r24.regulatory_clock_basis === 'statutory' && r29.regulatory_clock_basis === 'statutory' && r1.regulatory_clock_basis === null, 'serious AE on Halden Daily and RFR on a kit are statutory; ordinary records carry no basis');
   var dNow = store.now();
   function clockOf(o) {
     var r = rec(90, Object.assign({ at: '2026-09-15T20:00:00Z', category: 'foreign_material_allergen', subcategory: 'hard_bits', sentiment: -0.7, subject: 'x', text: 'x' }, o));
@@ -148,13 +148,13 @@
     store.derive(r, dNow);
     return r;
   }
-  var fsPill = clockOf({ product: 'l_pill', food: true });
-  var fsProgram = clockOf({ product: 'guided_health', food: true });
-  var fsKit = clockOf({ product: 'fast_bar', food: true });
-  var aeKit = clockOf({ product: 'prolon_5day', ae: true, serious: true, category: 'adverse_event', subcategory: 'fainting' });
-  var aeProgram = clockOf({ product: 'guided_health', ae: true, serious: true, category: 'adverse_event', subcategory: 'fainting' });
-  assert(fsPill.regulatory_clock === 'rfr_24h' && fsPill.regulatory_clock_basis === 'statutory' && fsPill.regulatory_deadline === '2026-09-16T20:00:00.000Z', 'food safety on a supplement (L-Pill) gets the 24h RFR clock');
-  assert(fsKit.regulatory_clock === 'rfr_24h' && fsKit.regulatory_clock_basis === 'statutory', 'food safety on a conventional food (Fast Bar) gets the 24h RFR clock');
+  var fsPill = clockOf({ product: 'halden_daily', food: true });
+  var fsProgram = clockOf({ product: 'coached_health', food: true });
+  var fsKit = clockOf({ product: 'fuel_bar', food: true });
+  var aeKit = clockOf({ product: 'renewa_5day', ae: true, serious: true, category: 'adverse_event', subcategory: 'fainting' });
+  var aeProgram = clockOf({ product: 'coached_health', ae: true, serious: true, category: 'adverse_event', subcategory: 'fainting' });
+  assert(fsPill.regulatory_clock === 'rfr_24h' && fsPill.regulatory_clock_basis === 'statutory' && fsPill.regulatory_deadline === '2026-09-16T20:00:00.000Z', 'food safety on a supplement (Halden Daily) gets the 24h RFR clock');
+  assert(fsKit.regulatory_clock === 'rfr_24h' && fsKit.regulatory_clock_basis === 'statutory', 'food safety on a conventional food (Fuel Bar) gets the 24h RFR clock');
   assert(fsProgram.regulatory_clock === 'none' && fsProgram.regulatory_clock_basis === null && fsProgram.regulatory_deadline === null, 'food safety on a program carries no RFR clock');
   assert(aeKit.regulatory_clock === 'medwatch_15bd' && aeKit.regulatory_clock_basis === 'voluntary' && aeKit.regulatory_deadline === u.addBusinessDays('2026-09-15T20:00:00Z', 15), 'serious AE on a conventional-food kit keeps the 15-business-day clock, labeled voluntary');
   assert(aeProgram.regulatory_clock === 'medwatch_15bd' && aeProgram.regulatory_clock_basis === 'voluntary', 'serious AE on a program keeps the 15-business-day clock, labeled voluntary');
@@ -179,8 +179,8 @@
   assert(store.filtered().length === countIn('2026-09-01', '2026-09-10'), 'custom range inclusive');
   store.setFilters({ range: { preset: '90d' }, category: ['praise'] });
   assert(store.filtered().length === countIn('2026-06-19', '2026-09-16', function (r) { return r.category === 'praise'; }) && store.filtered().length > 0, 'category filter');
-  store.setFilters({ category: [], product: 'prolon_nextgen,l_pill' });
-  assert(store.filtered().every(function (r) { return r.product === 'prolon_nextgen' || r.product === 'l_pill'; }) && store.filtered().length === countIn('2026-06-19', '2026-09-16', function (r) { return r.product === 'prolon_nextgen' || r.product === 'l_pill'; }), 'product list filter accepts comma strings');
+  store.setFilters({ category: [], product: 'renewa_nextgen,halden_daily' });
+  assert(store.filtered().every(function (r) { return r.product === 'renewa_nextgen' || r.product === 'halden_daily'; }) && store.filtered().length === countIn('2026-06-19', '2026-09-16', function (r) { return r.product === 'renewa_nextgen' || r.product === 'halden_daily'; }), 'product list filter accepts comma strings');
   store.setFilters({ product: [], search: 'charged TWICE' });
   assert(store.filtered().length >= 2 && store.filtered().every(function (r) { return (r.subject + r.text).toLowerCase().indexOf('charged twice') >= 0; }), 'search is case-insensitive over subject/text');
   store.setFilters({ search: '#123456' });
@@ -313,9 +313,9 @@
   assert(store.addNote('r_000017', '   ').notes.length === 1, 'blank notes are ignored');
 
   /* ---- query round trip ---- */
-  store.setFilters({ range: { preset: 'custom', from: '2026-09-01', to: '2026-09-10' }, product: ['prolon_nextgen', 'l_pill'], search: 'hard bits', compare: 'none', flags: ['open'] });
+  store.setFilters({ range: { preset: 'custom', from: '2026-09-01', to: '2026-09-10' }, product: ['renewa_nextgen', 'halden_daily'], search: 'hard bits', compare: 'none', flags: ['open'] });
   var q = store.toQuery();
-  assert(q.indexOf('range=custom') === 0 && q.indexOf('from=2026-09-01') > 0 && q.indexOf('to=2026-09-10') > 0 && q.indexOf('product=prolon_nextgen,l_pill') > 0 && q.indexOf('search=hard%20bits') > 0 && q.indexOf('compare=none') > 0, 'toQuery format: ' + q);
+  assert(q.indexOf('range=custom') === 0 && q.indexOf('from=2026-09-01') > 0 && q.indexOf('to=2026-09-10') > 0 && q.indexOf('product=renewa_nextgen,halden_daily') > 0 && q.indexOf('search=hard%20bits') > 0 && q.indexOf('compare=none') > 0, 'toQuery format: ' + q);
   var snapshot = JSON.stringify(store.filters());
   store.resetFilters();
   assert(store.toQuery() === 'range=30d', 'default filters serialize to range=30d');
@@ -330,13 +330,13 @@
   store.addRecords([records[0], Object.assign({}, records[1], { id: 'x_dup_by_fingerprint' })], 'json').then(function (r) { addResult = r; });
   drain();
   assert(addResult && addResult.added === 0 && addResult.duplicates === 2, 'duplicates by id and by fingerprint are skipped');
-  var fresh = Object.assign({}, records[4], { id: 'im_fresh000000001', from_email: 'fresh@example.com', received_at: '2026-09-14T10:00:00Z', subject: 'Fresh question', text: 'Can I take L-Pill with coffee?' });
+  var fresh = Object.assign({}, records[4], { id: 'im_fresh000000001', from_email: 'fresh@example.com', received_at: '2026-09-14T10:00:00Z', subject: 'Fresh question', text: 'Can I take Halden Daily with coffee?' });
   store.addRecords([fresh], 'json').then(function (r) { addResult = r; });
   drain();
   assert(addResult.added === 1 && store.all().length === 30 && store.record('im_fresh000000001').source === 'json', 'a new Record is added (source json)');
   var raw = {
     message_id: '<raw1@example.com>', thread_id: null, in_reply_to: null, references: [], date: '2026-09-15T14:05:00Z', from_name: 'Raw Sender', from_email: 'raw@example.com',
-    to: ['support@l-nutra.com'], cc: [], subject: 'Order arrived late and box was crushed', text: 'My order #654321 arrived late and the box was crushed. Very disappointed.', html: null,
+    to: ['support@halden-nutrition.com'], cc: [], subject: 'Order arrived late and box was crushed', text: 'My order #654321 arrived late and the box was crushed. Very disappointed.', html: null,
     direction: 'inbound', attachments: [], headers: { auto_submitted: null, precedence: null, list_id: null, list_unsubscribe: null, content_type: 'text/plain', x_autoreply: null }, source: 'eml'
   };
   store.addRecords([raw], 'eml').then(function (r) { addResult = r; });
@@ -351,7 +351,7 @@
   store.addRecords([auto], 'eml').then(function (r) { addResult = r; });
   drain();
   assert(addResult.added === 1 && addResult.noise === 1 && store.all().length === 31 && store.allWithNoise().length === 33, 'auto-reply counted as noise and excluded from all()');
-  var reply = Object.assign({}, raw, { message_id: '<reply1@example.com>', in_reply_to: '<raw1@example.com>', references: ['<raw1@example.com>'], date: '2026-09-15T16:30:00Z', from_email: 'support@l-nutra.com', direction: 'outbound', subject: 'Re: Order arrived late', text: 'So sorry, replacement on the way.' });
+  var reply = Object.assign({}, raw, { message_id: '<reply1@example.com>', in_reply_to: '<raw1@example.com>', references: ['<raw1@example.com>'], date: '2026-09-15T16:30:00Z', from_email: 'support@halden-nutrition.com', direction: 'outbound', subject: 'Re: Order arrived late', text: 'So sorry, replacement on the way.' });
   store.addRecords([reply], 'eml').then(function (r) { addResult = r; });
   drain();
   assert(addResult.added === 0 && addResult.responses === 1 && Math.abs(store.record(rawRec.id).frt_hours - 2.4167) < 0.01 && store.record(rawRec.id).service_fields_source === 'sent_folder', 'outbound mail sets first_response_at on its thread');
@@ -383,12 +383,12 @@
 
   /* ---- orders ---- */
   assert(store.ordersInRange('2026-08-01', '2026-08-31') === 2900 && store.ordersInRange('2026-07-01', '2026-09-30') === 9000, 'ordersInRange whole months');
-  assert(store.ordersInRange('2026-08-01', '2026-08-31', 'prolon_5day') === 1100 && store.ordersInRange('2026-08-01', '2026-08-31', 'fast_bar') === null, 'ordersInRange per product / unknown product null');
+  assert(store.ordersInRange('2026-08-01', '2026-08-31', 'renewa_5day') === 1100 && store.ordersInRange('2026-08-01', '2026-08-31', 'fuel_bar') === null, 'ordersInRange per product / unknown product null');
   assert(store.ordersInRange('2026-06-15', '2026-07-15') === null && store.ordersInRange('2026-09-16', '2026-09-01') === null, 'missing month or inverted range → null');
   assert(store.ordersInRange('2026-09-01', '2026-09-15') === 1500, 'partial month prorated by days');
-  assert(Math.abs(store.ordersInRange('2026-08-01', '2026-08-01', 'prolon_5day') - 1100 / 31) < 1e-9 && Math.abs(store.ordersInRange('2026-08-30', '2026-09-02') - (2900 * 2 / 31 + 3000 * 2 / 30)) < 1e-9,
+  assert(Math.abs(store.ordersInRange('2026-08-01', '2026-08-01', 'renewa_5day') - 1100 / 31) < 1e-9 && Math.abs(store.ordersInRange('2026-08-30', '2026-09-02') - (2900 * 2 / 31 + 3000 * 2 / 30)) < 1e-9,
     'prorated totals are returned unrounded (single day 35.48, not 35; metrics round for display)');
-  assert(VOC.analytics && typeof VOC.analytics.ordersInRange === 'function' ? Math.abs(store.ordersInRange('2026-08-01', '2026-08-01', 'prolon_5day') - VOC.analytics.ordersInRange(store.orders(), '2026-08-01', '2026-08-01', 'prolon_5day')) < 1e-9 : true,
+  assert(VOC.analytics && typeof VOC.analytics.ordersInRange === 'function' ? Math.abs(store.ordersInRange('2026-08-01', '2026-08-01', 'renewa_5day') - VOC.analytics.ordersInRange(store.orders(), '2026-08-01', '2026-08-01', 'renewa_5day')) < 1e-9 : true,
     'store.ordersInRange agrees with analytics.ordersInRange for the same range');
   store.setOrders({ _total: { '2026-09': 100 } });
   assert(store.orders()._total['2026-09'] === 100 && store.ordersInRange('2026-08-01', '2026-08-31') === null, 'setOrders replaces the table');
@@ -409,13 +409,13 @@
   var countFiltered = function () { filteredDuringDrill += 1; };
   store.on('filtered', countFiltered);
   VOC.router = { navigate: function (name, opts) { nav = { name: name, opts: opts }; } };
-  store.drill({ view: 'inbox', filters: { product: ['fast_bar'], sentiment: ['negative'] } });
+  store.drill({ view: 'inbox', filters: { product: ['fuel_bar'], sentiment: ['negative'] } });
   store.off('filtered', countFiltered);
-  assert(nav && nav.name === 'inbox' && nav.opts.query.indexOf('product=fast_bar') > 0 && nav.opts.query.indexOf('sentiment=negative') > 0 && nav.opts.query.indexOf('range=30d') === 0,
+  assert(nav && nav.name === 'inbox' && nav.opts.query.indexOf('product=fuel_bar') > 0 && nav.opts.query.indexOf('sentiment=negative') > 0 && nav.opts.query.indexOf('range=30d') === 0,
     'with a router, drill navigates with the merged query: ' + (nav && nav.opts.query));
   assert(JSON.stringify(store.filters()) === beforeDrill && filteredDuringDrill === 0, 'drill with a router emits no "filtered" and leaves the origin filters unchanged');
   var arrived = store.fromQuery(nav.opts.query);
-  assert(arrived.product[0] === 'fast_bar' && arrived.sentiment[0] === 'negative' && arrived.range.preset === '30d', 'the drilled query round-trips through fromQuery on arrival');
+  assert(arrived.product[0] === 'fuel_bar' && arrived.sentiment[0] === 'negative' && arrived.range.preset === '30d', 'the drilled query round-trips through fromQuery on arrival');
   delete VOC.router;
   store.resetFilters();
 
@@ -425,7 +425,7 @@
   assert(cnt === 1, 'off() detaches a listener');
 
   /* ---- quoted-reply tails and signatures on stored text (cleanText / text_raw) ---- */
-  var quoted = 'Great product, lost 5 lbs.\n\nRegards,\nSophie Baker\n\nOn Wed, Sep 2, 2026 at 1:05 PM, L-Nutra Customer Care <care@prolonlife.com> wrote:\n> Hi Sophie, thanks for reaching out!\n> Best, Maya R.\n\nSent from my iPhone';
+  var quoted = 'Great product, lost 5 lbs.\n\nRegards,\nSophie Baker\n\nOn Wed, Sep 2, 2026 at 1:05 PM, Halden Nutrition Customer Care <care@renewa-kit.com> wrote:\n> Hi Sophie, thanks for reaching out!\n> Best, Maya R.\n\nSent from my iPhone';
   var plain = { id: 'r_plain', received_at: '2026-09-03T15:00:00Z', subject: 'Plain', text: 'No markers here at all.', category: 'praise', subcategory: 'general_praise', sentiment: 0.5, sentiment_label: 'positive', status: 'resolved' };
   var cleaned = store.cleanText({ text: quoted });
   if (VOC.classify && typeof VOC.classify.preprocess === 'function') {
@@ -463,14 +463,14 @@
   var ovRes = store.importOverlays([
     { id: 'r_000005', status: 'bogus', urgency: 'P1', category: 'nope', tags: ['vip'] },
     { id: 'r_000006', product: 'unicorn', serious_ae: 'yes' },
-    { id: 'r_000007', subcategory: 'late', product: 'fast_bar', recovered: 'maybe' }
+    { id: 'r_000007', subcategory: 'late', product: 'fuel_bar', recovered: 'maybe' }
   ], { actor: 'Restore' });
   assert(ovRes.applied === 2 && ovRes.skipped === 1 && ovRes.invalidFields === 5, 'importOverlays drops invalid enum/flag fields and counts them (applied ' + ovRes.applied + ', skipped ' + ovRes.skipped + ', invalid ' + ovRes.invalidFields + ')');
   assert(store.record('r_000005').urgency === 'P1' && store.record('r_000005').status === 'resolved' && store.record('r_000005').tags.indexOf('vip') >= 0, 'valid overlay fields still apply when a sibling field is invalid');
-  assert(store.record('r_000007').product === 'fast_bar' && store.record('r_000007').subcategory === 'late' && store.record('r_000007').recovered === null, 'known ids from VOC.enums pass; a non-boolean recovered is dropped');
-  store.setOrders({ _total: { '2026-09': 100, 'bad-month': 5 }, '__proto__': { '2026-09': 1 }, 'l_pill': { '2026-09': '12', '2026-10': 'x' }, 'bad key!': { '2026-09': 3 } });
+  assert(store.record('r_000007').product === 'fuel_bar' && store.record('r_000007').subcategory === 'late' && store.record('r_000007').recovered === null, 'known ids from VOC.enums pass; a non-boolean recovered is dropped');
+  store.setOrders({ _total: { '2026-09': 100, 'bad-month': 5 }, '__proto__': { '2026-09': 1 }, 'halden_daily': { '2026-09': '12', '2026-10': 'x' }, 'bad key!': { '2026-09': 3 } });
   var so = store.orders();
-  assert(so._total['2026-09'] === 100 && so._total['bad-month'] === undefined && so.l_pill['2026-09'] === 12 && so.l_pill['2026-10'] === undefined && !Object.prototype.hasOwnProperty.call(so, 'bad key!') && ({})['2026-09'] === undefined, 'setOrders runs importers.sanitizeOrders: bad months, keys and counts are dropped, no prototype pollution');
+  assert(so._total['2026-09'] === 100 && so._total['bad-month'] === undefined && so.halden_daily['2026-09'] === 12 && so.halden_daily['2026-10'] === undefined && !Object.prototype.hasOwnProperty.call(so, 'bad key!') && ({})['2026-09'] === undefined, 'setOrders runs importers.sanitizeOrders: bad months, keys and counts are dropped, no prototype pollution');
 
   /* ---- resetDemo ---- */
   var resetDone = false;

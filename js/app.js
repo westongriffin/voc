@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — application shell (SPEC §4.12, §5 common chrome)
+/* Halden Nutrition · Voice of the Customer — application shell (SPEC §4.12, §5 common chrome)
    boot(): theme → store.init → nav → filter bar → router → header widgets → keyboard.
    Every teammate call is guarded so the shell boots with modules missing (and says which). */
 (function () {
@@ -658,7 +658,7 @@
       state.currentName = name;
       if (view && typeof view.mount === 'function') safe('View ' + name, function () { view.mount(root, derived); });
       else if (ui() && ui().emptyState) ui().emptyState(root, { title: 'No views are registered', text: 'The view scripts did not load. Check the script tags in index.html.' });
-      document.title = (view && view.title ? view.title + ' · ' : '') + 'L-Nutra Voice of the Customer';
+      document.title = (view && view.title ? view.title + ' · ' : '') + 'Halden Nutrition Voice of the Customer';
       setActiveNav(name);
       window.scrollTo(0, 0);
     } else if (view && typeof view.update === 'function') {

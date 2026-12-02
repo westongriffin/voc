@@ -8,15 +8,15 @@ function eq(a, b, msg) { assert(a === b, msg + ' — got ' + JSON.stringify(a) +
 
 var SAMPLE_EML = `Return-Path: <marisol.vega@example.com>
 Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
-        by mx.l-nutra.com with ESMTPS id k7si1203482pfk.221.2026.09.14.08.22.05
-        for <support@l-nutra.com>;
+        by mx.halden-nutrition.com with ESMTPS id k7si1203482pfk.221.2026.09.14.08.22.05
+        for <support@halden-nutrition.com>;
         Mon, 14 Sep 2026 08:22:05 -0700 (PDT)
 Message-ID: <CAF7Qx5k2m9v0Zr1w@mail.example.com>
 Date: Mon, 14 Sep 2026 10:22:00 -0500
 From: Marisol Vega <marisol.vega@example.com>
-To: L-Nutra Support <support@l-nutra.com>
-Cc: <orders@l-nutra.com>
-Subject: Leaking L-Drink in my ProLon 5-Day kit - order #145233
+To: Halden Nutrition Support <support@halden-nutrition.com>
+Cc: <orders@halden-nutrition.com>
+Subject: Leaking Halden Drink in my Renewa 5-Day kit - order #145233
 MIME-Version: 1.0
 Content-Type: multipart/mixed; boundary="mixed-7f3a9c"
 
@@ -27,16 +27,16 @@ Content-Type: multipart/alternative; boundary="alt-2b91de"
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi L-Nutra team,
+Hi Halden Nutrition team,
 
-My ProLon 5-Day kit for order #145233 arrived yesterday and the Day 2 L-Dri=
-nk bottle had leaked all over the box. The glycerol drink soaked the kale c=
-rackers and the L-Bar wrapper, so I=E2=80=99m not comfortable using Day 2 a=
-t all. I=E2=80=99ve attached a photo of the box.
+My Renewa 5-Day kit for order #145233 arrived yesterday and the Day 2 Halde=
+n Drink bottle had leaked all over the box. The glycerol drink soaked the k=
+ale crackers and the Halden Bar wrapper, so I=E2=80=99m not comfortable usi=
+ng Day 2 at all. I=E2=80=99ve attached a photo of the box.
 
 I=E2=80=99m supposed to start the fast on Monday. Can you ship a replacemen=
-t L-Drink (or a full Day 2 box) before then? I=E2=80=99d hate to push the w=
-hole cycle back a week.
+t Halden Drink (or a full Day 2 box) before then? I=E2=80=99d hate to push =
+the whole cycle back a week.
 
 Thanks,
 Marisol
@@ -47,14 +47,14 @@ Content-Transfer-Encoding: quoted-printable
 
 <html><head><meta charset=3D"utf-8"><style>p { font-family: Helvetica; }</s=
 tyle></head>
-<body><div dir=3D"ltr"><p>Hi L-Nutra team,</p>
-<p>My ProLon 5-Day kit for order <b>#145233</b> arrived yesterday and the D=
-ay 2 L-Drink bottle had leaked all over the box. The glycerol drink soaked =
-the kale crackers and the L-Bar wrapper, so I=E2=80=99m not comfortable usi=
-ng Day 2 at all. I=E2=80=99ve attached a photo of the box.</p>
+<body><div dir=3D"ltr"><p>Hi Halden Nutrition team,</p>
+<p>My Renewa 5-Day kit for order <b>#145233</b> arrived yesterday and the D=
+ay 2 Halden Drink bottle had leaked all over the box. The glycerol drink so=
+aked the kale crackers and the Halden Bar wrapper, so I=E2=80=99m not comfo=
+rtable using Day 2 at all. I=E2=80=99ve attached a photo of the box.</p>
 <p>I=E2=80=99m supposed to start the fast on Monday. Can you ship a replace=
-ment L-Drink (or a full Day 2 box) before then? I=E2=80=99d hate to push th=
-e whole cycle back a week.</p>
+ment Halden Drink (or a full Day 2 box) before then? I=E2=80=99d hate to pu=
+sh the whole cycle back a week.</p>
 <p>Thanks,<br>Marisol</p></div></body></html>
 
 --alt-2b91de--
@@ -69,36 +69,36 @@ AAAAAAAAAAAAAAn/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAA/ACqf/9k=
 --mixed-7f3a9c--
 `;
 var SAMPLE_RFC2047 = `Message-ID: <20260908T161230.4471@mail.example.net>
-In-Reply-To: <support-88213@l-nutra.com>
-References: <support-88213@l-nutra.com>
+In-Reply-To: <support-88213@halden-nutrition.com>
+References: <support-88213@halden-nutrition.com>
 Date: Tue, 8 Sep 2026 16:12:30 +0200
 From: =?iso-8859-1?Q?Ren=E9e_Dubois?= <renee.dubois@example.net>
-To: support@l-nutra.com
+To: support@halden-nutrition.com
 Subject: =?utf-8?B?UmU6IE9yZGVyICMxNDY4MDIg4oCUIA==?=
- =?utf-8?B?RmFzdCBCYXIgY2Fmw6kgbW9jaGEgdGFzdGVzIHN0YWxl?=
+ =?utf-8?B?RnVlbCBCYXIgY2Fmw6kgbW9jaGEgdGFzdGVzIHN0YWxl?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: base64
 
 SGVsbG8sCgpUaGFua3MgZm9yIHRoZSBxdWljayByZXBseS4gSSBvcGVuZWQgdGhlIHNlY29uZCBi
-b3ggb2YgRmFzdCBCYXIgY2Fmw6kgbW9jaGEgZnJvbSBvcmRlciAjMTQ2ODAyIGFuZCB0aG9zZSBi
+b3ggb2YgRnVlbCBCYXIgY2Fmw6kgbW9jaGEgZnJvbSBvcmRlciAjMTQ2ODAyIGFuZCB0aG9zZSBi
 YXJzIHRhc3RlIHN0YWxlIHRvbyDigJQgZHJ5IGFuZCBjaGFsa3ksIG5vdGhpbmcgbGlrZSB0aGUg
 Zmlyc3QgYm94IEkgYm91Z2h0IGluIEp1bHkuIFRoZSBiZXN0LWJ5IGRhdGUgb24gdGhlIGJveCBp
 cyAwMy8yMDI3LCBsb3QgRkItMDcyNi1DLCBzbyBJIGRvbid0IHRoaW5rIGl0J3MgZXhwaXJlZC4K
 CkNvdWxkIHlvdSBzd2FwIHRoaXMgYm94IGZvciB0aGUgbnV0LWJ1dHRlciBmbGF2b3IgaW5zdGVh
 ZD8gSSdkIHJhdGhlciBub3QgZ2V0IGFub3RoZXIgbW9jaGEgYm94LgoKQmVzdCwKUmVuw6llCgpP
-biBUdWUsIDggU2VwIDIwMjYgYXQgMDk6NDEsIEwtTnV0cmEgU3VwcG9ydCA8c3VwcG9ydEBsLW51
-dHJhLmNvbT4gd3JvdGU6Cj4gSGkgUmVuw6llLCBzb3JyeSB0byBoZWFyIGFib3V0IHRoZSBiYXJz
-LiBDb3VsZCB5b3Ugc2VuZCB1cyB0aGUgbG90IG51bWJlcgo+IHByaW50ZWQgb24gdGhlIGJvdHRv
-bSBvZiB0aGUgYm94IHNvIHdlIGNhbiBsb29rIGludG8gaXQ/Cj4KPiBNYXlhIFIuCj4gTC1OdXRy
-YSBDdXN0b21lciBDYXJlCg==
+biBUdWUsIDggU2VwIDIwMjYgYXQgMDk6NDEsIEhhbGRlbiBOdXRyaXRpb24gU3VwcG9ydCA8c3Vw
+cG9ydEBoYWxkZW4tbnV0cml0aW9uLmNvbT4gd3JvdGU6Cj4gSGkgUmVuw6llLCBzb3JyeSB0byBo
+ZWFyIGFib3V0IHRoZSBiYXJzLiBDb3VsZCB5b3Ugc2VuZCB1cyB0aGUgbG90IG51bWJlcgo+IHBy
+aW50ZWQgb24gdGhlIGJvdHRvbSBvZiB0aGUgYm94IHNvIHdlIGNhbiBsb29rIGludG8gaXQ/Cj4K
+PiBNYXlhIFIuCj4gSGFsZGVuIE51dHJpdGlvbiBDdXN0b21lciBDYXJlCg==
 `;
 var SAMPLE_MBOX = `From alvin.torres@example.com Tue Sep 15 09:12:44 2026
 Return-Path: <alvin.torres@example.com>
 Message-ID: <7e2d1c0a-4b6f-4e2b-9c3d-0f1a2b3c4d5e@example.com>
 Date: Tue, 15 Sep 2026 09:12:44 -0500
 From: Alvin Torres <alvin.torres@example.com>
-To: support@l-nutra.com
+To: support@halden-nutrition.com
 Subject: Charged twice for my subscription - order #147901
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -106,7 +106,7 @@ Content-Transfer-Encoding: 8bit
 
 Hello,
 
-I was charged twice for my ProLon subscription on September 14 — two charges of $199 show on my card for the same order #147901. I only wanted one kit. Please refund the duplicate charge.
+I was charged twice for my Renewa subscription on September 14 — two charges of $199 show on my card for the same order #147901. I only wanted one kit. Please refund the duplicate charge.
 
 >From my perspective, one charge a month is plenty. Can you also confirm my next renewal date so this doesn't happen again?
 
@@ -120,8 +120,8 @@ From noreply@example-corp.com Tue Sep 15 09:13:02 2026
 Message-ID: <auto-20260915-091302@example-corp.com>
 Date: Tue, 15 Sep 2026 09:13:02 -0500
 From: Dana Whitfield <dana.whitfield@example-corp.com>
-To: support@l-nutra.com
-Subject: Automatic reply: Your L-Nutra order update
+To: support@halden-nutrition.com
+Subject: Automatic reply: Your Halden Nutrition order update
 Auto-Submitted: auto-replied
 Precedence: bulk
 X-Autoreply: yes
@@ -137,7 +137,7 @@ From k.brandt@example.de Wed Sep 16 14:05:19 2026
 Message-ID: <a1b2c3d4e5f6@mail.example.de>
 Date: Wed, 16 Sep 2026 21:05:19 +0200
 From: Katrin Brandt <k.brandt@example.de>
-To: support@l-nutra.com
+To: support@halden-nutrition.com
 Subject: =?iso-8859-1?Q?R=FCckfrage_zu_meiner_Bestellung_=23147655?=
 MIME-Version: 1.0
 Content-Type: text/plain; charset="iso-8859-1"
@@ -145,7 +145,7 @@ Content-Transfer-Encoding: quoted-printable
 
 Guten Tag,
 
-ich habe am 10. September ein ProLon 5-Tage-Kit bestellt (Bestellung #14765=
+ich habe am 10. September ein Renewa 5-Tage-Kit bestellt (Bestellung #14765=
 5) und bis heute keine Versandbest=E4tigung erhalten. K=F6nnen Sie mir bitt=
 e sagen, wann das Paket ankommt? Ich m=F6chte n=E4chste Woche starten.
 
@@ -159,76 +159,76 @@ HD-30418,Where is my order?,"Order #146233 shipped on 8/28 and the FedEx trackin
 HD-30425,Next Gen minestrone soup - hard bits,"I found small hard bits in the Next Gen minestrone quinoa soup on day 3.
 They felt like shell fragments. Lot NG-0826-A. I did not swallow them but I am worried.",priya.nair@example.com,Priya Nair,2026-09-04 19:45:00,escalated,Priya S.,2026-09-04 20:10:00,,quality|food-safety
 HD-30437,"Loved the 5-day, lost 6 lbs",Just finished my second cycle of the 5-Day and lost 6 lbs. Energy on day 4 was amazing. Thank you!,kyle.brennan@example.com,Kyle Brennan,2026-09-05 07:30:00,closed,Maya R.,2026-09-05 09:12:00,2026-09-05 09:12:00,praise
-HD-30442,Cancel my subscription,I want to cancel my ProLon subscription before the next shipment. There is no cancellation link in my account and the chatbot keeps looping.,amara.diallo@example.com,Amara Diallo,2026-09-06 13:20:00,pending,Devon K.,2026-09-06 15:48:00,,subscription|cancel
-HD-30450,Fast Bar tastes stale,The nut-butter Fast Bars from my last box are dry and taste stale. Best-by is 02/2027 so they are not expired.,tom.eriksen@example.com,Tom Eriksen,2026-09-07 11:11:00,solved,Jordan T.,2026-09-07 14:02:00,2026-09-08 10:00:00,taste
+HD-30442,Cancel my subscription,I want to cancel my Renewa subscription before the next shipment. There is no cancellation link in my account and the chatbot keeps looping.,amara.diallo@example.com,Amara Diallo,2026-09-06 13:20:00,pending,Devon K.,2026-09-06 15:48:00,,subscription|cancel
+HD-30450,Fuel Bar tastes stale,The nut-butter Fuel Bars from my last box are dry and taste stale. Best-by is 02/2027 so they are not expired.,tom.eriksen@example.com,Tom Eriksen,2026-09-07 11:11:00,solved,Jordan T.,2026-09-07 14:02:00,2026-09-08 10:00:00,taste
 HD-30461,Headache on day 3 - normal?,I am on day 3 of the fast and have a dull headache and feel a bit lightheaded. Is this normal? Can I have black coffee?,mei.chen@example.com,Mei Chen,2026-09-08 09:55:00,solved,Priya S.,2026-09-08 10:20:00,2026-09-08 16:30:00,side-effects|guidance
 HD-30470,Promo code not applied,I entered WELCOME15 at checkout on mobile and the discount never applied. Order #146512 charged full price.,sara.lindqvist@example.com,Sara Lindqvist,2026-09-09 16:40:00,open,,,,checkout|promo
 HD-30478,Practitioner account bulk order,"Hi, I run a chiropractic practice and would like to set up a practitioner account for bulk kits. My HCP code is PP-20931. Who do I speak to?",dr.ramos@example-clinic.com,Dr. Elena Ramos,2026-09-10 08:05:00,open,Jordan T.,2026-09-10 11:15:00,,hcp
-HD-30485,Missing L-Drink in Day 4 box,My kit arrived without the Day 4 L-Drink. Order #146601. Everything else is there.,noah.patel@example.com,Noah Patel,2026-09-11 18:22:00,solved,Maya R.,2026-09-12 08:40:00,2026-09-12 12:05:00,missing-item
+HD-30485,Missing Halden Drink in Day 4 box,My kit arrived without the Day 4 Halden Drink. Order #146601. Everything else is there.,noah.patel@example.com,Noah Patel,2026-09-11 18:22:00,solved,Maya R.,2026-09-12 08:40:00,2026-09-12 12:05:00,missing-item
 HD-30493,Too expensive for what you get,$199 for five days of soup and a few bars is a lot. $40 a day. Any bundle discount for buying three kits?,grace.mbeki@example.com,Grace Mbeki,2026-09-13 12:00:00,solved,Devon K.,2026-09-13 13:30:00,2026-09-13 13:31:00,price
-HD-30501,Fainted on day 2 - taking metformin,My husband fainted on day 2 of the ProLon fast. He takes metformin for type 2 diabetes. We went to the ER and his blood sugar had crashed. He is home now but we are shaken.,carol.hughes@example.com,Carol Hughes,2026-09-15 21:30:00,escalated,Priya S.,2026-09-15 21:41:00,,adverse-event|urgent
+HD-30501,Fainted on day 2 - taking metformin,My husband fainted on day 2 of the Renewa fast. He takes metformin for type 2 diabetes. We went to the ER and his blood sugar had crashed. He is home now but we are shaken.,carol.hughes@example.com,Carol Hughes,2026-09-15 21:30:00,escalated,Priya S.,2026-09-15 21:41:00,,adverse-event|urgent
 `;
 var SAMPLE_ORDERS = `month,product,orders
-2025-09,ProLon 5-Day,1204
-2025-09,ProLon Next Gen,541
-2025-09,Fast Bar,297
-2025-09,L-Pill,131
-2025-10,ProLon 5-Day,877
-2025-10,ProLon Next Gen,391
-2025-10,Fast Bar,205
-2025-10,L-Pill,94
-2025-11,ProLon 5-Day,1303
-2025-11,ProLon Next Gen,621
-2025-11,Fast Bar,331
-2025-11,L-Pill,135
-2025-12,ProLon 5-Day,1055
-2025-12,ProLon Next Gen,509
-2025-12,Fast Bar,271
-2025-12,L-Pill,119
-2026-01,ProLon 5-Day,1433
-2026-01,ProLon Next Gen,698
-2026-01,Fast Bar,340
-2026-01,L-Pill,166
-2026-02,ProLon 5-Day,1079
-2026-02,ProLon Next Gen,446
-2026-02,Fast Bar,256
-2026-02,L-Pill,115
-2026-03,ProLon 5-Day,902
-2026-03,ProLon Next Gen,380
-2026-03,Fast Bar,226
-2026-03,L-Pill,96
-2026-04,ProLon 5-Day,866
-2026-04,ProLon Next Gen,418
-2026-04,Fast Bar,217
-2026-04,L-Pill,92
-2026-05,ProLon 5-Day,870
-2026-05,ProLon Next Gen,402
-2026-05,Fast Bar,206
-2026-05,L-Pill,94
-2026-06,ProLon 5-Day,875
-2026-06,ProLon Next Gen,395
-2026-06,Fast Bar,209
-2026-06,L-Pill,91
-2026-07,ProLon 5-Day,902
-2026-07,ProLon Next Gen,384
-2026-07,Fast Bar,226
-2026-07,L-Pill,90
-2026-08,ProLon 5-Day,878
-2026-08,ProLon Next Gen,407
-2026-08,Fast Bar,212
-2026-08,L-Pill,101
-2026-09,ProLon 5-Day,1214
-2026-09,ProLon Next Gen,517
-2026-09,Fast Bar,275
-2026-09,L-Pill,119
+2025-09,Renewa 5-Day,1204
+2025-09,Renewa Next Gen,541
+2025-09,Fuel Bar,297
+2025-09,Halden Daily,131
+2025-10,Renewa 5-Day,877
+2025-10,Renewa Next Gen,391
+2025-10,Fuel Bar,205
+2025-10,Halden Daily,94
+2025-11,Renewa 5-Day,1303
+2025-11,Renewa Next Gen,621
+2025-11,Fuel Bar,331
+2025-11,Halden Daily,135
+2025-12,Renewa 5-Day,1055
+2025-12,Renewa Next Gen,509
+2025-12,Fuel Bar,271
+2025-12,Halden Daily,119
+2026-01,Renewa 5-Day,1433
+2026-01,Renewa Next Gen,698
+2026-01,Fuel Bar,340
+2026-01,Halden Daily,166
+2026-02,Renewa 5-Day,1079
+2026-02,Renewa Next Gen,446
+2026-02,Fuel Bar,256
+2026-02,Halden Daily,115
+2026-03,Renewa 5-Day,902
+2026-03,Renewa Next Gen,380
+2026-03,Fuel Bar,226
+2026-03,Halden Daily,96
+2026-04,Renewa 5-Day,866
+2026-04,Renewa Next Gen,418
+2026-04,Fuel Bar,217
+2026-04,Halden Daily,92
+2026-05,Renewa 5-Day,870
+2026-05,Renewa Next Gen,402
+2026-05,Fuel Bar,206
+2026-05,Halden Daily,94
+2026-06,Renewa 5-Day,875
+2026-06,Renewa Next Gen,395
+2026-06,Fuel Bar,209
+2026-06,Halden Daily,91
+2026-07,Renewa 5-Day,902
+2026-07,Renewa Next Gen,384
+2026-07,Fuel Bar,226
+2026-07,Halden Daily,90
+2026-08,Renewa 5-Day,878
+2026-08,Renewa Next Gen,407
+2026-08,Fuel Bar,212
+2026-08,Halden Daily,101
+2026-09,Renewa 5-Day,1214
+2026-09,Renewa Next Gen,517
+2026-09,Fuel Bar,275
+2026-09,Halden Daily,119
 `;
 
 /* ------------------------------------------------------------ sample.eml */
 var p = VOC.mime.parse(SAMPLE_EML);
 eq(p.contentType, 'multipart/mixed', 'eml: top-level content type');
-eq(p.headers.subject, 'Leaking L-Drink in my ProLon 5-Day kit - order #145233', 'eml: subject');
-assert(/for <support@l-nutra\.com>; Mon, 14 Sep 2026/.test(p.headers.received), 'eml: folded Received header unfolded');
-assert(p.text.indexOf('L-Drink bottle had leaked all over the box') >= 0, 'eml: quoted-printable text part decoded');
+eq(p.headers.subject, 'Leaking Halden Drink in my Renewa 5-Day kit - order #145233', 'eml: subject');
+assert(/for <support@halden-nutrition\.com>; Mon, 14 Sep 2026/.test(p.headers.received), 'eml: folded Received header unfolded');
+assert(p.text.indexOf('Halden Drink bottle had leaked all over the box') >= 0, 'eml: quoted-printable text part decoded');
 assert(p.text.indexOf('I’m not comfortable') >= 0, 'eml: QP UTF-8 multi-byte sequence (curly apostrophe) decoded');
 assert(p.text.indexOf('<p>') < 0 && p.text.indexOf('<html') < 0, 'eml: text/plain preferred over text/html');
 assert(p.html !== null && p.html.indexOf('<b>#145233</b>') >= 0, 'eml: html alternative kept');
@@ -242,8 +242,8 @@ var raw = VOC.mime.toRawEmail(p, 'eml');
 eq(raw.date, '2026-09-14T15:22:00Z', 'eml: Date -0500 → ISO UTC');
 eq(raw.from_name, 'Marisol Vega', 'eml: from name');
 eq(raw.from_email, 'marisol.vega@example.com', 'eml: from email');
-eq(raw.to[0], 'support@l-nutra.com', 'eml: to');
-eq(raw.cc[0], 'orders@l-nutra.com', 'eml: cc (bare angle address)');
+eq(raw.to[0], 'support@halden-nutrition.com', 'eml: to');
+eq(raw.cc[0], 'orders@halden-nutrition.com', 'eml: cc (bare angle address)');
 eq(raw.message_id, 'CAF7Qx5k2m9v0Zr1w@mail.example.com', 'eml: message id without angle brackets');
 eq(raw.thread_id, raw.message_id, 'eml: thread id falls back to message id');
 eq(raw.direction, 'inbound', 'eml: direction');
@@ -262,13 +262,13 @@ eq(e1.subject, raw.subject, 'importers.parseEmlText matches mime.toRawEmail');
 
 /* ------------------------------------------- sample-quoted-rfc2047.eml */
 var q = VOC.importers.parseEmlText(SAMPLE_RFC2047);
-eq(q.subject, 'Re: Order #146802 — Fast Bar café mocha tastes stale', 'rfc2047: two B-encoded utf-8 words on a folded line → em dash + accent, no stray space');
+eq(q.subject, 'Re: Order #146802 — Fuel Bar café mocha tastes stale', 'rfc2047: two B-encoded utf-8 words on a folded line → em dash + accent, no stray space');
 eq(q.from_name, 'Renée Dubois', 'rfc2047: Q-encoded iso-8859-1 display name');
 eq(q.from_email, 'renee.dubois@example.net', 'rfc2047: from email');
 assert(q.text.indexOf('those bars taste stale too — dry and chalky') >= 0, 'rfc2047: base64 utf-8 body decoded');
 assert(/^On Tue, 8 Sep 2026 at 09:41, .* wrote:$/m.test(q.text) && /^> Hi Renée/m.test(q.text), 'rfc2047: quoted tail left intact for classify.preprocess');
-eq(q.in_reply_to, 'support-88213@l-nutra.com', 'rfc2047: in-reply-to');
-eq(q.thread_id, 'support-88213@l-nutra.com', 'rfc2047: thread id from References');
+eq(q.in_reply_to, 'support-88213@halden-nutrition.com', 'rfc2047: in-reply-to');
+eq(q.thread_id, 'support-88213@halden-nutrition.com', 'rfc2047: thread id from References');
 eq(q.date, '2026-09-08T14:12:30Z', 'rfc2047: Date +0200 → UTC');
 eq(q.attachments.length, 0, 'rfc2047: no attachments');
 eq(q.html, null, 'rfc2047: no html part');
@@ -288,7 +288,7 @@ assert(box[0].text.indexOf('two charges of $199') >= 0, 'mbox: 8bit utf-8 body k
 eq(box[1].headers.auto_submitted, 'auto-replied', 'mbox: Auto-Submitted header captured');
 eq(box[1].headers.precedence, 'bulk', 'mbox: Precedence header captured');
 eq(box[1].headers.x_autoreply, 'yes', 'mbox: X-Autoreply header captured');
-eq(box[1].subject, 'Automatic reply: Your L-Nutra order update', 'mbox: auto-reply subject');
+eq(box[1].subject, 'Automatic reply: Your Halden Nutrition order update', 'mbox: auto-reply subject');
 eq(box[2].subject, 'Rückfrage zu meiner Bestellung #147655', 'mbox: Q-encoded iso-8859-1 subject with =23 → #');
 assert(box[2].text.indexOf('Versandbestätigung') >= 0 && box[2].text.indexOf('schöne Grüße') >= 0, 'mbox: iso-8859-1 quoted-printable German body decoded');
 eq(box[2].date, '2026-09-16T19:05:19Z', 'mbox: +0200 date → UTC');
@@ -341,8 +341,8 @@ eq(VOC.importers.detectTemplate(oc.headers), 'orders_monthly', 'orders: template
 var om = VOC.importers.mapRows(oc.rows, VOC.importers.buildMapping(oc.headers, 'orders_monthly'));
 eq(om.months.length, 13, 'orders: 13 months');
 eq(om.months[0] + '..' + om.months[12], '2025-09..2026-09', 'orders: month range');
-eq(Object.keys(om.ordersByMonth).sort().join(','), '_total,fast_bar,l_pill,prolon_5day,prolon_nextgen', 'orders: product names resolved to ids');
-var jan = ['prolon_5day', 'prolon_nextgen', 'fast_bar', 'l_pill'].reduce(function (s, k) { return s + om.ordersByMonth[k]['2026-01']; }, 0);
+eq(Object.keys(om.ordersByMonth).sort().join(','), '_total,fuel_bar,halden_daily,renewa_5day,renewa_nextgen', 'orders: product names resolved to ids');
+var jan = ['renewa_5day', 'renewa_nextgen', 'fuel_bar', 'halden_daily'].reduce(function (s, k) { return s + om.ordersByMonth[k]['2026-01']; }, 0);
 eq(om.ordersByMonth._total['2026-01'], jan, 'orders: _total sums the products');
 assert(om.ordersByMonth._total['2026-01'] > om.ordersByMonth._total['2026-03'], 'orders: January seasonality present');
 eq(om.skipped, 0, 'orders: no rows skipped');
@@ -355,10 +355,10 @@ eq(VOC.importers.detectTemplate(['foo', 'bar']), null, 'detectTemplate: unknown 
 eq(VOC.importers.detectTemplate([]), null, 'detectTemplate: empty → null');
 eq(VOC.importers.detectTemplate(['Title', 'Review', 'Stars', 'Author', 'Date', 'Source', 'Product']), 'reviews', 'detectTemplate: reviews');
 eq(VOC.importers.detectTemplate(['id', 'received_at', 'subject', 'category', 'text', 'channel']), 'records', 'detectTemplate: native records');
-var reviews = VOC.importers.mapRows([['Great', 'Lost 5 lbs on the 5-Day', '5', 'Kim', '2026-08-01', 'Trustpilot', 'ProLon 5-Day']], VOC.importers.buildMapping(['Title', 'Review', 'Stars', 'Author', 'Date', 'Source', 'Product'], 'reviews'));
+var reviews = VOC.importers.mapRows([['Great', 'Lost 5 lbs on the 5-Day', '5', 'Kim', '2026-08-01', 'Trustpilot', 'Renewa 5-Day']], VOC.importers.buildMapping(['Title', 'Review', 'Stars', 'Author', 'Date', 'Source', 'Product'], 'reviews'));
 eq(reviews[0].channel, 'trustpilot_review', 'reviews: source column → trustpilot_review');
 eq(reviews[0].rating, 5, 'reviews: rating parsed');
-eq(reviews[0].product, 'prolon_5day', 'reviews: product resolved from column');
+eq(reviews[0].product, 'renewa_5day', 'reviews: product resolved from column');
 eq(reviews[0].received_at, '2026-08-01T00:00:00Z', 'reviews: date → ISO');
 assert(Object.keys(VOC.importers.TEMPLATES).sort().join(',') === 'helpdesk,orders_monthly,records,reviews', 'TEMPLATES has the four spec ids');
 
@@ -379,7 +379,7 @@ assert(threw, 'json: invalid JSON throws a readable error');
 /* -------------------------------------------------------------- exporter */
 var rec = { id: 'im_0001', schema_version: 1, received_at: '2026-09-14T15:22:00Z', channel: 'email', sales_channel: 'dtc_web',
   from_name: 'Doe, "Jane"', from_email: 'jane@example.com', subject: 'Hello, "world"', text: 'Line one\nLine "two", with comma\r\nline three',
-  language: 'en', has_attachment: false, product: 'prolon_5day', category: 'praise', subcategory: 'general_praise', secondary_categories: [],
+  language: 'en', has_attachment: false, product: 'renewa_5day', category: 'praise', subcategory: 'general_praise', secondary_categories: [],
   sentiment: 0.42, sentiment_min: 0.1, sentiment_label: 'positive', nps: 9, rating: null, csat: null, urgency: 'P3', status: 'resolved',
   first_response_at: '2026-09-14T17:00:00Z', resolved_at: '2026-09-15T10:00:00Z', reopen_count: 0, service_fields_source: 'manual',
   escalated_to: 'none', is_adverse_event: false, serious_ae: false, ae_criteria: [], contraindication_flags: [], food_safety: false,
@@ -387,7 +387,7 @@ var rec = { id: 'im_0001', schema_version: 1, received_at: '2026-09-14T15:22:00Z
   customer_id: 'c_abc', segment: 'repeat', region: 'US', thread_id: 't1', is_first_contact: true, message_id: 'm1', source: 'eml',
   is_noise: false, noise_reason: null, assignee: 'Maya R.', tags: ['a', 'b'],
   notes: [{ at: '2026-09-14T16:00:00Z', by: 'Maya R.', text: 'called back' }],
-  classifier: { confidence: 0.8, rule_category: 'praise', rule_subcategory: 'general_praise', rule_product: 'prolon_5day', manual_override: false, needs_review: false } };
+  classifier: { confidence: 0.8, rule_category: 'praise', rule_subcategory: 'general_praise', rule_product: 'renewa_5day', manual_override: false, needs_review: false } };
 var csvOut = VOC.exporter.recordsCsv([rec], { now: '2026-09-16T23:59:00Z' });
 assert(csvOut.charCodeAt(0) === 0xFEFF, 'recordsCsv: UTF-8 BOM');
 assert(csvOut.indexOf('\r\n') > 0, 'recordsCsv: CRLF row terminators');
@@ -424,7 +424,7 @@ eq(VOC.exporter.recordsCsv([]).split('\r\n').length, 2, 'recordsCsv: empty input
 eq(VOC.exporter.csvCell('=SUM(A1)'), "'=SUM(A1)", 'csvCell: formula-leading strings neutralized');
 eq(VOC.exporter.csvCell(-0.5), '-0.5', 'csvCell: negative numbers untouched');
 
-var ae = { id: 'im_0002', received_at: '2026-09-15T21:30:00Z', product: 'prolon_5day', product_class: 'conventional_food', category: 'adverse_event', subcategory: 'hypoglycemia_medication',
+var ae = { id: 'im_0002', received_at: '2026-09-15T21:30:00Z', product: 'renewa_5day', product_class: 'conventional_food', category: 'adverse_event', subcategory: 'hypoglycemia_medication',
   is_adverse_event: true, serious_ae: true, ae_criteria: ['er_hospital'], contraindication_flags: ['glucose_meds'], food_safety: false, urgency: 'P0', status: 'escalated',
   escalated_to: 'quality_regulatory', from_email: 'carol.hughes@example.com', from_name: 'Carol Hughes', restricted: false, subject: 'Fainted on day 2', text: 'ER visit' };
 var reg = VOC.importers.parseCsvText(VOC.exporter.regulatoryCsv([ae, rec], { now: '2026-09-16T23:59:00Z' }));
@@ -441,11 +441,11 @@ eq(fs.rows[0][fs.headers.indexOf('regulatory_clock')], 'rfr_24h', 'regulatoryCsv
 eq(fs.rows[0][fs.headers.indexOf('regulatory_deadline')], '2026-09-17T12:00:00Z', 'regulatoryCsv: 24h deadline');
 eq(fs.rows[0][fs.headers.indexOf('regulatory_clock_basis')], 'statutory', 'regulatoryCsv: RFR on conventional food is statutory');
 eq(rcol('regulatory_clock_basis'), 'voluntary', 'regulatoryCsv: serious AE on a conventional-food kit is a voluntary MedWatch report');
-var fsPill = VOC.importers.parseCsvText(VOC.exporter.regulatoryCsv([{ id: 'y', received_at: '2026-09-16T12:00:00Z', product: 'l_pill', product_class: 'supplement', food_safety: true }], { now: '2026-09-16T23:59:00Z' }));
+var fsPill = VOC.importers.parseCsvText(VOC.exporter.regulatoryCsv([{ id: 'y', received_at: '2026-09-16T12:00:00Z', product: 'halden_daily', product_class: 'supplement', food_safety: true }], { now: '2026-09-16T23:59:00Z' }));
 eq(fsPill.rows[0][fsPill.headers.indexOf('regulatory_clock')], 'rfr_24h', 'regulatoryCsv: food safety on a supplement → RFR 24h');
-var aePill = VOC.importers.parseCsvText(VOC.exporter.regulatoryCsv([{ id: 'z', received_at: '2026-09-16T12:00:00Z', product: 'l_pill', product_class: 'supplement', serious_ae: true }], { now: '2026-09-16T23:59:00Z' }));
-eq(aePill.rows[0][aePill.headers.indexOf('regulatory_clock_basis')], 'statutory', 'regulatoryCsv: serious AE on the L-Pill is the statutory MedWatch filing');
-var fsProg = VOC.importers.parseCsvText(VOC.exporter.regulatoryCsv([{ id: 'w', received_at: '2026-09-16T12:00:00Z', product: 'guided_health', product_class: 'program', food_safety: true }], { now: '2026-09-16T23:59:00Z' }));
+var aePill = VOC.importers.parseCsvText(VOC.exporter.regulatoryCsv([{ id: 'z', received_at: '2026-09-16T12:00:00Z', product: 'halden_daily', product_class: 'supplement', serious_ae: true }], { now: '2026-09-16T23:59:00Z' }));
+eq(aePill.rows[0][aePill.headers.indexOf('regulatory_clock_basis')], 'statutory', 'regulatoryCsv: serious AE on the Halden Daily is the statutory MedWatch filing');
+var fsProg = VOC.importers.parseCsvText(VOC.exporter.regulatoryCsv([{ id: 'w', received_at: '2026-09-16T12:00:00Z', product: 'coached_health', product_class: 'program', food_safety: true }], { now: '2026-09-16T23:59:00Z' }));
 eq(fsProg.rows[0][fsProg.headers.indexOf('regulatory_clock')], 'none', 'regulatoryCsv: food safety on a program carries no RFR clock');
 eq(VOC.importers.parseCsvText(VOC.exporter.regulatoryCsv([rec], { all: true })).rows.length, 1, 'regulatoryCsv: {all:true} keeps everything');
 
@@ -469,9 +469,9 @@ var restored = VOC.importers.parseJsonFull(VOC.exporter.backupJson({ records: [r
 eq(restored.kind, 'backup', 'backupJson output is recognized by parseJsonFull as a backup');
 eq(restored.items[0].id, 'im_0001', 'backupJson round-trip record');
 
-eq(VOC.exporter.filename('inbox', 'csv', { now: '2026-09-16T23:59:00Z' }), 'lnutra-voc-inbox-20260916.csv', 'filename: view + CT date');
-eq(VOC.exporter.filename('Regulatory Register', 'csv', { now: '2026-09-17T03:30:00Z' }), 'lnutra-voc-regulatory-register-20260916.csv', 'filename: slug + CT date (03:30Z is still Sep 16 in Chicago)');
-assert(/^lnutra-voc-backup-\d{8}\.json$/.test(VOC.exporter.filename('backup', 'json')), 'filename: json extension');
+eq(VOC.exporter.filename('inbox', 'csv', { now: '2026-09-16T23:59:00Z' }), 'halden-voc-inbox-20260916.csv', 'filename: view + CT date');
+eq(VOC.exporter.filename('Regulatory Register', 'csv', { now: '2026-09-17T03:30:00Z' }), 'halden-voc-regulatory-register-20260916.csv', 'filename: slug + CT date (03:30Z is still Sep 16 in Chicago)');
+assert(/^halden-voc-backup-\d{8}\.json$/.test(VOC.exporter.filename('backup', 'json')), 'filename: json extension');
 
 /* -------------------------------------------------------------- connector */
 // connector.js is a browser module and is not on run.sh's PURE list; exercise it only when loaded.
@@ -557,22 +557,22 @@ if (VOC.connector) {
 (function () {
   var I = VOC.importers;
   assert(typeof I.mergeOrders === 'function' && typeof I.sanitizeOrders === 'function' && typeof I.stripUnsafeKeys === 'function', 'importers: mergeOrders/sanitizeOrders/stripUnsafeKeys exported');
-  var evil = '{"seed_meta":{"__proto__":{"seeded":1}},"records":[],"orders":{"__proto__":{"polluted":"0yes"},"constructor":{"2026-01":1},"prolon_5day":{"2026-01":5,"bad-month":1,"2026-02":"7","2026-13":3,"2026-03":"x"},"../evil":{"2026-01":1},"_total":{"2026-01":5}},"settings":{"__proto__":{"p2":1},"sla":{"p0":4,"__proto__":{"p3":1}}}}';
+  var evil = '{"seed_meta":{"__proto__":{"seeded":1}},"records":[],"orders":{"__proto__":{"polluted":"0yes"},"constructor":{"2026-01":1},"renewa_5day":{"2026-01":5,"bad-month":1,"2026-02":"7","2026-13":3,"2026-03":"x"},"../evil":{"2026-01":1},"_total":{"2026-01":5}},"settings":{"__proto__":{"p2":1},"sla":{"p0":4,"__proto__":{"p3":1}}}}';
   var full = I.parseJsonFull(evil);
   eq(({}).polluted, undefined, 'parseJsonFull: Object.prototype not polluted through orders');
   eq(({}).seeded, undefined, 'parseJsonFull: Object.prototype not polluted through seed_meta');
   eq(({}).p2, undefined, 'parseJsonFull: Object.prototype not polluted through settings');
-  eq(Object.keys(full.ordersByMonth).sort().join(','), '_total,prolon_5day', 'sanitizeOrders: only valid product keys survive (no __proto__, constructor, path-like keys)');
-  eq(full.ordersByMonth.prolon_5day['2026-01'], 5, 'sanitizeOrders: numeric count kept');
-  eq(full.ordersByMonth.prolon_5day['2026-02'], 7, 'sanitizeOrders: numeric string coerced');
-  eq(Object.keys(full.ordersByMonth.prolon_5day).sort().join(','), '2026-01,2026-02', 'sanitizeOrders: bad month keys and non-numeric values dropped');
+  eq(Object.keys(full.ordersByMonth).sort().join(','), '_total,renewa_5day', 'sanitizeOrders: only valid product keys survive (no __proto__, constructor, path-like keys)');
+  eq(full.ordersByMonth.renewa_5day['2026-01'], 5, 'sanitizeOrders: numeric count kept');
+  eq(full.ordersByMonth.renewa_5day['2026-02'], 7, 'sanitizeOrders: numeric string coerced');
+  eq(Object.keys(full.ordersByMonth.renewa_5day).sort().join(','), '2026-01,2026-02', 'sanitizeOrders: bad month keys and non-numeric values dropped');
   assert(!Object.prototype.hasOwnProperty.call(full.settings, '__proto__') && full.settings.sla.p0 === 4 && !Object.prototype.hasOwnProperty.call(full.settings.sla, '__proto__'), 'stripUnsafeKeys: settings copied without __proto__ at any depth');
   assert(Object.getPrototypeOf(full.settings) === Object.prototype && Object.getPrototypeOf(full.ordersByMonth) === Object.prototype, 'sanitized objects keep the normal prototype');
   var target = { _total: { '2026-01': 1 } };
-  var merged = I.mergeOrders(target, JSON.parse('{"__proto__":{"polluted":"0yes"},"fast_bar":{"2026-03":2},"_total":{"2026-01":2,"2026-03":2}}'));
+  var merged = I.mergeOrders(target, JSON.parse('{"__proto__":{"polluted":"0yes"},"fuel_bar":{"2026-03":2},"_total":{"2026-01":2,"2026-03":2}}'));
   eq(({}).polluted, undefined, 'mergeOrders: Object.prototype not polluted');
   assert(merged === target && Object.getPrototypeOf(merged) === Object.prototype, 'mergeOrders: returns the target with its prototype intact');
-  eq(merged.fast_bar['2026-03'], 2, 'mergeOrders: product month added');
+  eq(merged.fuel_bar['2026-03'], 2, 'mergeOrders: product month added');
   eq(merged._total['2026-01'], 3, 'mergeOrders: totals summed');
   eq(I.mergeOrders(null, null)._total && Object.keys(I.mergeOrders(null, null)).join(','), '_total', 'mergeOrders tolerates null inputs');
   eq(I.sanitizeOrders('nope'), null, 'sanitizeOrders: non-object → null');

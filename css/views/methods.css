@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Methods view styles (js/views/methods.js)
+/* Halden Nutrition · Voice of the Customer — Methods view styles (js/views/methods.js)
    Extends the [data-view="methods"] baseline in css/views.css. Reference typesetting: scannable tables, anchors, monospace ids. */
 
 [data-view="methods"] .methods-toc { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); margin: calc(-1 * var(--sp-2)) 0 var(--sp-5); }

@@ -1,4 +1,4 @@
-/* L-Nutra Voice of the Customer — analytics.js (SPEC §4.6)
+/* Halden Nutrition Voice of the Customer — analytics.js (SPEC §4.6)
  * VOC.metrics  : metric registry, compute(), series()
  * VOC.analytics: bucketing, heatmap, share of voice, theme impact, segments,
  *                components, lots, HCP rollup, cohorts, resolution distribution,
@@ -241,7 +241,7 @@
   /* ---- text-mining hygiene: signature / boilerplate words, sender and agent names, quoted-reply tails ---- */
   /** Analytics-local stopwords for email boilerplate; applied on top of the lexicon stopwords in ngrams and distinctiveTerms only. */
   var BOILERPLATE_STOPWORDS = {};
-  ('care prolonlife lnutra nutra wrote regards sincerely cheers warmly cordially sent from reaching original forwarded ' +
+  ('care renewakit halden nutra wrote regards sincerely cheers warmly cordially sent from reaching original forwarded ' +
     'iphone ipad android outlook gmail yahoo www http https com mailto re fw fwd ' +
     'pm am wed thu fri sat sun mon tue jan feb mar apr jun jul aug sep sept oct nov dec ' +
     'hi hello hey dear thanks thank please best kind team greetings').split(' ').forEach(function (w) { BOILERPLATE_STOPWORDS[w] = true; });

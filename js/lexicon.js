@@ -1,5 +1,5 @@
-/* L-Nutra VoC — js/lexicon.js (PURE)
- * VADER-style sentiment lexicon: general BASE terms (−4..+4), an L-Nutra DOMAIN layer
+/* Halden Nutrition VoC — js/lexicon.js (PURE)
+ * VADER-style sentiment lexicon: general BASE terms (−4..+4), a Halden Nutrition DOMAIN layer
  * (phrases allowed, `\d+` patterns resolved by classify.js), VADER boosters/dampeners,
  * negators, a brand stoplist (carries no valence) and English + domain-filler stopwords.
  * Loaded before rules.js and classify.js. No DOM access.
@@ -99,7 +99,7 @@ window.VOC = window.VOC || {};
     balanced: 1.2, consistent: 1.1, dependable: 1.8, thoughtful: 1.9, generously: 1.7, graciously: 1.9, promptness: 1.4
   };
 
-  /** L-Nutra domain layer. Keys with spaces are phrases; `\d+` is a digit-run wildcard resolved by classify.js. */
+  /** Halden Nutrition domain layer. Keys with spaces are phrases; `\d+` is a digit-run wildcard resolved by classify.js. */
   var DOMAIN = {
     delicious: 2.0, tasty: 2.0, energized: 2.2, energizing: 2.0, energy: 1.5, clarity: 1.8, focus: 1.0, focused: 1.2,
     lighter: 1.0, refreshed: 1.5, rejuvenated: 1.9, reset: 0.4, recharged: 1.7, 'lost \\d+ lbs': 2.0, 'lost \\d+ pounds': 2.0,
@@ -142,7 +142,7 @@ window.VOC = window.VOC || {};
     'not applied': -1.5, "wasn't applied": -1.5, 'full price': -0.8, 'held at customs': -1.2, 'import duties': -1.0, 'label created': -1.0, 'not updated': -1.2, "hasn't updated": -1.2, 'has not updated': -1.2,
     'wrong item': -1.8, 'instead of': -0.4, 'canned response': -1.8, 'same response': -1.4, 'real person': 0.0, 'too many emails': -1.8, 'so many emails': -1.6, 'keep coming': -0.8,
     'fit better': 1.6, 'fits better': 1.6, 'fit looser': 1.4, 'pants fit': 1.0, 'no guesswork': 1.4, 'laid out': 0.8, 'easy to follow': 1.6, 'so easy': 1.8, 'super easy': 1.8, 'very easy': 1.6,
-    // L-Nutra program and channel vocabulary: neutral anchors so these words never tilt a record on their own
+    // Halden Nutrition program and channel vocabulary: neutral anchors so these words never tilt a record on their own
     'transition day': 0.0, 'refeed': 0.0, 'refeed day': 0.0, 'refeeding': 0.0, 'welcome kit': 0.0, 'hcp code': 0.0, 'practitioner code': 0.0, glycerol: 0.0,
     fullscript: 0.0, dispensary: 0.0, 'subscribe and save': 0.0, 'subscribe & save': 0.0, 'return label': -0.8, 'amazon return': -0.6, 'send it back': -1.0,
     'return it': -0.8, 'final sale': -0.8, 'lot hold': -0.6, 'day 6': 0.0
@@ -175,7 +175,7 @@ window.VOC = window.VOC || {};
   ];
 
   /** Brand tokens that never carry valence, even when BASE has a homograph (e.g. 'fast', 'reset'). */
-  var BRAND_STOPLIST = ['prolon', 'fast', 'bar', 'reset', 'next', 'gen', 'longevity', 'l-drink', 'l-nutra', 'nutra', 'fasting', 'l-bar', 'nr-1', 'l-pill', 'l-protein', 'loop', 'shake', 'starter'];
+  var BRAND_STOPLIST = ['renewa', 'fast', 'fuel', 'bar', 'reset', 'next', 'gen', 'longevity', 'halden', 'nutra', 'fasting', 'lean', 'nr-1', 'loop', 'shake', 'starter', 'daily', 'drink', 'protein'];
 
   /** English function words plus domain fillers that carry no topical signal. */
   var STOPWORDS = [
@@ -194,7 +194,7 @@ window.VOC = window.VOC || {};
     'way', 'well', 'went', 'back', 'come', 'came', 'going', 'go', 'us', 'ok', 'okay', 'yes', 'yeah', 'thing', 'things', 'lot',
     'lots', 'able', 'around', 'another', 'anyone', 'anything', 'everything', 'someone', 'per', 'via', 'etc', 'regards', 'best',
     'dear', 'sincerely', 'cheers', 'kind', 'hi', 'hello', 'hey', 'thanks', 'thank', 'please', 'email', 'team', 'order', 'kit',
-    'prolon', 'lnutra', 'l-nutra', 'nutra', 'support', 'customer', 'service', 'question', 'help', 'info', 'account', 'number',
+    'renewa', 'halden', 'halden', 'nutra', 'support', 'customer', 'service', 'question', 'help', 'info', 'account', 'number',
     'received', 'sent', 'wrote', 'message', 'subject', 'today', 'yesterday', 'tomorrow', 'morning', 'ago', 'hope', 'hoping',
     'wanted', 'wondering', 'anyway', 'however', 'though', 'although', 'unless', 'whether', 'either', 'every', 'within', 'without',
     'already', 'always', 'never', 'often', 'sometimes', 'usually', 'quite', 'rather', 'pretty', 'almost', 'enough', 'less', 'least',

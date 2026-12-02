@@ -1,6 +1,6 @@
-/* L-Nutra · Voice of the Customer — Regulatory view (SPEC §5.7)
+/* Halden Nutrition · Voice of the Customer — Regulatory view (SPEC §5.7)
    Two clocks over the whole record set (the global range is ignored and the header meta says so):
-   MedWatch 3500A 15 business days for serious adverse events (statutory on the L-Pill dietary supplement, a voluntary
+   MedWatch 3500A 15 business days for serious adverse events (statutory on the Halden Daily dietary supplement, a voluntary
    report on conventional-food kits and programs); Reportable Food Registry 24 hours for foreign material or allergen
    reports on conventional food and supplements. Tiles, deadline table, seriousness and AE-by-product bars, lot table,
    register CSV export, green all-clear state. Loads under jsc: nothing touches the DOM at parse time. */
@@ -311,7 +311,7 @@
         return VOC.charts.bar(canvas, { labels: critLabels, datasets: [{ label: 'Serious AE records', data: critData, slot: 1 }], xLabel: 'Records', ariaLabel: 'Horizontal bars of serious adverse-event records by seriousness criterion over the last 12 months', onClick: function (i) { drill({ flags: ['serious_ae'], search: '' }); } });
       },
       table: function () { return { columns: [{ key: 'label', label: 'Criterion' }, { key: 'count', label: 'Serious AE records' }], rows: critIds.map(function (id, i) { return { label: critLabels[i], count: critData[i] }; }) }; },
-      csvName: 'lnutra-voc-regulatory-seriousness.csv',
+      csvName: 'halden-voc-regulatory-seriousness.csv',
       footnote: critTotal ? 'Multi-label: ' + fmtInt(critTotal) + ' criterion hits across ' + fmtInt(d.serious12m.length) + ' serious records.' : 'No serious AE in the last 12 months.'
     });
     host.appendChild(crit); S.charts.push(crit);
@@ -327,7 +327,7 @@
         return VOC.charts.bar(canvas, { labels: prodLabels, datasets: [{ label: 'AE records', data: prodData, slot: 1 }], xLabel: 'Records', ariaLabel: 'Horizontal bars of adverse-event records by product over the last 12 months', onClick: function (i) { if (prodIds[i]) drill({ product: [prodIds[i]], flags: ['ae'] }); } });
       },
       table: function () { return { columns: [{ key: 'label', label: 'Product' }, { key: 'count', label: 'AE records' }], rows: prodIds.map(function (id, i) { return { label: prodLabels[i], count: prodData[i] }; }) }; },
-      csvName: 'lnutra-voc-regulatory-ae-by-product.csv',
+      csvName: 'halden-voc-regulatory-ae-by-product.csv',
       footnote: 'Single color on purpose: the bars are one measure across products, not a ranking.'
     });
     host.appendChild(prod); S.charts.push(prod);
@@ -388,7 +388,7 @@
     if (!ex || typeof ex.regulatoryCsv !== 'function') { toast('Exporter module is not loaded.', 'warning'); return; }
     var st = s ? s.settings() : {};
     var csv = ex.regulatoryCsv(d.all, { redact: st.redactRestricted !== false, now: d.now });
-    var name = typeof ex.filename === 'function' ? ex.filename('regulatory') : 'lnutra-voc-regulatory.csv';
+    var name = typeof ex.filename === 'function' ? ex.filename('regulatory') : 'halden-voc-regulatory.csv';
     if (typeof ex.downloadText === 'function') ex.downloadText(name, csv, 'text/csv;charset=utf-8');
     else if (ui() && ui().downloadText) ui().downloadText(name, csv, 'text/csv;charset=utf-8');
     // Count rows from the record set, not CSV lines: quoted message text spans several lines per RFC 4180.
@@ -452,8 +452,8 @@
 
     // The two clock explanations live in a collapsed "How this works" block so the top of the view stays compact.
     var clocks = h('div', { class: 'reg-clocks' }, [
-      h('div', { class: 'notice reg-clock reg-clock--medwatch' }, [h('span', { class: 'strong', text: 'MedWatch 3500A · 15 business days. ' }), h('span', { text: 'A serious adverse event (death, life-threatening, hospitalization, disability, birth defect or medical intervention) starts a 15-business-day clock counted from the day the report is received, skipping US federal holidays. Filing FDA Form 3500A is statutory for the L-Pill dietary supplement; on ProLon kits, bars, shakes and programs the same clock tracks a voluntary MedWatch report, and the deadline table labels those rows “voluntary”.' })]),
-      h('div', { class: 'notice reg-clock reg-clock--rfr' }, [h('span', { class: 'strong', text: 'Reportable Food Registry · 24 hours. ' }), h('span', { text: 'A foreign-material or allergen report on a conventional food (ProLon kits, Fast Bar, shakes, L-Protein) or a dietary supplement (L-Pill) starts a 24-hour clock to evaluate whether there is a reasonable probability of serious adverse health consequences and, if so, to submit to the Reportable Food Registry.' })])
+      h('div', { class: 'notice reg-clock reg-clock--medwatch' }, [h('span', { class: 'strong', text: 'MedWatch 3500A · 15 business days. ' }), h('span', { text: 'A serious adverse event (death, life-threatening, hospitalization, disability, birth defect or medical intervention) starts a 15-business-day clock counted from the day the report is received, skipping US federal holidays. Filing FDA Form 3500A is statutory for the Halden Daily dietary supplement; on Renewa kits, bars, shakes and programs the same clock tracks a voluntary MedWatch report, and the deadline table labels those rows “voluntary”.' })]),
+      h('div', { class: 'notice reg-clock reg-clock--rfr' }, [h('span', { class: 'strong', text: 'Reportable Food Registry · 24 hours. ' }), h('span', { text: 'A foreign-material or allergen report on a conventional food (Renewa kits, Fuel Bar, shakes, Halden Protein) or a dietary supplement (Halden Daily) starts a 24-hour clock to evaluate whether there is a reasonable probability of serious adverse health consequences and, if so, to submit to the Reportable Food Registry.' })])
     ]);
     root.appendChild(ui() && typeof ui().howDetails === 'function'
       ? ui().howDetails({ summary: 'How this works: the two reporting clocks', body: clocks })

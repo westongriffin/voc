@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L-Nutra Voice of the Customer sidecar (SPEC section 9).
+"""Halden Nutrition Voice of the Customer sidecar (SPEC section 9).
 
 Python 3.9 standard library only. The sidecar:
 
@@ -95,7 +95,7 @@ DEFAULT_CONFIG = {
     'subject_exclude': '',
     'skip_autoreplies': True,
     'order_prefix': '#',
-    'restricted_recipients': ['Med.Ed@l-nutra.com'],
+    'restricted_recipients': ['Med.Ed@halden-nutrition.com'],
     'restricted_domains': [],
     'redact_restricted_on_server': True,
     'live_data_plaintext': False,
@@ -1761,7 +1761,7 @@ def build_parser():
     here = os.path.dirname(os.path.abspath(__file__))
     parser = argparse.ArgumentParser(
         prog='voc_server.py',
-        description='L-Nutra Voice of the Customer sidecar: serves the site and polls an IMAP mailbox read-only.')
+        description='Halden Nutrition Voice of the Customer sidecar: serves the site and polls an IMAP mailbox read-only.')
     parser.add_argument('--site-dir', default=_default_site_dir(), help='static site directory (default: parent of server/)')
     parser.add_argument('--port', type=int, default=DEFAULT_PORT, help='port on 127.0.0.1 (default 8765)')
     parser.add_argument('--data-dir', default=None,
@@ -1821,7 +1821,7 @@ def main(argv=None):
         log.error('could not rewrite live-data.js: %s', exc)
     if '/Mobile Documents/' in app.data_dir or 'iCloud' in app.data_dir:
         log.warning('data_dir is inside iCloud Drive; records.json may sync and evict. Prefer the default data_dir.')
-    print('L-Nutra VoC sidecar %s' % VERSION)
+    print('Halden Nutrition VoC sidecar %s' % VERSION)
     print('TOKEN    = %s' % token)
     print('URL      = http://%s:%d/' % (DEFAULT_HOST, args.port))
     print('MODE     = %s' % app.mode())

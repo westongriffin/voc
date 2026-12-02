@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic seed generator for the L-Nutra Voice of the Customer site.
+"""Deterministic seed generator for the Halden Nutrition Voice of the Customer site.
 
 Implements docs/SPEC.md section 6. Python 3.9, stdlib only.
 Writes js/data.js as `window.VOC_SEED = <compact json>;`.
@@ -49,26 +49,26 @@ OUT_PATH = os.path.join(ROOT, 'js', 'data.js')
 # ---------------------------------------------------------------------------
 # Enums (mirror SPEC section 3 exactly)
 # ---------------------------------------------------------------------------
-PRODUCTS = ['prolon_5day', 'prolon_nextgen', 'prolon_reset', 'prolon_52', 'fast_bar', 'fasting_shake', 'l_protein',
-            'l_pill', 'starter_pack', 'guided_health', 'lnutra_health', 'subscription_account', 'general']
+PRODUCTS = ['renewa_5day', 'renewa_nextgen', 'renewa_reset', 'renewa_52', 'fuel_bar', 'lean_shake', 'halden_protein',
+            'halden_daily', 'starter_pack', 'coached_health', 'halden_health', 'subscription_account', 'general']
 PRODUCT_LABEL = {
-    'prolon_5day': 'ProLon 5-Day', 'prolon_nextgen': 'ProLon Next Gen', 'prolon_reset': 'ProLon 1-Day Reset',
-    'prolon_52': 'ProLon 5:2', 'fast_bar': 'Fast Bar', 'fasting_shake': 'Fasting Shake', 'l_protein': 'L-Protein',
-    'l_pill': 'L-Pill', 'starter_pack': 'Longevity Starter Pack', 'guided_health': 'Guided Health Program',
-    'lnutra_health': 'L-Nutra Health', 'subscription_account': 'Subscription & Account', 'general': 'General'}
+    'renewa_5day': 'Renewa 5-Day', 'renewa_nextgen': 'Renewa Next Gen', 'renewa_reset': 'Renewa 1-Day Reset',
+    'renewa_52': 'Renewa 5:2', 'fuel_bar': 'Fuel Bar', 'lean_shake': 'Lean Shake', 'halden_protein': 'Halden Protein',
+    'halden_daily': 'Halden Daily', 'starter_pack': 'Longevity Starter Pack', 'coached_health': 'Coached Health Program',
+    'halden_health': 'Halden Health', 'subscription_account': 'Subscription & Account', 'general': 'General'}
 PRODUCT_CLASS = {
-    'prolon_5day': 'conventional_food', 'prolon_nextgen': 'conventional_food', 'prolon_reset': 'conventional_food',
-    'prolon_52': 'conventional_food', 'fast_bar': 'conventional_food', 'fasting_shake': 'conventional_food',
-    'l_protein': 'conventional_food', 'starter_pack': 'conventional_food', 'l_pill': 'supplement',
-    'guided_health': 'program', 'lnutra_health': 'program', 'subscription_account': 'none', 'general': 'none'}
+    'renewa_5day': 'conventional_food', 'renewa_nextgen': 'conventional_food', 'renewa_reset': 'conventional_food',
+    'renewa_52': 'conventional_food', 'fuel_bar': 'conventional_food', 'lean_shake': 'conventional_food',
+    'halden_protein': 'conventional_food', 'starter_pack': 'conventional_food', 'halden_daily': 'supplement',
+    'coached_health': 'program', 'halden_health': 'program', 'subscription_account': 'none', 'general': 'none'}
 KIT_COMPONENTS = ['soup_tomato', 'soup_vegetable', 'soup_minestrone', 'soup_minestrone_quinoa', 'soup_artichoke',
-                  'soup_broccoli_quinoa', 'soup_mushroom', 'l_bar', 'choco_crisp', 'olives', 'kale_crackers',
-                  'l_drink', 'nr1', 'algal_oil', 'tea']
+                  'soup_broccoli_quinoa', 'soup_mushroom', 'halden_bar', 'choco_crisp', 'olives', 'kale_crackers',
+                  'halden_drink', 'nr1', 'algal_oil', 'tea']
 COMPONENT_LABEL = {
     'soup_tomato': 'tomato soup', 'soup_vegetable': 'vegetable soup', 'soup_minestrone': 'minestrone soup',
     'soup_minestrone_quinoa': 'minestrone quinoa soup', 'soup_artichoke': 'artichoke soup',
-    'soup_broccoli_quinoa': 'broccoli quinoa soup', 'soup_mushroom': 'mushroom soup', 'l_bar': 'L-Bar',
-    'choco_crisp': 'choco crisp bar', 'olives': 'olives', 'kale_crackers': 'kale crackers', 'l_drink': 'L-Drink',
+    'soup_broccoli_quinoa': 'broccoli quinoa soup', 'soup_mushroom': 'mushroom soup', 'halden_bar': 'Halden Bar',
+    'choco_crisp': 'choco crisp bar', 'olives': 'olives', 'kale_crackers': 'kale crackers', 'halden_drink': 'Halden Drink',
     'nr1': 'NR-1', 'algal_oil': 'algal oil', 'tea': 'herbal tea'}
 SOUPS = ['soup_tomato', 'soup_vegetable', 'soup_minestrone', 'soup_minestrone_quinoa', 'soup_artichoke',
          'soup_broccoli_quinoa', 'soup_mushroom']
@@ -83,7 +83,7 @@ SUBCATEGORIES = {
                          'login_account', 'app_bug'],
     'shipping_fulfillment': ['late', 'lost', 'tracking', 'porch_drop', 'heat_damage', 'international_customs'],
     'missing_damaged': ['missing_item', 'welcome_kit_missing', 'leaking', 'crushed_melted', 'damaged_seal'],
-    'taste_quality': ['soup_taste', 'texture', 'l_drink_taste', 'olives', 'bar_taste', 'portion', 'expiry_short_dated'],
+    'taste_quality': ['soup_taste', 'texture', 'halden_drink_taste', 'olives', 'bar_taste', 'portion', 'expiry_short_dated'],
     'foreign_material_allergen': ['hard_bits', 'shell_fragment', 'allergen_exposure', 'mold_spoilage',
                                   'undeclared_allergen'],
     'side_effects': ['hunger', 'headache', 'fatigue', 'dizziness', 'brain_fog', 'nausea_gi', 'cold', 'sleep',
@@ -101,7 +101,7 @@ SUBCATEGORIES = {
     'other_noise': ['auto_reply', 'bounce', 'newsletter', 'duplicate'],
 }
 CHANNELS = ['email', 'amazon_review', 'trustpilot_review', 'survey', 'chat', 'social', 'phone_note', 'hcp_portal']
-SALES_CHANNELS = ['dtc_web', 'amazon', 'hcp', 'lnutra_health', 'employer', 'social_affiliate', 'international']
+SALES_CHANNELS = ['dtc_web', 'amazon', 'hcp', 'halden_health', 'employer', 'social_affiliate', 'international']
 SEGMENTS = ['first_time', 'repeat', 'subscriber', 'hcp', 'hcp_patient', 'lnh_patient', 'employer', 'wholesale']
 REGIONS = ['US', 'CA', 'UK', 'EU', 'DE', 'IT', 'AU', 'AE', 'OTHER']
 STATUSES = ['new', 'open', 'pending', 'resolved', 'reopened', 'escalated', 'closed_noise']
@@ -115,15 +115,15 @@ NOISE_REASONS = ['auto_reply', 'bounce', 'newsletter', 'duplicate']
 PRACTICE_TYPES = ['physician', 'np', 'chiropractor', 'rd', 'health_coach', 'weight_loss_center', 'fitness_studio']
 SUB_STATUSES = ['none', 'active', 'paused', 'cancelled']
 
-KIT = {'prolon_5day', 'prolon_nextgen', 'prolon_reset', 'prolon_52'}
+KIT = {'renewa_5day', 'renewa_nextgen', 'renewa_reset', 'renewa_52'}
 # Generic item word used in the {component} slot when a product has no kit component.
-ITEM_WORD = {'fast_bar': 'bar', 'fasting_shake': 'shake', 'l_protein': 'protein powder', 'l_pill': 'capsule', 'starter_pack': 'sample',
-             'guided_health': 'program', 'lnutra_health': 'program', 'subscription_account': 'shipment', 'general': 'kit'}
+ITEM_WORD = {'fuel_bar': 'bar', 'lean_shake': 'shake', 'halden_protein': 'protein powder', 'halden_daily': 'capsule', 'starter_pack': 'sample',
+             'coached_health': 'program', 'halden_health': 'program', 'subscription_account': 'shipment', 'general': 'kit'}
 REGION_NAMES = {'US': ['Texas', 'Ohio', 'Arizona', 'Florida', 'Oregon', 'Colorado', 'Georgia', 'Michigan', 'Virginia', 'Minnesota'],
                 'CA': ['Ontario', 'Alberta', 'BC'], 'UK': ['Leeds', 'Bristol', 'Manchester'], 'EU': ['Amsterdam', 'Lyon', 'Madrid'],
                 'DE': ['Hamburg', 'Munich'], 'IT': ['Milan', 'Turin'], 'AU': ['Perth', 'Brisbane'], 'AE': ['Dubai'], 'OTHER': ['abroad']}
 START_DAYS = ['Monday', 'Sunday', 'next Monday', 'the 1st', 'this weekend']
-# Inbound customer mail carries the sender provider's Message-ID host; only bounces come from L-Nutra's own server.
+# Inbound customer mail carries the sender provider's Message-ID host; only bounces come from Halden Nutrition's own server.
 MSGID_HOSTS = {'gmail.com': 'mail.gmail.com', 'yahoo.com': 'sonic301.consmr.mail.ne1.yahoo.com', 'outlook.com': 'outlook.com',
                'hotmail.com': 'outlook.com', 'live.com': 'outlook.com', 'msn.com': 'outlook.com', 'icloud.com': 'p00-icloudmta.icloud.com',
                'me.com': 'p00-icloudmta.icloud.com', 'aol.com': 'sonic.aol.com', 'comcast.net': 'resomta.comcast.net',
@@ -132,49 +132,49 @@ MSGID_HOSTS = {'gmail.com': 'mail.gmail.com', 'yahoo.com': 'sonic301.consmr.mail
 # Natural product names used in the {product} slot (PRODUCT_LABEL is the display label; these read like a customer wrote them).
 PRODUCT_SLOT = dict(PRODUCT_LABEL)
 PRODUCT_SLOT['subscription_account'] = 'subscription box'
-PRODUCT_SLOT['general'] = 'ProLon'
+PRODUCT_SLOT['general'] = 'Renewa'
 # Short alias appended to a subject when the body alone does not settle the product (rules.js weighs subject hits x1.5).
 PRODUCT_SHORT = {
-    'prolon_5day': 'ProLon 5-Day', 'prolon_nextgen': 'Next Gen', 'prolon_reset': '1-Day Reset', 'prolon_52': 'ProLon 5:2',
-    'fast_bar': 'Fast Bar', 'fasting_shake': 'Fasting Shake', 'l_protein': 'L-Protein', 'l_pill': 'L-Pill',
-    'starter_pack': 'Starter Pack', 'guided_health': 'Guided Health', 'lnutra_health': 'L-Nutra Health',
+    'renewa_5day': 'Renewa 5-Day', 'renewa_nextgen': 'Next Gen', 'renewa_reset': '1-Day Reset', 'renewa_52': 'Renewa 5:2',
+    'fuel_bar': 'Fuel Bar', 'lean_shake': 'Lean Shake', 'halden_protein': 'Halden Protein', 'halden_daily': 'Halden Daily',
+    'starter_pack': 'Starter Pack', 'coached_health': 'Coached Health', 'halden_health': 'Halden Health',
     'subscription_account': 'Subscription'}
 # One-sentence product mentions prepended to the customer's first sentence (SPEC section 6: customers name what they bought).
 # Words here carry no lexicon valence and hit no category pattern in rules.js.
 MENTION_P = 0.45
 MENTIONS = {
-    'prolon_5day': ["This is about my ProLon 5-Day kit.", "I ordered the ProLon 5-Day.", "This was the 5-Day ProLon kit.",
-                    "I did the ProLon 5-Day fasting mimicking kit.", "It was the classic 5-Day kit.", "My kit was the ProLon 5-Day, Original.",
-                    "The 5-day box arrived last week.", "I am on my ProLon 5-Day.", "This is the 5-Day kit I got from Amazon.",
-                    "We bought two ProLon 5-Day kits, one for each of us.", "For context, this is the 5-Day kit, not the Next Gen.",
-                    "The kit in question is the ProLon 5-Day.", "I have done the 5-Day twice now.", "The original 5-Day ProLon is what I have."],
-    'prolon_nextgen': ["This is about the Next Gen soups kit.", "I bought the ProLon Next Gen, the ready-to-eat version.",
+    'renewa_5day': ["This is about my Renewa 5-Day kit.", "I ordered the Renewa 5-Day.", "This was the 5-Day Renewa kit.",
+                    "I did the Renewa 5-Day fasting mimicking kit.", "It was the classic 5-Day kit.", "My kit was the Renewa 5-Day, Original.",
+                    "The 5-day box arrived last week.", "I am on my Renewa 5-Day.", "This is the 5-Day kit I got from Amazon.",
+                    "We bought two Renewa 5-Day kits, one for each of us.", "For context, this is the 5-Day kit, not the Next Gen.",
+                    "The kit in question is the Renewa 5-Day.", "I have done the 5-Day twice now.", "The original 5-Day Renewa is what I have."],
+    'renewa_nextgen': ["This is about the Next Gen soups kit.", "I bought the Renewa Next Gen, the ready-to-eat version.",
                        "This was the Next Gen kit.", "My kit was the Next Gen.", "I went with the Next Gen this time.",
                        "It is the Next Gen box, the one with the ready-to-eat soups.", "I switched to Next Gen after the old kit.",
                        "The Next Gen kit arrived on Tuesday.", "This is my first Next Gen kit.", "Next Gen kit, Variety.",
                        "I am on the Next Gen version.", "We ordered the Next Gen for my husband and me.", "The ready-to-eat Next Gen is what I have."],
-    'prolon_reset': ["This is about the 1-Day Reset.", "I ordered the ProLon 1-Day Reset.", "This was the one-day Reset.",
+    'renewa_reset': ["This is about the 1-Day Reset.", "I ordered the Renewa 1-Day Reset.", "This was the one-day Reset.",
                      "I did the 1-Day Reset on Sunday.", "My order was the Reset, the one-day version.", "It is the 1-Day Reset box.",
                      "I use the Reset between full kits.", "I picked up the 1-Day Reset to try it out.", "The Reset is what I have."],
-    'prolon_52': ["This is about the ProLon 5:2 plan.", "I am on the 5:2 program.", "I ordered the ProLon 5:2.",
+    'renewa_52': ["This is about the Renewa 5:2 plan.", "I am on the 5:2 program.", "I ordered the Renewa 5:2.",
                   "It is the 5:2 kit, the two-day one.", "I do the 5:2 every week now.", "The 5:2 plan is what I bought."],
-    'fast_bar': ["This is about the Fast Bar box.", "I ordered a box of Fast Bars.", "The Fast Bars, {flavor}.",
-                 "I keep Fast Bars in my desk.", "It is the Fast Bar, the intermittent fasting bar.", "My order was two boxes of Fast Bars.",
-                 "I buy the Fast Bars on Amazon.", "Fast Bar box, Nut-Based.", "I eat a Fast Bar most mornings."],
-    'fasting_shake': ["This is about the Fasting Shake.", "I ordered the Fasting Shake, {flavor}.", "The shake is what I bought.",
-                      "It is the Fasting Shake, {flavor} flavor.", "I have the Fasting Shake on subscription.", "My order was the Fasting Shake.",
+    'fuel_bar': ["This is about the Fuel Bar box.", "I ordered a box of Fuel Bars.", "The Fuel Bars, {flavor}.",
+                 "I keep Fuel Bars in my desk.", "It is the Fuel Bar, the intermittent fasting bar.", "My order was two boxes of Fuel Bars.",
+                 "I buy the Fuel Bars on Amazon.", "Fuel Bar box, Nut-Based.", "I eat a Fuel Bar most mornings."],
+    'lean_shake': ["This is about the Lean Shake.", "I ordered the Lean Shake, {flavor}.", "The shake is what I bought.",
+                      "It is the Lean Shake, {flavor} flavor.", "I have the Lean Shake on subscription.", "My order was the Lean Shake.",
                       "The shake, {flavor}, from your site."],
-    'l_protein': ["This is about the L-Protein powder.", "I ordered L-Protein, {flavor}.", "The L-Protein, {flavor}, is what I have.",
-                  "It is the plant protein powder.", "L-Protein tub, {flavor}.", "I use the L-Protein after workouts."],
-    'l_pill': ["This is about the L-Pill.", "I ordered the L-Pill.", "It is the L-Pill supplement.", "My order was a bottle of L-Pill.",
-               "I take the L-Pill daily.", "The L-Pill bottle came Tuesday.", "This is the L-Pill, the NR-1 capsule."],
+    'halden_protein': ["This is about the Halden Protein powder.", "I ordered Halden Protein, {flavor}.", "The Halden Protein, {flavor}, is what I have.",
+                  "It is the plant protein powder.", "Halden Protein tub, {flavor}.", "I use the Halden Protein after workouts."],
+    'halden_daily': ["This is about the Halden Daily.", "I ordered the Halden Daily.", "It is the Halden Daily supplement.", "My order was a bottle of Halden Daily.",
+               "I take the Halden Daily daily.", "The Halden Daily bottle came Tuesday.", "This is the Halden Daily, the NR-1 capsule."],
     'starter_pack': ["This is about the Longevity Starter Pack.", "I ordered the Starter Pack.", "It is the Longevity Starter Pack.",
                      "I bought the Starter Pack to try things out.", "The Starter Pack is what I have.", "Starter Pack, first order."],
-    'guided_health': ["This is about the Guided Health program.", "I am enrolled in the Guided Health program.", "I am in Guided Health.",
-                      "This is for the Guided Health program with the coach.", "The Guided Health program is what I signed up for.",
-                      "I started Guided Health in the spring."],
-    'lnutra_health': ["This is through the L-Nutra Health program.", "I am in the L-Nutra Health program.", "This is about L-Nutra Health.",
-                      "I am an L-Nutra Health patient.", "This is for the L-Nutra Health program my doctor set up.", "My care team is L-Nutra Health."],
+    'coached_health': ["This is about the Coached Health program.", "I am enrolled in the Coached Health program.", "I am in Coached Health.",
+                      "This is for the Coached Health program with the coach.", "The Coached Health program is what I signed up for.",
+                      "I started Coached Health in the spring."],
+    'halden_health': ["This is through the Halden Health program.", "I am in the Halden Health program.", "This is about Halden Health.",
+                      "I am a Halden Health patient.", "This is for the Halden Health program my doctor set up.", "My care team is Halden Health."],
     'subscription_account': ["This is about my subscription.", "Regarding my subscription:", "This is about my subscription account.",
                              "It is about my Loop subscription.", "This concerns my monthly subscription.", "My subscription, not a single order."],
 }
@@ -185,30 +185,30 @@ EMAIL_NPS_P = 0.08      # share of emails that carry an NPS score (survey follow
 # Python port of rules.js productAliases / components and classify.detectProduct, used only to verify that the
 # rendered text names the labelled product. Keep in step with js/rules.js when aliases change.
 _ALIASES = [
-    (re.compile(r"\bnext ?gen\b|\bready[- .]?to[- .]?eat\b|\bnextgen\b", re.I), 'prolon_nextgen', 3),
-    (re.compile(r"\b5[- .]?day\b|\bfive[- ]day\b|\bfmd\b|\bfasting[- .]?mimicking\b|\bkit\b|\bprolon\b|\bpro ?lon\b", re.I), 'prolon_5day', 2),
-    (re.compile(r"\breset\b|\b1[- .]?day\b|\bone[- .]day\b", re.I), 'prolon_reset', 3),
-    (re.compile(r"\b5:2\b|\bfive[- .]two\b|\b5[- ]2 (plan|program|kit|prolon)\b", re.I), 'prolon_52', 3),
-    (re.compile(r"\bfast(ing)?[- ]?bars?\b|\bintermittent fasting bars?\b", re.I), 'fast_bar', 3),
-    (re.compile(r"\bshakes?\b|\bfasting shake\b", re.I), 'fasting_shake', 3),
-    (re.compile(r"\bl[- .]?protein\b|\bprotein powder\b|\bplant protein\b", re.I), 'l_protein', 3),
-    (re.compile(r"\bl[- .]?pills?\b|\bnr[- ]?1 (pill|supplement|capsule)s?\b", re.I), 'l_pill', 3),
+    (re.compile(r"\bnext ?gen\b|\bready[- .]?to[- .]?eat\b|\bnextgen\b", re.I), 'renewa_nextgen', 3),
+    (re.compile(r"\b5[- .]?day\b|\bfive[- ]day\b|\bfmd\b|\bfasting[- .]?mimicking\b|\bkit\b|\brenewa\b", re.I), 'renewa_5day', 2),
+    (re.compile(r"\breset\b|\b1[- .]?day\b|\bone[- .]day\b", re.I), 'renewa_reset', 3),
+    (re.compile(r"\b5:2\b|\bfive[- .]two\b|\b5[- ]2 (plan|program|kit|renewa)\b", re.I), 'renewa_52', 3),
+    (re.compile(r"\bfuel[- ]?bars?\b|\bintermittent fasting bars?\b", re.I), 'fuel_bar', 3),
+    (re.compile(r"\bshakes?\b|\blean shake\b", re.I), 'lean_shake', 3),
+    (re.compile(r"\bhalden[- .]?protein\b|\bprotein powder\b|\bplant protein\b", re.I), 'halden_protein', 3),
+    (re.compile(r"\bhalden[- .]?dail(?:y|ies)\b|\bnr[- ]?1 (pill|supplement|capsule)s?\b", re.I), 'halden_daily', 3),
     (re.compile(r"\bstarter[- ]pack\b|\blongevity starter\b", re.I), 'starter_pack', 3),
-    (re.compile(r"\bguided( health)?\b|\bcoach(ing|es)?\b|\bdietitian\b|\bnutritionist\b", re.I), 'guided_health', 2),
-    (re.compile(r"\bdiabetes remission\b|\ba1c\b|\bhba1c\b|\bmetabolic health program\b|\bmetformin\b|\bl[- ]?nutra health\b", re.I), 'lnutra_health', 2),
+    (re.compile(r"\bcoached( health)?\b|\bcoach(ing|es)?\b|\bdietitian\b|\bnutritionist\b", re.I), 'coached_health', 2),
+    (re.compile(r"\bdiabetes remission\b|\ba1c\b|\bhba1c\b|\bmetabolic health program\b|\bmetformin\b|\bhalden health\b", re.I), 'halden_health', 2),
     (re.compile(r"\bsubscription\b|\bsubscribe[ds]?\b|\bauto[- .]?renew(al|ed)?\b|\bautoship\b|\bloop\b|\bmembership\b|\brecurring\b", re.I), 'subscription_account', 2),
 ]
 _COMPONENT_RES = [re.compile(p, re.I) for p in (
     r"\bminestrone[- ]?(and |&|with |\+ )?quinoa\b|\bquinoa minestrone\b", r"\bbroccoli[- ]?(and |&|with |\+ )?quinoa\b|\bquinoa broccoli\b",
     r"\bminestrone\b", r"\btomato (soup|bisque)?\b", r"\bvegetable (soup|quinoa)?\b|\bveggie soup\b", r"\bartichoke\b", r"\bbroccoli\b",
-    r"\bmushroom\b", r"\bl[- ]?drink\b|\bglycerol\b|\bglycerin\b", r"\bchoco[- ]?crisp\b|\bchocolate crisp\b|\bcrisp bar\b",
-    r"\bl[- ]?bars?\b|\bnut[- ]based bars?\b|\bnut bars?\b", r"\bolives?\b", r"\bkale crackers?\b|\bcrackers?\b", r"\bnr[- ]?1\b",
+    r"\bmushroom\b", r"\bhalden[- ]?drink\b|\bglycerol\b|\bglycerin\b", r"\bchoco[- ]?crisp\b|\bchocolate crisp\b|\bcrisp bar\b",
+    r"\bhalden[- ]?bars?\b|\bnut[- ]based bars?\b|\bnut bars?\b", r"\bolives?\b", r"\bkale crackers?\b|\bcrackers?\b", r"\bnr[- ]?1\b",
     r"\balgal oil\b|\bomega[- ]3 (capsule|softgel|supplement)s?\b|\bdha\b", r"\b(herbal|spearmint|hibiscus|lemon spearmint) tea\b|\btea bags?\b|\bteas?\b")]
 _NOT_PRODUCT = re.compile(
     r"\b(password|pass ?code|pin|link|email|account|timer|tracker|app|progress|streak|counter|browser|cache|phone|device|router|settings?) reset\b"
     r"|\breset (my |the |your )?(password|pass ?code|pin|link|email|account|timer|tracker|app|progress|streak|counter|browser|cache|phone|device|router|settings?)\b"
     r"|\bgold[- ]?bar\b|\bsalad bar\b|\bstatus bar\b|\bprogress bar\b|\bcandy bars?\b|\bprotein shake\b", re.I)
-_KIT_LIKE = {'prolon_5day', 'prolon_nextgen', 'prolon_reset', 'prolon_52', 'starter_pack', 'general', 'subscription_account'}
+_KIT_LIKE = {'renewa_5day', 'renewa_nextgen', 'renewa_reset', 'renewa_52', 'starter_pack', 'general', 'subscription_account'}
 
 
 def detect_product(text, subject):
@@ -236,50 +236,50 @@ def detect_product(text, subject):
     if best in _KIT_LIKE and best == 'general':
         for rx in _COMPONENT_RES:
             if rx.search(t) or (subj and rx.search(subj)):
-                best = 'prolon_5day'
+                best = 'renewa_5day'
                 break
     return best
-FOOD = KIT | {'fast_bar', 'fasting_shake', 'l_protein', 'starter_pack'}
+FOOD = KIT | {'fuel_bar', 'lean_shake', 'halden_protein', 'starter_pack'}
 ANY = set(PRODUCTS)
-CONSUMER = {'prolon_5day', 'prolon_nextgen', 'prolon_reset', 'prolon_52', 'fast_bar', 'fasting_shake', 'l_protein',
-            'l_pill', 'starter_pack'}
-PRICE = {'prolon_5day': 199, 'prolon_nextgen': 210, 'prolon_reset': 45, 'prolon_52': 149, 'fast_bar': 40,
-         'fasting_shake': 45, 'l_protein': 50, 'l_pill': 35, 'starter_pack': 89, 'guided_health': 149,
-         'lnutra_health': 299, 'subscription_account': 199, 'general': 199}
+CONSUMER = {'renewa_5day', 'renewa_nextgen', 'renewa_reset', 'renewa_52', 'fuel_bar', 'lean_shake', 'halden_protein',
+            'halden_daily', 'starter_pack'}
+PRICE = {'renewa_5day': 199, 'renewa_nextgen': 210, 'renewa_reset': 45, 'renewa_52': 149, 'fuel_bar': 40,
+         'lean_shake': 45, 'halden_protein': 50, 'halden_daily': 35, 'starter_pack': 89, 'coached_health': 149,
+         'halden_health': 299, 'subscription_account': 199, 'general': 199}
 VARIANTS = {
-    'prolon_5day': ['Original', 'Soup Variety', 'Original'],
-    'prolon_nextgen': ['Ready-to-eat', 'Ready-to-eat', 'Variety'],
-    'fast_bar': ['Nut-Based', 'Choco Crisp', 'Nut-Based'],
-    'fasting_shake': ['Vanilla', 'Chocolate'],
-    'l_protein': ['Vanilla', 'Chocolate'],
+    'renewa_5day': ['Original', 'Soup Variety', 'Original'],
+    'renewa_nextgen': ['Ready-to-eat', 'Ready-to-eat', 'Variety'],
+    'fuel_bar': ['Nut-Based', 'Choco Crisp', 'Nut-Based'],
+    'lean_shake': ['Vanilla', 'Chocolate'],
+    'halden_protein': ['Vanilla', 'Chocolate'],
 }
 
 # Which products may carry a given subcategory (None = any product).
 SUB_PRODUCTS = {
-    'soup_taste': KIT, 'texture': KIT | {'fast_bar', 'fasting_shake', 'l_protein'}, 'l_drink_taste': KIT,
-    'olives': KIT, 'bar_taste': KIT | {'fast_bar'}, 'portion': KIT | {'fast_bar'}, 'expiry_short_dated': FOOD,
-    'hard_bits': KIT | {'fast_bar'}, 'shell_fragment': KIT | {'fast_bar'}, 'allergen_exposure': FOOD,
-    'mold_spoilage': KIT | {'fast_bar'}, 'undeclared_allergen': FOOD,
-    'missing_item': FOOD, 'welcome_kit_missing': KIT, 'leaking': KIT, 'crushed_melted': KIT | {'fast_bar'},
-    'damaged_seal': FOOD | {'l_pill'},
-    'hunger': KIT, 'headache': KIT | {'l_pill'}, 'fatigue': KIT, 'dizziness': KIT, 'brain_fog': KIT,
-    'nausea_gi': KIT | {'l_pill', 'fasting_shake'}, 'cold': KIT, 'sleep': KIT | {'l_pill'},
-    'inulin_ibs': KIT | {'fast_bar', 'fasting_shake', 'l_protein'},
-    'heat_damage': KIT | {'fast_bar'},
-    'weight_loss': KIT | {'guided_health', 'lnutra_health'}, 'no_results': KIT | {'l_pill', 'guided_health'},
-    'regain': KIT | {'guided_health'}, 'energy_clarity': KIT | {'fast_bar', 'l_pill'},
-    'labs_biomarkers': KIT | {'lnutra_health', 'guided_health'},
-    'nextgen_taste': {'prolon_nextgen'}, 'convenience': {'prolon_nextgen', 'fast_bar', 'fasting_shake', 'prolon_reset'},
-    'results_praise': KIT | {'guided_health', 'lnutra_health'},
-    'coffee_exercise': KIT, 'refeed_transition': KIT, 'cycle_frequency': KIT | {'guided_health'},
-    'medications': KIT | {'l_pill', 'lnutra_health'}, 'general_question': KIT | {'fast_bar', 'l_pill', 'guided_health'},
+    'soup_taste': KIT, 'texture': KIT | {'fuel_bar', 'lean_shake', 'halden_protein'}, 'halden_drink_taste': KIT,
+    'olives': KIT, 'bar_taste': KIT | {'fuel_bar'}, 'portion': KIT | {'fuel_bar'}, 'expiry_short_dated': FOOD,
+    'hard_bits': KIT | {'fuel_bar'}, 'shell_fragment': KIT | {'fuel_bar'}, 'allergen_exposure': FOOD,
+    'mold_spoilage': KIT | {'fuel_bar'}, 'undeclared_allergen': FOOD,
+    'missing_item': FOOD, 'welcome_kit_missing': KIT, 'leaking': KIT, 'crushed_melted': KIT | {'fuel_bar'},
+    'damaged_seal': FOOD | {'halden_daily'},
+    'hunger': KIT, 'headache': KIT | {'halden_daily'}, 'fatigue': KIT, 'dizziness': KIT, 'brain_fog': KIT,
+    'nausea_gi': KIT | {'halden_daily', 'lean_shake'}, 'cold': KIT, 'sleep': KIT | {'halden_daily'},
+    'inulin_ibs': KIT | {'fuel_bar', 'lean_shake', 'halden_protein'},
+    'heat_damage': KIT | {'fuel_bar'},
+    'weight_loss': KIT | {'coached_health', 'halden_health'}, 'no_results': KIT | {'halden_daily', 'coached_health'},
+    'regain': KIT | {'coached_health'}, 'energy_clarity': KIT | {'fuel_bar', 'halden_daily'},
+    'labs_biomarkers': KIT | {'halden_health', 'coached_health'},
+    'nextgen_taste': {'renewa_nextgen'}, 'convenience': {'renewa_nextgen', 'fuel_bar', 'lean_shake', 'renewa_reset'},
+    'results_praise': KIT | {'coached_health', 'halden_health'},
+    'coffee_exercise': KIT, 'refeed_transition': KIT, 'cycle_frequency': KIT | {'coached_health'},
+    'medications': KIT | {'halden_daily', 'halden_health'}, 'general_question': KIT | {'fuel_bar', 'halden_daily', 'coached_health'},
     'new_flavor': FOOD, 'allergen_free': FOOD, 'sample_pack': KIT | {'starter_pack'},
     'unwanted_addon': CONSUMER, 'promo_code': CONSUMER | {'starter_pack'},
-    'app_bug': KIT | {'guided_health', 'general', 'subscription_account'}, 'longer_program': {'prolon_5day', 'prolon_nextgen'},
-    'fainting': {'prolon_5day', 'prolon_nextgen'}, 'er_hospital': {'prolon_5day', 'prolon_nextgen'}, 'chest_pain': {'prolon_5day', 'prolon_nextgen'},
-    'hypoglycemia_medication': {'prolon_5day', 'prolon_nextgen'}, 'allergic_reaction': {'prolon_5day', 'prolon_nextgen', 'fast_bar'},
+    'app_bug': KIT | {'coached_health', 'general', 'subscription_account'}, 'longer_program': {'renewa_5day', 'renewa_nextgen'},
+    'fainting': {'renewa_5day', 'renewa_nextgen'}, 'er_hospital': {'renewa_5day', 'renewa_nextgen'}, 'chest_pain': {'renewa_5day', 'renewa_nextgen'},
+    'hypoglycemia_medication': {'renewa_5day', 'renewa_nextgen'}, 'allergic_reaction': {'renewa_5day', 'renewa_nextgen', 'fuel_bar'},
     'wrong_item_sent': FOOD,
-    'per_day_cost': KIT, 'bundle_value': KIT | {'starter_pack', 'fast_bar'},
+    'per_day_cost': KIT, 'bundle_value': KIT | {'starter_pack', 'fuel_bar'},
 }
 
 # ---------------------------------------------------------------------------
@@ -426,15 +426,15 @@ P, N, G = 'positive', 'neutral', 'negative'
 OPENERS = {
     P: ["Hi team,", "Hello,", "Hi there,", "Good morning,", "Just wanted to say thank you.",
         "I rarely write reviews but I had to share this.", "Quick note from a happy customer.",
-        "Hi ProLon team,", "Hello from a {cycle_n}-time customer.", "I finished my kit yesterday and wanted to write in.",
-        "Hi all,", "Good afternoon,", "Hey there,", "Hello ProLon,", "Morning!", "Hi, quick note.",
+        "Hi Renewa team,", "Hello from a {cycle_n}-time customer.", "I finished my kit yesterday and wanted to write in.",
+        "Hi all,", "Good afternoon,", "Hey there,", "Hello Renewa,", "Morning!", "Hi, quick note.",
         "I do not usually write to companies, but here goes.", "Sharing some feedback while it is fresh.",
         "Hi, longtime customer here.", "Hello, I wanted to pass this along.", "Writing in with a bit of good news.",
         "Hi, just back from a trip and catching up on email.", "Hi, my wife suggested I write this.", "Hi, one happy customer checking in.",
         "Hi, following up after my last order.", "Hello, a note for whoever reads these.", "Hi, no complaints, just feedback.",
-        "Hi ProLon, my second note this year.", "Hello, feedback from {first_name} in {region_name}.", "Hi, this is going to be a nice email for once."],
+        "Hi Renewa, my second note this year.", "Hello, feedback from {first_name} in {region_name}.", "Hi, this is going to be a nice email for once."],
     N: ["Hi,", "Hello,", "Quick question.", "Hi there,", "Afternoon,", "Hi team, I have a question.",
-        "Hello ProLon,", "Hi, first time doing this.", "Hi, I am on day {day} and had a question.",
+        "Hello Renewa,", "Hi, first time doing this.", "Hi, I am on day {day} and had a question.",
         "Hello, I ordered {product} last week.", "Hi, hoping you can clarify something.", "Hello, small question before I start.",
         "Hi, a quick one.", "Good morning, question for the team.", "Hi, not sure who to ask.", "Hello, checking on something.",
         "Hi, I looked through the FAQ and could not find this.", "Hi, planning my next round and wondering about a detail.",
@@ -450,7 +450,7 @@ OPENERS = {
         "Hi, I have been patient but this is getting ridiculous.", "Writing again because nothing has changed.",
         "Hi, I did not expect to have to write this.", "Hello, order {order_id} has been a mess.", "Hi, this has been a poor experience.",
         "I am really annoyed and I want someone to look at this.", "Hello, I am upset about how this was handled.",
-        "Hi, I have given this a fair chance and I am done being patient.", "Hello ProLon, this one is a complaint.",
+        "Hi, I have given this a fair chance and I am done being patient.", "Hello Renewa, this one is a complaint.",
         "Hi, this is disappointing for a product at this price.", "I am writing because chat could not help.",
         "Hello, this needs attention today.", "Hi, I am angry about this and I want it on record.", "Hi, not what I expected from you.",
         "Hi, I have tried to be understanding but this is too much.", "Hello, this is the third problem in a row.", "Hi, I would like an explanation."],
@@ -584,7 +584,7 @@ CORES = {
         "Locked out of my account after the update. The reset link never comes and chat cannot help."],
         N: ["How do I merge my two accounts? I checked out as a guest once and now have orders in two places.",
             "How do I change the email address on my account and subscription?"]},
-    'app_bug': {G: ["The ProLon app crashes every time I open the day {day} tracker. Reinstalled twice. Broken and frustrating.",
+    'app_bug': {G: ["The Renewa app crashes every time I open the day {day} tracker. Reinstalled twice. Broken and frustrating.",
                     "The app keeps logging me out and the timer resets to zero. Buggy."],
                 N: ["Is there an Android version of the app? The tracker only shows up on my wife's iPhone.",
                     "Does the app sync with Apple Health? Mine stopped syncing after the update."],
@@ -631,11 +631,11 @@ CORES = {
         "No welcome kit in the box. No booklet, no schedule card, nothing. Disappointing start.",
         "The instructions were not included. How do I know which soup goes with which day?"]},
     'leaking': {G: [
-        "The L-Drink bottle leaked all over the day {day} box. Everything is sticky and the crackers are soaked.",
-        "One L-Drink was leaking when I opened the kit, half the bottle gone and the box is stained.",
+        "The Halden Drink bottle leaked all over the day {day} box. Everything is sticky and the crackers are soaked.",
+        "One Halden Drink was leaking when I opened the kit, half the bottle gone and the box is stained.",
         "The {component} was leaking inside the shipping box. The cardboard was wet through.",
-        "Leaked L-Drink again. Second kit in a row where a bottle was leaking on arrival.",
-        "The L-Drink cap was loose and the glycerol leaked into the soup pouches. Sticky mess."]},
+        "Leaked Halden Drink again. Second kit in a row where a bottle was leaking on arrival.",
+        "The Halden Drink cap was loose and the glycerol leaked into the soup pouches. Sticky mess."]},
     'crushed_melted': {G: [
         "The box arrived crushed and the kale crackers are dust. The bars are melted.",
         "Crushed box, dented soup cups, and two bars melted flat.",
@@ -662,12 +662,12 @@ CORES = {
                     "The Next Gen {component} is mushy and the vegetables have gone to paste. Texture is off.",
                     "The protein powder is gritty and leaves clumps at the bottom of the glass.",
                     "Slimy texture on the {component}. Could not finish it."]},
-    'l_drink_taste': {G: ["The L-Drink tastes like cough syrup. Awful. I could barely get it down diluted.",
-                          "The glycerol L-Drink is sickly sweet and thick. Nasty even with extra water."],
-                      N: ["Can I mix the L-Drink with sparkling water or does it need to be flat?",
-                          "How much water should I dilute the L-Drink with? The bottle does not say."],
-                      P: ["Did not expect to like the L-Drink but the mint flavor grew on me.",
-                          "The L-Drink is fine diluted and sipped all day. Kept the hunger down."]},
+    'halden_drink_taste': {G: ["The Halden Drink tastes like cough syrup. Awful. I could barely get it down diluted.",
+                          "The glycerol Halden Drink is sickly sweet and thick. Nasty even with extra water."],
+                      N: ["Can I mix the Halden Drink with sparkling water or does it need to be flat?",
+                          "How much water should I dilute the Halden Drink with? The bottle does not say."],
+                      P: ["Did not expect to like the Halden Drink but the mint flavor grew on me.",
+                          "The Halden Drink is fine diluted and sipped all day. Kept the hunger down."]},
     'olives': {G: ["The olives are the only thing I could not eat, they taste like brine soaked in plastic. Awful.",
                    "The olives taste off, mushy and too salty."],
                P: ["The olives were the only edible thing on day 3 and I loved them, please sell them separately.",
@@ -736,7 +736,7 @@ CORES = {
                    N: ["I have IBS. Is the inulin in the {product} going to be a problem?"]},
     # adverse_event (serious ones are planted)
     'fainting': {G: [
-        "My husband fainted on day 3 of ProLon. He passed out in the kitchen and hit his head, we ended up calling the paramedics.",
+        "My husband fainted on day 3 of Renewa. He passed out in the kitchen and hit his head, we ended up calling the paramedics.",
         "I fainted at work on day 4 of the fast. Passed out for a few seconds, my coworkers called 911 and paramedics checked me."]},
     'er_hospital': {G: [
         "I ended up in the ER on day 3 with severe dizziness and heart palpitations. They kept me overnight at the hospital.",
@@ -777,7 +777,7 @@ CORES = {
                           "Any discount for buying two {product} at once? The price is a stretch for me."]},
     'per_day_cost': {G: ["$40 a day for a few crackers and soup. I could eat at a nice restaurant for that. Ridiculous."],
                      N: ["What does it work out to per day with the subscription discount?"]},
-    'hsa_fsa': {N: ["Can I pay with my HSA or FSA card? Is ProLon eligible?",
+    'hsa_fsa': {N: ["Can I pay with my HSA or FSA card? Is Renewa eligible?",
                     "Do you provide a letter of medical necessity so I can use my FSA for the {product}?"],
                 G: ["My HSA card was declined even though your FAQ says it is eligible. Annoying."]},
     'bundle_value': {P: ["The 3-box bundle brought the cost down enough that I could commit. Good value.",
@@ -792,7 +792,7 @@ CORES = {
     'slow_response': {G: ["It took {days_waiting} days to get a reply and the reply did not answer my question. Poor service.",
                           "Slow response: a week to hear back and then a template that did not address order {order_id}."],
                       N: ["What is your typical response time? I sent a message yesterday about my order."]},
-    'wrong_item_sent': {G: ["You sent the wrong item. I ordered {product} and received a Fast Bar box instead.",
+    'wrong_item_sent': {G: ["You sent the wrong item. I ordered {product} and received a Fuel Bar box instead.",
                             "You sent the wrong item. I ordered {product} and received the original 5-Day kit instead.",
                             "Wrong flavor sent. I ordered {flavor} and got the other one. Order {order_id}."]},
     'great_agent': {P: [
@@ -834,7 +834,7 @@ CORES = {
                             "Can I have black coffee during the fast? And is a light workout allowed?"],
                         P: ["Followed the light-exercise advice and it made day 3 much easier, thanks.",
                             "Followed the light-exercise advice and it made the fast much easier, thanks."]},
-    'medications': {N: ["I take a low dose of levothyroxine. Should I take it with the L-Drink or separately?",
+    'medications': {N: ["I take a low dose of levothyroxine. Should I take it with the Halden Drink or separately?",
                         "I am on blood pressure medication. Anything I need to adjust during the fast?",
                         "I take a blood thinner. Any interaction with the {product}?"]},
     'refeed_transition': {N: ["What should the refeed day look like? Can I eat a regular dinner on day 6?",
@@ -881,7 +881,7 @@ CORES = {
         "The Next Gen soups are so much better than the old powder. The ready-to-eat minestrone is delicious.",
         "Next Gen taste is a huge upgrade. Real vegetables, real flavor, genuinely enjoyable.",
         "The ready-to-eat {component} is delicious, like real soup. Next Gen is a big improvement."]},
-    'general_praise': {P: ["Five stars. Love ProLon, love the mission, love the results.",
+    'general_praise': {P: ["Five stars. Love Renewa, love the mission, love the results.",
                            "Thank you for a great product. Recommending it to my whole family.",
                            "Great product, great company. No complaints at all.",
                            "Loved it. Easy to follow, felt great, would do it again.",
@@ -909,13 +909,13 @@ SUBJECTS = {
         N: ["Tracking for order {order_id}", "Shipping time question", "Do you ship to Canada?", "In transit?"],
         P: ["Fast shipping!", "Arrived early"]},
     'missing_damaged': {
-        G: ["Missing {component}", "L-Drink leaked everywhere", "Welcome kit missing", "Box arrived crushed",
+        G: ["Missing {component}", "Halden Drink leaked everywhere", "Welcome kit missing", "Box arrived crushed",
             "Broken seal on soup", "Item missing from order {order_id}", "Leaking bottle in my kit",
             "Damaged kit"]},
     'taste_quality': {
-        G: ["Soups taste like astronaut food", "Terrible taste", "Gritty texture", "L-Drink is undrinkable",
+        G: ["Soups taste like astronaut food", "Terrible taste", "Gritty texture", "Halden Drink is undrinkable",
             "The olives", "Tiny portions", "Short expiration date", "Disappointed with the {component}"],
-        N: ["Soup consistency question", "Mixing the L-Drink", "Portion size?"],
+        N: ["Soup consistency question", "Mixing the Halden Drink", "Portion size?"],
         P: ["Soups are better than expected", "Loved the {component}", "Next Gen soups are delicious",
             "Actually tasty", "Olives are the best part"]},
     'foreign_material_allergen': {
@@ -929,7 +929,7 @@ SUBJECTS = {
             "Dizziness on day {day}"],
         P: ["Rough day 2, amazing day 4", "Energy on day 4", "Hunger disappeared"]},
     'adverse_event': {
-        G: ["Fainted on day 3", "ER visit during ProLon", "Serious allergic reaction", "Blood sugar crash on metformin",
+        G: ["Fainted on day 3", "ER visit during Renewa", "Serious allergic reaction", "Blood sugar crash on metformin",
             "Chest pain, went to ER", "Passed out during the fast", "Hospital visit after day 2"]},
     'efficacy_results': {
         P: ["Lost 6 lbs!", "Results after 3 cycles", "A1c dropped", "Energy on day 4", "Down {lbs} lbs",
@@ -1012,16 +1012,16 @@ SUB_SUBJECTS = {
                               N: ["Do you ship to Canada?", "Duties prepaid?"]},
     'missing_item': {G: ["Missing {component}", "Item missing from order {order_id}", "Missing item in day {day} box", "Order {order_id} short one box"]},
     'welcome_kit_missing': {G: ["Welcome kit missing", "No instructions in the box", "Missing welcome kit"]},
-    'leaking': {G: ["L-Drink leaked everywhere", "Leaking bottle in my kit", "Leaked L-Drink, order {order_id}"]},
+    'leaking': {G: ["Halden Drink leaked everywhere", "Leaking bottle in my kit", "Leaked Halden Drink, order {order_id}"]},
     'crushed_melted': {G: ["Box arrived crushed", "Crushed box, melted bars", "Damaged kit", "Crushed box, broken bars"]},
     'damaged_seal': {G: ["Broken seal on soup", "Damaged seal on {component}", "Puffed pouch, seal broken", "Seal broken on arrival"]},
     'soup_taste': {G: ["Soups taste like astronaut food", "Disappointed with the {component}", "Soup taste", "Next Gen soups taste off"],
                    N: ["Soup consistency question", "Hot or cold?", "Question about the {component}"],
                    P: ["Soups are better than expected", "Loved the {component}", "Actually tasty"]},
     'texture': {G: ["Gritty texture", "Chalky and clumpy", "Texture problem", "Mushy texture"]},
-    'l_drink_taste': {G: ["L-Drink is undrinkable", "L-Drink tastes like cough syrup"],
-                      N: ["Mixing the L-Drink", "How much water for the L-Drink?"],
-                      P: ["L-Drink grew on me", "L-Drink is fine diluted"]},
+    'halden_drink_taste': {G: ["Halden Drink is undrinkable", "Halden Drink tastes like cough syrup"],
+                      N: ["Mixing the Halden Drink", "How much water for the Halden Drink?"],
+                      P: ["Halden Drink grew on me", "Halden Drink is fine diluted"]},
     'olives': {G: ["The olives", "Olives taste off"],
                P: ["Olives are the best part", "Sell the olives separately"]},
     'bar_taste': {G: ["Stale bar", "Bar taste", "Bar is too sweet"],
@@ -1113,7 +1113,7 @@ SUB_SUBJECTS = {
     'nextgen_taste': {P: ["Love the Next Gen soups", "Next Gen is a big upgrade", "Ready-to-eat soups are delicious"]},
     'general_praise': {P: ["Five stars", "Great product", "Recommending to everyone", "Thank you!"]},
     'fainting': {G: ["Fainted on day 3", "Passed out during the fast", "My husband fainted"]},
-    'er_hospital': {G: ["ER visit during ProLon", "Hospital visit after day 2", "Kept overnight at the hospital"]},
+    'er_hospital': {G: ["ER visit during Renewa", "Hospital visit after day 2", "Kept overnight at the hospital"]},
     'allergic_reaction': {G: ["Serious allergic reaction", "Allergic reaction, used EpiPen"]},
     'hypoglycemia_medication': {G: ["Blood sugar crash on metformin", "Hypoglycemia on day 2"]},
     'chest_pain': {G: ["Chest pain, went to ER", "Chest pain and palpitations"]},
@@ -1125,12 +1125,12 @@ AFFECT_G = ["Really frustrating.", "Very disappointed.", "This is unacceptable."
 AFFECT_P = ["Love it.", "So happy with this.", "Excellent.", "Really pleased.", "Great experience.", "Thrilled.",
             "Wonderful.", "Could not be happier.", "Very satisfied.", "Highly recommend.", "Delighted."]
 
-# Product-fit rules for cores, openers and closers (PR: no soup on an L-Pill, no day 4 on a 1-Day Reset, no powder on Next Gen).
-MULTIDAY_KITS = {'prolon_5day', 'prolon_nextgen'}
-NON_KIT_CONSUMER = {'fast_bar', 'fasting_shake', 'l_protein', 'l_pill'}
-PROGRAMS = {'guided_health', 'lnutra_health', 'subscription_account'}
+# Product-fit rules for cores, openers and closers (PR: no soup on a Halden Daily, no day 4 on a 1-Day Reset, no powder on Next Gen).
+MULTIDAY_KITS = {'renewa_5day', 'renewa_nextgen'}
+NON_KIT_CONSUMER = {'fuel_bar', 'lean_shake', 'halden_protein', 'halden_daily'}
+PROGRAMS = {'coached_health', 'halden_health', 'subscription_account'}
 RE_MULTIDAY = re.compile(r"\{day\}|\bday[- ][2-6]\b|\bday 3 and 4\b|\bday 2 and 3\b|\bfive days\b|\bwhole five\b|\bday-by-day\b|\b7-day option\b|\bfelt too short\b", re.I)
-RE_KIT_FOOD = re.compile(r"\bsoups?\b|\bl-drink\b|\bolives?\b|\bcrackers?\b|\btea\b|\bkit\b|\bminestrone\b|\bastronaut\b|\bsoup cups?\b|\bglycerol\b|\bwelcome kit\b|\bthe fast\b|\bfasting kit\b|\bpouch(es)?\b", re.I)
+RE_KIT_FOOD = re.compile(r"\bsoups?\b|\bhalden drink\b|\bolives?\b|\bcrackers?\b|\btea\b|\bkit\b|\bminestrone\b|\bastronaut\b|\bsoup cups?\b|\bglycerol\b|\bwelcome kit\b|\bthe fast\b|\bfasting kit\b|\bpouch(es)?\b", re.I)
 RE_CYCLE = re.compile(r"\bcycles?\b|\brefeed\b|\btransition day\b|\bthe fast\b|\bfasting\b|\bthe 5 days\b|\bmy fast\b", re.I)
 RE_POWDER = re.compile(r"\bpowder(ed)?\b|\bdissolve\b|\bastronaut\b|\bsoup packets?\b", re.I)
 RE_BAR_ONLY = re.compile(r"\bbars?\b|\bnutty\b|\bchoco crisp\b", re.I)
@@ -1140,36 +1140,36 @@ RE_PROGRAM_BAD = re.compile(r"\bbars?\b|\bshake\b|\bbox(es)?\b|\bmelted?\b|\bpow
 RE_SHAKE_BAD = re.compile(r"\bbars?\b|\bsawdust\b|\bcrumbly\b|\bcapsule\b|\bnutty\b", re.I)
 RE_BAR_BAD = re.compile(r"\bshake\b|\bblend\b|\bglass\b|\bprotein powder\b|\bcapsule\b|\bdiluted?\b", re.I)
 RE_PROTEIN_BAD = re.compile(r"\bbars?\b|\bsawdust\b|\bcrumbly\b|\bcapsule\b|\bnutty\b|\bmelted?\b")
-RE_PLACEHOLDER_ONLY = re.compile(r"Fast Bar box instead|original 5-Day kit instead", re.I)
+RE_PLACEHOLDER_ONLY = re.compile(r"Fuel Bar box instead|original 5-Day kit instead", re.I)
 
 
 def core_fits(text, prod):
     """True when a template line can plausibly describe the labelled product."""
     t = text
     if 'Next Gen' in t or 'ready-to-eat' in t or 'Ready-to-eat' in t:
-        if prod != 'prolon_nextgen':
+        if prod != 'renewa_nextgen':
             return False
-    if prod == 'prolon_nextgen' and RE_POWDER.search(t):
+    if prod == 'renewa_nextgen' and RE_POWDER.search(t):
         return False
-    if prod == 'fast_bar' and 'Fast Bar box instead' in t:
+    if prod == 'fuel_bar' and 'Fuel Bar box instead' in t:
         return False
-    if prod == 'prolon_5day' and 'original 5-Day kit instead' in t:
+    if prod == 'renewa_5day' and 'original 5-Day kit instead' in t:
         return False
     if prod in MULTIDAY_KITS or prod == 'general':
         return True
-    if prod in ('prolon_reset', 'prolon_52', 'starter_pack'):
-        # one or two fasting days: soups and the L-Drink exist, day 3-6 and "five days" do not
+    if prod in ('renewa_reset', 'renewa_52', 'starter_pack'):
+        # one or two fasting days: soups and the Halden Drink exist, day 3-6 and "five days" do not
         return not RE_MULTIDAY.search(t)
     if prod in NON_KIT_CONSUMER:
         if RE_MULTIDAY.search(t) or RE_KIT_FOOD.search(t) or RE_CYCLE.search(t):
             return False
-        if prod == 'l_pill' and RE_PILL_BAD.search(t):
+        if prod == 'halden_daily' and RE_PILL_BAD.search(t):
             return False
-        if prod == 'fasting_shake' and RE_SHAKE_BAD.search(t):
+        if prod == 'lean_shake' and RE_SHAKE_BAD.search(t):
             return False
-        if prod == 'l_protein' and RE_PROTEIN_BAD.search(t):
+        if prod == 'halden_protein' and RE_PROTEIN_BAD.search(t):
             return False
-        if prod == 'fast_bar' and RE_BAR_BAD.search(t):
+        if prod == 'fuel_bar' and RE_BAR_BAD.search(t):
             return False
         return True
     if prod in PROGRAMS:
@@ -1234,8 +1234,8 @@ REVIEW_VERDICT = {
     G: ["Would not buy again.", "One star.", "Not recommended.", "Save your money."],
 }
 QUOTED_TAILS = [
-    "\n\nOn {qdate}, L-Nutra Customer Care <care@prolonlife.com> wrote:\n> Thank you for contacting ProLon Customer Care. We received your message and\n> a specialist responds within one business day.\n> Order reference: {order_id}\n",
-    "\n\nOn {qdate}, L-Nutra Customer Care <care@prolonlife.com> wrote:\n> Hi {first_name}, thanks for reaching out! Could you share a photo of the\n> packaging and the lot number printed on the box?\n> Best, {agent}\n",
+    "\n\nOn {qdate}, Halden Nutrition Customer Care <care@renewa-kit.com> wrote:\n> Thank you for contacting Renewa Customer Care. We received your message and\n> a specialist responds within one business day.\n> Order reference: {order_id}\n",
+    "\n\nOn {qdate}, Halden Nutrition Customer Care <care@renewa-kit.com> wrote:\n> Hi {first_name}, thanks for reaching out! Could you share a photo of the\n> packaging and the lot number printed on the box?\n> Best, {agent}\n",
 ]
 SIGNATURES = ["\n--\nSent from my iPhone", "\n\nSent from my iPhone", "\n--\n{first_name} {last_name}\n{phone}",
               "\n\nSent from Outlook for Android"]
@@ -1256,18 +1256,18 @@ NON_EN = {
         ('subscription_billing', 'auto_renew_surprise', "Addebito rinnovo", "Buongiorno, mi è stato addebitato {amount} per un rinnovo automatico che non avevo richiesto. Ordine {order_id}. Vorrei il rimborso."),
         ('subscription_billing', 'refund_status', "Rimborso", "Salve, aspetto il rimborso dell'ordine {order_id} da {days_waiting} giorni. Potete verificare? Grazie, {first_name}"),
         ('shipping_fulfillment', 'lost', "Pacco non arrivato", "Il pacco risulta consegnato ma non è mai arrivato. Ordine {order_id}. Cosa posso fare?"),
-        ('taste_quality', 'l_drink_taste', "L-Drink", "L-Drink ha un sapore molto forte, si può diluire con più acqua? Grazie."),
+        ('taste_quality', 'halden_drink_taste', "Halden Drink", "Halden Drink ha un sapore molto forte, si può diluire con più acqua? Grazie."),
         ('praise', 'general_praise', "Grazie", "Ho finito il mio ciclo di {product} e sono molto soddisfatta. Ottimo prodotto, lo consiglio a tutti!"),
         ('usage_guidance', 'refeed_transition', "Giorno di transizione", "Cosa posso mangiare il sesto giorno? Va bene una cena normale o meglio qualcosa di leggero?"),
         ('side_effects', 'headache', "Mal di testa", "Il terzo giorno ho avuto un forte mal di testa. È normale? Posso prendere qualcosa?"),
-        ('missing_damaged', 'leaking', "Bottiglia rotta", "La bottiglia di L-Drink del giorno {day} perdeva (leaking bottle) e la scatola era tutta bagnata. Ordine {order_id}."),
+        ('missing_damaged', 'leaking', "Bottiglia rotta", "La bottiglia di Halden Drink del giorno {day} perdeva (leaking bottle) e la scatola era tutta bagnata. Ordine {order_id}."),
     ],
 }
 NON_EN_BAND_HINT = {'praise': P, 'usage_guidance': N, 'side_effects': N}
 
 NOISE_TEMPLATES = [
     ('auto_reply', "Automatic reply: {orig}", "I am currently out of the office with limited access to email and return on {ret}. For urgent matters please contact my colleague.\n\n{first_name} {last_name}", 6),
-    ('bounce', "Undeliverable: {orig}", "Delivery has failed to these recipients or groups:\n\n{email}\nThe recipient's mailbox is full and can't accept messages now. Please try resending this message later.\n\nDiagnostic information for administrators:\nGenerating server: mail.prolonlife.com\n{email}\nRemote Server returned '550 5.2.2 Mailbox full'", 3),
+    ('bounce', "Undeliverable: {orig}", "Delivery has failed to these recipients or groups:\n\n{email}\nThe recipient's mailbox is full and can't accept messages now. Please try resending this message later.\n\nDiagnostic information for administrators:\nGenerating server: mail.renewa-kit.com\n{email}\nRemote Server returned '550 5.2.2 Mailbox full'", 3),
     ('newsletter', "{nl}", "View this email in your browser.\n\n{nl_body}\n\nYou are receiving this because you subscribed to our list. Unsubscribe | Update preferences", 2),
 ]
 NEWSLETTERS = [("Your weekly wellness digest: 5 fasting myths debunked", "This week: intermittent fasting vs. fasting mimicking, a Q&A with our dietitian, and 10% off shakes through Sunday."),
@@ -1286,7 +1286,7 @@ CHANNEL_BY_SALES = {
     'dtc_web': {'email': 58, 'chat': 12, 'survey': 12, 'trustpilot_review': 6, 'social': 6, 'phone_note': 6},
     'amazon': {'amazon_review': 62, 'email': 26, 'survey': 12},
     'hcp': {'hcp_portal': 38, 'email': 47, 'phone_note': 15},
-    'lnutra_health': {'email': 70, 'phone_note': 20, 'survey': 10},
+    'halden_health': {'email': 70, 'phone_note': 20, 'survey': 10},
     'employer': {'email': 68, 'survey': 22, 'chat': 10},
     'social_affiliate': {'social': 42, 'email': 38, 'survey': 20},
     'international': {'email': 80, 'chat': 10, 'survey': 10},
@@ -1335,7 +1335,7 @@ SUB_W = {
                              'international_customs': 10},
     'missing_damaged': {'missing_item': 40, 'welcome_kit_missing': 18, 'leaking': 14, 'crushed_melted': 18,
                         'damaged_seal': 10},
-    'taste_quality': {'soup_taste': 36, 'texture': 12, 'l_drink_taste': 14, 'olives': 12, 'bar_taste': 12,
+    'taste_quality': {'soup_taste': 36, 'texture': 12, 'halden_drink_taste': 14, 'olives': 12, 'bar_taste': 12,
                       'portion': 10, 'expiry_short_dated': 4},
     'foreign_material_allergen': {'hard_bits': 25, 'shell_fragment': 20, 'allergen_exposure': 20, 'mold_spoilage': 25,
                                   'undeclared_allergen': 10},
@@ -1353,22 +1353,22 @@ SUB_W = {
     'praise': {'results_praise': 30, 'convenience': 18, 'cs_praise': 14, 'nextgen_taste': 16, 'general_praise': 22},
 }
 PRODUCT_W = {
-    'first_time': {'prolon_5day': 44, 'prolon_nextgen': 20, 'prolon_reset': 12, 'fast_bar': 7, 'fasting_shake': 4,
-                   'l_protein': 3, 'l_pill': 3, 'prolon_52': 2, 'starter_pack': 2, 'general': 3},
-    'repeat': {'prolon_5day': 42, 'prolon_nextgen': 22, 'prolon_reset': 10, 'fast_bar': 8, 'fasting_shake': 5,
-               'l_protein': 4, 'l_pill': 4, 'prolon_52': 3, 'general': 2},
-    'subscriber': {'prolon_5day': 30, 'prolon_nextgen': 14, 'fast_bar': 14, 'fasting_shake': 10, 'l_protein': 8,
-                   'l_pill': 8, 'prolon_52': 4, 'subscription_account': 12},
-    'hcp': {'prolon_5day': 62, 'prolon_nextgen': 20, 'prolon_reset': 6, 'general': 12},
-    'hcp_patient': {'prolon_5day': 60, 'prolon_nextgen': 25, 'prolon_reset': 10, 'general': 5},
-    'lnh_patient': {'lnutra_health': 55, 'prolon_5day': 35, 'prolon_nextgen': 10},
-    'employer': {'prolon_5day': 55, 'prolon_nextgen': 20, 'guided_health': 15, 'fast_bar': 5, 'general': 5},
-    'wholesale': {'prolon_5day': 60, 'prolon_nextgen': 20, 'fast_bar': 10, 'general': 10},
+    'first_time': {'renewa_5day': 44, 'renewa_nextgen': 20, 'renewa_reset': 12, 'fuel_bar': 7, 'lean_shake': 4,
+                   'halden_protein': 3, 'halden_daily': 3, 'renewa_52': 2, 'starter_pack': 2, 'general': 3},
+    'repeat': {'renewa_5day': 42, 'renewa_nextgen': 22, 'renewa_reset': 10, 'fuel_bar': 8, 'lean_shake': 5,
+               'halden_protein': 4, 'halden_daily': 4, 'renewa_52': 3, 'general': 2},
+    'subscriber': {'renewa_5day': 30, 'renewa_nextgen': 14, 'fuel_bar': 14, 'lean_shake': 10, 'halden_protein': 8,
+                   'halden_daily': 8, 'renewa_52': 4, 'subscription_account': 12},
+    'hcp': {'renewa_5day': 62, 'renewa_nextgen': 20, 'renewa_reset': 6, 'general': 12},
+    'hcp_patient': {'renewa_5day': 60, 'renewa_nextgen': 25, 'renewa_reset': 10, 'general': 5},
+    'lnh_patient': {'halden_health': 55, 'renewa_5day': 35, 'renewa_nextgen': 10},
+    'employer': {'renewa_5day': 55, 'renewa_nextgen': 20, 'coached_health': 15, 'fuel_bar': 5, 'general': 5},
+    'wholesale': {'renewa_5day': 60, 'renewa_nextgen': 20, 'fuel_bar': 10, 'general': 10},
 }
 SEGMENT_SALES = {
     'first_time': {'dtc_web': 70, 'amazon': 22, 'social_affiliate': 8}, 'repeat': {'dtc_web': 78, 'amazon': 18, 'social_affiliate': 4},
     'subscriber': {'dtc_web': 88, 'amazon': 12}, 'hcp': {'hcp': 100}, 'hcp_patient': {'hcp': 100},
-    'lnh_patient': {'lnutra_health': 100}, 'employer': {'employer': 100}, 'wholesale': {'hcp': 60, 'international': 40},
+    'lnh_patient': {'halden_health': 100}, 'employer': {'employer': 100}, 'wholesale': {'hcp': 60, 'international': 40},
 }
 # Status mix by age bucket (weights). 'new'/'open' carry no first response, so they are the records that breach the
 # first-response SLA once older than SLA_HOURS[urgency]; 'pending'/'reopened'/'escalated' always carry one.
@@ -1448,7 +1448,7 @@ class Generator:
         r = self.rng
         if sales_channel == 'amazon':
             return '113-%07d-%07d' % (r.i(0, 9999999), r.i(0, 9999999))
-        if sales_channel in ('hcp', 'lnutra_health'):
+        if sales_channel in ('hcp', 'halden_health'):
             return 'PP-%05d' % r.i(10000, 99999)
         return '#1%05d' % r.i(0, 99999)
 
@@ -1532,8 +1532,8 @@ class Generator:
 
     # -- orders --------------------------------------------------------------
     def build_orders(self):
-        shares = {'prolon_5day': 38, 'prolon_nextgen': 17, 'prolon_reset': 15, 'fast_bar': 9, 'fasting_shake': 6,
-                  'l_protein': 5, 'l_pill': 4, 'starter_pack': 2, 'guided_health': 1, 'prolon_52': 3}
+        shares = {'renewa_5day': 38, 'renewa_nextgen': 17, 'renewa_reset': 15, 'fuel_bar': 9, 'lean_shake': 6,
+                  'halden_protein': 5, 'halden_daily': 4, 'starter_pack': 2, 'coached_health': 1, 'renewa_52': 3}
         months = []
         y, m = 2025, 9
         while (y, m) <= (2026, 9):
@@ -1557,7 +1557,7 @@ class Generator:
                         out[p][key] = 0
                         continue
                     share = 0.02
-                if p == 'guided_health' and key < '2025-10':
+                if p == 'coached_health' and key < '2025-10':
                     out[p][key] = 0
                     continue
                 n = int(round(total_m * share * self.rng.u(0.9, 1.1)))
@@ -1587,11 +1587,11 @@ class Generator:
             kw.setdefault('planted', True)
             out.append(kw)
 
-        # E1 Guided Health launch: usage/price/praise on guided_health
+        # E1 Coached Health launch: usage/price/praise on coached_health
         for _ in range(13):
             d = E['E1'][0] + timedelta(r.i(0, (E['E1'][1] - E['E1'][0]).days))
             cat = r.w({'usage_guidance': 55, 'price_value': 30, 'praise': 15})
-            add(d, category=cat, product='guided_health', event='E1', seg_req=('first_time', 'repeat', 'employer'))
+            add(d, category=cat, product='coached_health', event='E1', seg_req=('first_time', 'repeat', 'employer'))
         # E5 double-charge bug: 14 duplicate_charge in 72h
         for k in range(14):
             d = E['E5'][0] + timedelta(k % 3)
@@ -1602,14 +1602,14 @@ class Generator:
             for _ in range(n):
                 d = wk_start + timedelta(r.i(0, 6))
                 add(d, category='foreign_material_allergen', subcategory=r.w({'hard_bits': 60, 'shell_fragment': 40}),
-                    band=G, product='prolon_nextgen', component='soup_minestrone_quinoa', lot=LOT_E6, event='E6',
+                    band=G, product='renewa_nextgen', component='soup_minestrone_quinoa', lot=LOT_E6, event='E6',
                     seg_req=('first_time', 'repeat', 'subscriber', 'hcp_patient', 'employer'))
-        # E8 L-Drink leak ramp: weekly 2 -> 6 -> 11
+        # E8 Halden Drink leak ramp: weekly 2 -> 6 -> 11
         for wk_start, n in ((date(2026, 7, 6), 2), (date(2026, 7, 13), 6), (date(2026, 7, 20), 11)):
             for _ in range(n):
                 d = wk_start + timedelta(r.i(0, 6))
-                add(d, category='missing_damaged', subcategory='leaking', band=G, component='l_drink', event='E8',
-                    product=r.w({'prolon_5day': 70, 'prolon_nextgen': 30}),
+                add(d, category='missing_damaged', subcategory='leaking', band=G, component='halden_drink', event='E8',
+                    product=r.w({'renewa_5day': 70, 'renewa_nextgen': 30}),
                     seg_req=('first_time', 'repeat', 'subscriber', 'hcp_patient', 'employer'))
         # E9 Starter Pack launch: product_request + final sale confusion
         for _ in range(11):
@@ -1620,12 +1620,12 @@ class Generator:
                 seg_req=('first_time', 'repeat'))
         # E10 six serious AEs; two within the last 10 business days before as_of
         aes = [
-            (date(2025, 11, 4), 'fainting', 'prolon_5day', ['intervention'], []),
-            (date(2026, 1, 13), 'er_hospital', 'prolon_5day', ['hospitalization'], []),
-            (date(2026, 3, 19), 'allergic_reaction', 'fast_bar', ['life_threatening', 'intervention'], ['nut_soy_allergy']),
-            (date(2026, 6, 22), 'chest_pain', 'prolon_nextgen', ['hospitalization'], []),
-            (date(2026, 9, 10), 'fainting', 'prolon_5day', ['intervention'], []),
-            (date(2026, 9, 15), 'hypoglycemia_medication', 'prolon_5day', ['hospitalization'], ['glucose_meds']),
+            (date(2025, 11, 4), 'fainting', 'renewa_5day', ['intervention'], []),
+            (date(2026, 1, 13), 'er_hospital', 'renewa_5day', ['hospitalization'], []),
+            (date(2026, 3, 19), 'allergic_reaction', 'fuel_bar', ['life_threatening', 'intervention'], ['nut_soy_allergy']),
+            (date(2026, 6, 22), 'chest_pain', 'renewa_nextgen', ['hospitalization'], []),
+            (date(2026, 9, 10), 'fainting', 'renewa_5day', ['intervention'], []),
+            (date(2026, 9, 15), 'hypoglycemia_medication', 'renewa_5day', ['hospitalization'], ['glucose_meds']),
         ]
         for d, sub, prod, crit, contra in aes:
             add(d, category='adverse_event', subcategory=sub, band=G, product=prod, ae_criteria=crit,
@@ -1633,7 +1633,7 @@ class Generator:
                 channel_req='email')
         # Fresh foreign-material report (received the morning of as_of): open, P0, food_safety, new lot -> live 24h RFR clock
         out.append(dict(received=ct_to_utc(datetime(2026, 9, 16, 8, 40, 12)), planted=True, category='foreign_material_allergen',
-                        subcategory='hard_bits', band=G, product='prolon_nextgen', component='soup_minestrone', lot=LOT_RFR,
+                        subcategory='hard_bits', band=G, product='renewa_nextgen', component='soup_minestrone', lot=LOT_RFR,
                         event='RFR', status_req='new', channel_req='email', seg_req=('first_time', 'repeat', 'subscriber')))
         # E12 noise
         for reason, subj, body, n in NOISE_TEMPLATES:
@@ -1772,7 +1772,7 @@ class Generator:
                     band_c = G if G in CORES[sub_c] else band_c
                 elif P in CORES[sub_c]:
                     band_c = P
-                prod = prod or 'prolon_nextgen'
+                prod = prod or 'renewa_nextgen'
             # product
             allowed_prods = SUB_PRODUCTS.get(sub_c)
             if prod:
@@ -1782,15 +1782,15 @@ class Generator:
                 if cat == 'subscription_billing' and seg == 'subscriber':
                     table['subscription_account'] = table.get('subscription_account', 0) + 20
                 if cat in ('marketing_email',):
-                    table = {'general': 60, 'subscription_account': 20, 'prolon_5day': 20}
+                    table = {'general': 60, 'subscription_account': 20, 'renewa_5day': 20}
                 if cat == 'hcp_practitioner':
-                    table = {'prolon_5day': 60, 'prolon_nextgen': 25, 'general': 15}
+                    table = {'renewa_5day': 60, 'renewa_nextgen': 25, 'general': 15}
                 table = {p: w for p, w in table.items()
-                         if not (p == 'guided_health' and d < E['E1'][0]) and not (p == 'starter_pack' and d < E['E9'][0])}
+                         if not (p == 'coached_health' and d < E['E1'][0]) and not (p == 'starter_pack' and d < E['E9'][0])}
                 if not table:
                     if tries < 30:
                         continue
-                    table = {'prolon_5day': 1}
+                    table = {'renewa_5day': 1}
                 prod_c = r.w(table)
             if allowed_prods is not None and prod_c not in allowed_prods and tries < 40:
                 continue
@@ -1801,22 +1801,22 @@ class Generator:
         r = self.rng
         comp = s.get('component')
         if not comp:
-            if sub in ('l_drink_taste', 'leaking'):
-                comp = 'l_drink'
+            if sub in ('halden_drink_taste', 'leaking'):
+                comp = 'halden_drink'
             elif sub == 'olives':
                 comp = 'olives'
             elif sub == 'bar_taste':
-                comp = r.pick(['l_bar', 'choco_crisp'])
+                comp = r.pick(['halden_bar', 'choco_crisp'])
             elif sub in ('soup_taste', 'hard_bits', 'shell_fragment', 'missing_item', 'damaged_seal', 'nausea_gi',
                          'mold_spoilage', 'texture'):
-                comp = r.pick(SOUPS) if prod in KIT else r.pick(['l_bar', 'choco_crisp'])
+                comp = r.pick(SOUPS) if prod in KIT else r.pick(['halden_bar', 'choco_crisp'])
             elif sub == 'crushed_melted':
                 comp = 'kale_crackers'
         if prod in NON_KIT_CONSUMER or prod in PROGRAMS:
             comp = None   # a bar, shake, capsule or program has no kit component
         agent = r.pick(AGENTS)
-        day = 1 if prod == 'prolon_reset' else r.i(1, 2) if prod == 'prolon_52' else r.i(2, 5)
-        lbs = r.i(1, 3) if prod in ('prolon_reset', 'prolon_52') else r.i(4, 9)
+        day = 1 if prod == 'renewa_reset' else r.i(1, 2) if prod == 'renewa_52' else r.i(2, 5)
+        lbs = r.i(1, 3) if prod in ('renewa_reset', 'renewa_52') else r.i(4, 9)
         return {
             'first_name': cust['first_name'], 'last_name': cust['last_name'], 'product': PRODUCT_SLOT[prod],
             'component': COMPONENT_LABEL.get(comp, ITEM_WORD.get(prod, 'soup')), 'day': day, 'lbs': lbs,
@@ -1831,7 +1831,7 @@ class Generator:
 
     @staticmethod
     def msg_host(email):
-        """Message-ID host for mail a customer sent: their own provider mints the id, not L-Nutra's server."""
+        """Message-ID host for mail a customer sent: their own provider mints the id, not Halden Nutrition's server."""
         domain = (email or 'example.com').split('@')[-1].lower()
         return MSGID_HOSTS.get(domain, domain)
 
@@ -1840,7 +1840,7 @@ class Generator:
 
     def render(self, channel, cat, sub, band, sl, followup=False, mention=None, prod=None):
         r = self.rng
-        # Product realism: a line must fit the labelled product (no soup on an L-Pill, no day 4 on a 1-Day Reset, no powder on Next Gen).
+        # Product realism: a line must fit the labelled product (no soup on a Halden Daily, no day 4 on a 1-Day Reset, no powder on Next Gen).
         def fits(t):
             return core_fits(t, prod)
         cores = [c for c in CORES[sub][band] if fits(c)] or list(CORES[sub][band])
@@ -1856,11 +1856,11 @@ class Generator:
             core1 = self.fill(r.pick(FOLLOWUP_CORES), sl) + ' ' + core1
         if mention:
             core1 = (mention + ' ' + core1) if r.p(0.55) else (core1 + ' ' + mention)
-        # Products whose alias weighs 2 in rules.js (subscription, programs) lose a tie against a stray "ProLon"/"kit":
+        # Products whose alias weighs 2 in rules.js (subscription, programs) lose a tie against a stray "Renewa"/"kit":
         # keep the framing text brand-neutral for them.
-        neutral = prod in ('subscription_account', 'guided_health', 'lnutra_health')
-        openers = [o for o in OPENERS[band] if fits(o) and (not neutral or ('ProLon' not in o and 'kit' not in o))] or list(OPENERS[band])
-        closers = [c for c in CLOSERS[band] if fits(c) and (not neutral or ('ProLon' not in c and 'kit' not in c))] or list(CLOSERS[band])
+        neutral = prod in ('subscription_account', 'coached_health', 'halden_health')
+        openers = [o for o in OPENERS[band] if fits(o) and (not neutral or ('Renewa' not in o and 'kit' not in o))] or list(OPENERS[band])
+        closers = [c for c in CLOSERS[band] if fits(c) and (not neutral or ('Renewa' not in c and 'kit' not in c))] or list(CLOSERS[band])
         if channel != 'email' and band == G and r.p(0.75):
             core1 += ' ' + r.pick(AFFECT_G)
         elif channel != 'email' and band == P and r.p(0.4):
@@ -1908,10 +1908,10 @@ class Generator:
             body = core1 + (' ' + core2 if core2 else '') + ' ' + r.pick(REVIEW_VERDICT[band])
             return subject, body, subj_band, used
         if channel == 'social':
-            tag = r.pick([' #prolon', ' #fastingmimicking', ' @prolon', '', ' #fmd'])
+            tag = r.pick([' #renewa', ' #fastingmimicking', ' @renewa', '', ' #fmd'])
             if neutral:
                 tag = r.pick([' #longevity', '', ' #healthspan'])
-            return subject, ('@ProLon ' if not neutral else '') + core1 + tag, subj_band, used
+            return subject, ('@Renewa ' if not neutral else '') + core1 + tag, subj_band, used
         if channel == 'phone_note':
             agent_name = sl['agent'].rstrip('.') + '.'
             body = 'Call summary by %s Caller %s reports: "%s"' % (agent_name, sl['first_name'], core1)
@@ -1970,7 +1970,7 @@ class Generator:
             band = NON_EN_BAND_HINT.get(cat, G)
             allowed = SUB_PRODUCTS.get(sub)
             if allowed and prod not in allowed:
-                prod = 'prolon_5day'
+                prod = 'renewa_5day'
             sl, comp, agent = self.slots(cust, prod, sub, s, received)
             subject, body = self.fill(subject, sl), self.fill(body, sl)
             if want_mention and prod != 'subscription_account':
@@ -1981,11 +1981,11 @@ class Generator:
         # restricted extras for LNH / HCP patients
         if seg == 'lnh_patient' and language == 'en' and r.p(0.6):
             body += ' ' + r.pick(["For context, my A1c was 7.1 at my last visit and I take metformin twice a day.",
-                                  "My L-Nutra Health dietitian has my latest labs, A1c 6.8.",
+                                  "My Halden Health dietitian has my latest labs, A1c 6.8.",
                                   "I am in the diabetes remission program and my doctor prescribed the monthly cycles."])
         if s.get('lot') and s['lot'] not in body:
             body += ' Lot number ' + s['lot'] + ' is printed on the box.'
-        # When the body alone does not settle the product (a stray "kit" or "ProLon" outweighs it, or nothing names it), most
+        # When the body alone does not settle the product (a stray "kit" or "Renewa" outweighs it, or nothing names it), most
         # customers name it in the subject line, the way real mail does ("Next Gen: hard bits in the soup"). Never touches rules.js.
         if prod in PRODUCT_SHORT and detect_product(body, subject) != prod and (want_mention or r.p(SUBJECT_ALIAS_P)):
             alias = PRODUCT_SHORT[prod]
@@ -2005,7 +2005,7 @@ class Generator:
                 sent = r.u(-0.12, 0.12)
             else:
                 sent = r.u(-0.85, -0.2)
-            if cat == 'taste_quality' and in_win(d_local, 'E7') and prod == 'prolon_nextgen':
+            if cat == 'taste_quality' and in_win(d_local, 'E7') and prod == 'renewa_nextgen':
                 drift = 0.24 * (d_local - E['E7'][0]).days / 60.0
                 lo = {P: 0.25, N: -0.12, G: -0.85}[band]
                 sent = max(lo, sent - drift)
@@ -2177,18 +2177,18 @@ class Generator:
         received = s['received']
         reason = s['noise']
         tpl = next(t for t in NOISE_TEMPLATES if t[0] == reason)
-        orig = r.pick(['Your ProLon order has shipped', 'Re: Your recent order', 'How was your ProLon experience?',
+        orig = r.pick(['Your Renewa order has shipped', 'Re: Your recent order', 'How was your Renewa experience?',
                        'Your subscription renews soon'])
         nl = r.pick(NEWSLETTERS)
         sl = {'orig': orig, 'ret': (received + timedelta(days=r.i(3, 10))).strftime('%B %-d'), 'first_name': cust['first_name'],
               'last_name': cust['last_name'], 'email': cust['email'], 'nl': nl[0], 'nl_body': nl[1]}
         subject, body = tpl[1].format(**sl), tpl[2].format(**sl)
-        from_email = {'auto_reply': cust['email'], 'bounce': 'mailer-daemon@mail.prolonlife.com',
+        from_email = {'auto_reply': cust['email'], 'bounce': 'mailer-daemon@mail.renewa-kit.com',
                       'newsletter': 'hello@' + r.pick(['wellnessweekly.co', 'longevityinsider.com'])}[reason]
         from_name = {'auto_reply': cust['display_name'], 'bounce': 'Mail Delivery System',
                      'newsletter': 'Wellness Weekly'}[reason]
         self.msgid_n += 1
-        msg_host = 'mail.prolonlife.com' if reason == 'bounce' else self.msg_host(from_email)
+        msg_host = 'mail.renewa-kit.com' if reason == 'bounce' else self.msg_host(from_email)
         return {
             'id': None, 'schema_version': SCHEMA_VERSION, 'received_at': iso(received), 'channel': 'email',
             'sales_channel': cust['sales_channel'], 'from_name': from_name, 'from_email': from_email,
@@ -2301,7 +2301,7 @@ class Generator:
             first_rec = min((x['_dt'] for x in recs), default=None)
             if first_rec and datetime.strptime(c['first_seen'], '%Y-%m-%dT%H:%M:%SZ') > first_rec:
                 c['first_seen'] = iso(first_rec - timedelta(days=r.i(1, 200)))
-            base_price = PRICE['prolon_5day']
+            base_price = PRICE['renewa_5day']
             c['orders_12m'] = {'first_time': 1, 'repeat': r.i(2, 4), 'subscriber': r.i(3, 8), 'hcp': r.i(4, 20),
                                'hcp_patient': r.i(1, 3), 'lnh_patient': r.i(2, 6), 'employer': r.i(1, 3),
                                'wholesale': r.i(6, 30)}[seg]
@@ -2327,7 +2327,7 @@ class Generator:
                     p_cancel = min(0.85, p_cancel * 1.4)
                 status = 'cancelled' if r.p(p_cancel) else ('paused' if r.p(0.10) else 'active')
                 cadence = r.w({1: 55, 2: 25, 3: 15, 4: 5})
-                prod = r.w({'prolon_5day': 45, 'prolon_nextgen': 15, 'fast_bar': 15, 'fasting_shake': 10, 'l_protein': 8, 'l_pill': 7})
+                prod = r.w({'renewa_5day': 45, 'renewa_nextgen': 15, 'fuel_bar': 15, 'lean_shake': 10, 'halden_protein': 8, 'halden_daily': 7})
                 c['subscriber'] = True
                 c['subscription_status'] = status
                 c['subscription_cadence_months'] = cadence
@@ -2382,18 +2382,18 @@ class Generator:
             'schema_version': SCHEMA_VERSION, 'seed': SEED, 'generated': GENERATED, 'as_of': iso(AS_OF_UTC),
             'range': [RANGE_FROM.isoformat(), RANGE_TO.isoformat()], 'timezone': TIMEZONE, 'agents': AGENTS,
             'planted_events': [
-                ev('E1', 'E1', 'Guided Health launch', 'emerging', {'unit': 'product', 'value': 'guided_health', 'status': 'new', 'min_recent': 3}),
+                ev('E1', 'E1', 'Coached Health launch', 'emerging', {'unit': 'product', 'value': 'coached_health', 'status': 'new', 'min_recent': 3}),
                 ev('E2', 'E2', 'Black Friday / Cyber Monday surge', 'anomaly', {'metric': 'volume', 'multiplier': 1.6, 'category_share': {'checkout_website': 0.25}}),
                 ev('E3', 'E3', 'Holiday carrier incident', 'anomaly', {'metric': 'volume', 'multiplier': 2.8, 'min_z': 3, 'granularity': 'week', 'category': 'shipping_fulfillment', 'neg_share': 0.7}),
                 ev('E4', 'E4', 'New Year reset wave', 'anomaly', {'metric': 'volume', 'multiplier': 1.8, 'category_share': {'side_effects': 0.22}}),
                 ev('E5', 'E5', 'Double-charge bug', 'p1_cluster', {'subcategory': 'duplicate_charge', 'count': 14, 'hours': 72, 'urgency': 'P1', 'bigram': 'charged twice', 'status': 'new'}),
-                ev('E6', 'E6', 'Foreign material ramp, lot ' + LOT_E6, 'emerging', {'unit': 'lot', 'value': LOT_E6, 'weekly': [1, 6, 11], 'min_z': 3, 'as_of': '2026-05-31', 'urgency': 'P0', 'food_safety': True, 'kit_component': 'soup_minestrone_quinoa', 'product': 'prolon_nextgen'}),
-                dict(ev('E7', 'E7', 'Next Gen taste drift', 'sentiment_drift', {'category': 'taste_quality', 'product': 'prolon_nextgen', 'index_delta_pts': -12}),
-                     category='taste_quality', product='prolon_nextgen'),
-                ev('E8', 'E8', 'L-Drink leak ramp', 'emerging', {'unit': 'subcategory', 'value': 'leaking', 'weekly': [2, 6, 11], 'min_lift': 3, 'kit_component': 'l_drink'}),
+                ev('E6', 'E6', 'Foreign material ramp, lot ' + LOT_E6, 'emerging', {'unit': 'lot', 'value': LOT_E6, 'weekly': [1, 6, 11], 'min_z': 3, 'as_of': '2026-05-31', 'urgency': 'P0', 'food_safety': True, 'kit_component': 'soup_minestrone_quinoa', 'product': 'renewa_nextgen'}),
+                dict(ev('E7', 'E7', 'Next Gen taste drift', 'sentiment_drift', {'category': 'taste_quality', 'product': 'renewa_nextgen', 'index_delta_pts': -12}),
+                     category='taste_quality', product='renewa_nextgen'),
+                ev('E8', 'E8', 'Halden Drink leak ramp', 'emerging', {'unit': 'subcategory', 'value': 'leaking', 'weekly': [2, 6, 11], 'min_lift': 3, 'kit_component': 'halden_drink'}),
                 ev('E9', 'E9', 'Longevity Starter Pack launch', 'emerging', {'unit': 'product', 'value': 'starter_pack', 'status': 'new', 'phrase': 'final sale'}),
                 ev('E10', None, 'Six serious adverse events', 'ae_received', {'serious_ae_count': 6, 'recent_business_days': 10, 'recent_count': 2, 'subcategories': ['fainting', 'fainting', 'er_hospital', 'chest_pain', 'allergic_reaction', 'hypoglycemia_medication']}),
-                ev('E11', None, 'Restricted queue (L-Nutra Health and practitioner patients)', 'restricted', {'segments': ['lnh_patient', 'hcp_patient'], 'all_restricted': True}),
+                ev('E11', None, 'Restricted queue (Halden Health and practitioner patients)', 'restricted', {'segments': ['lnh_patient', 'hcp_patient'], 'all_restricted': True}),
                 ev('E12', None, 'Noise: auto-replies, bounces, newsletters', 'noise', {'auto_reply': 6, 'bounce': 3, 'newsletter': 2, 'status': 'closed_noise'}),
                 ev('E13', 'E13', 'Back-to-routine September lift', 'anomaly', {'metric': 'volume', 'multiplier': 1.15, 'praise_share_up': True}),
             ],
@@ -2403,12 +2403,12 @@ class Generator:
 # ---------------------------------------------------------------------------
 # Validation and stats
 # ---------------------------------------------------------------------------
-RE_KIT_TOKENS = re.compile(r"\bsoups?\b|\bl-drink\b|\bolives?\b|\bkale crackers\b|\bminestrone\b|\bnext cycle\b", re.I)
+RE_KIT_TOKENS = re.compile(r"\bsoups?\b|\bhalden drink\b|\bolives?\b|\bkale crackers\b|\bminestrone\b|\bnext cycle\b", re.I)
 
 
 def realism_check(records):
     """Template realism the classifier cannot see: subjects share the body's sentiment band, non-kit products never talk about
-    soups or day 4, Next Gen never talks about powder, no double periods, no shaker (no ProLon kit ships one)."""
+    soups or day 4, Next Gen never talks about powder, no double periods, no shaker (no Renewa kit ships one)."""
     for rec in records:
         if rec['is_noise'] or rec['language'] != 'en':
             continue
@@ -2417,9 +2417,9 @@ def realism_check(records):
         assert '.. ' not in text and 'shaker' not in text.lower(), ('typo', rec['id'], text[:80])
         if prod in NON_KIT_CONSUMER:
             assert not RE_MULTIDAY.search(text) and not RE_KIT_TOKENS.search(text), ('kit token on ' + prod, rec['id'], text[:120])
-        if prod == 'prolon_reset':
+        if prod == 'renewa_reset':
             assert not RE_MULTIDAY.search(text), ('multi-day on reset', rec['id'], text[:120])
-        if prod == 'prolon_nextgen':
+        if prod == 'renewa_nextgen':
             assert not re.search(r'powder|dissolve', text, re.I), ('powder on Next Gen', rec['id'], text[:120])
 
 
@@ -2484,7 +2484,7 @@ def validate(seed):
         if r['channel'] == 'email':
             assert r['message_id'] and re.match(r'^<[0-9a-f]{12}\.\d+@[a-z0-9.-]+>$', r['message_id']), r['message_id']
             if r['noise_reason'] == 'bounce':
-                assert r['message_id'].endswith('@mail.prolonlife.com>')
+                assert r['message_id'].endswith('@mail.renewa-kit.com>')
             elif r['from_email']:
                 assert r['message_id'].endswith('@' + Generator.msg_host(r['from_email']) + '>'), (r['message_id'], r['from_email'])
         if r['segment'] in ('lnh_patient', 'hcp_patient'):
@@ -2521,7 +2521,7 @@ def validate(seed):
     assert len(e6) == 18 and all(r['food_safety'] and r['urgency'] == 'P0' for r in e6)
     e8 = [r for r in recs if r['subcategory'] == 'leaking' and '2026-07-06T05' <= r['received_at'] <= '2026-07-27T05']
     assert len(e8) >= 19
-    assert not any(r['product'] == 'guided_health' and r['received_at'][:10] < '2025-10-23' for r in recs)
+    assert not any(r['product'] == 'coached_health' and r['received_at'][:10] < '2025-10-23' for r in recs)
     assert not any(r['product'] == 'starter_pack' and r['received_at'][:10] < '2026-08-06' for r in recs)
     assert len(seed['meta']['planted_events']) == 13
     open_reg = [r for r in recs if r['status'] in OPEN_STATUSES and (r['serious_ae'] or r['food_safety'])]

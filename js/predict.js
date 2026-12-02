@@ -3,7 +3,7 @@
  *
  * Forecasting, anomaly and emerging-issue detection, churn and escalation risk,
  * CSAT/NPS regression, driver analysis, what-changed decomposition, SLA breach
- * probability, seasonality, sentiment drift and backtests for the L-Nutra
+ * probability, seasonality, sentiment drift and backtests for the Halden Nutrition
  * Voice of the Customer site. Implements SPEC §4.7 and §8.
  *
  * Every public function returns an AnalyticResult:
@@ -1809,7 +1809,7 @@
   const KNOWN_IDS = {
     category: ['subscription_billing', 'checkout_website', 'shipping_fulfillment', 'missing_damaged', 'taste_quality', 'foreign_material_allergen', 'side_effects', 'adverse_event',
       'efficacy_results', 'price_value', 'customer_service', 'hcp_practitioner', 'marketing_email', 'usage_guidance', 'product_request', 'praise'],
-    product: ['prolon_5day', 'prolon_nextgen', 'prolon_reset', 'prolon_52', 'fast_bar', 'fasting_shake', 'l_protein', 'l_pill', 'starter_pack', 'guided_health', 'lnutra_health', 'subscription_account']
+    product: ['renewa_5day', 'renewa_nextgen', 'renewa_reset', 'renewa_52', 'fuel_bar', 'lean_shake', 'halden_protein', 'halden_daily', 'starter_pack', 'coached_health', 'halden_health', 'subscription_account']
   };
   /** Keys of an `expected` object whose string values name a unit/entity the detector should surface. */
   const HINT_ID_KEYS = ['unit', 'value', 'category', 'subcategory', 'product', 'kit_component', 'lot', 'lot_number', 'entity', 'id', 'label', 'segment', 'segments', 'subcategories', 'units', 'categories', 'products'];

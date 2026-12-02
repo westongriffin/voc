@@ -1,4 +1,4 @@
-/* L-Nutra Voice of the Customer — util.js (A1)
+/* Halden Nutrition Voice of the Customer — util.js (A1)
  * Enums + display labels (SPEC §3), formatting, America/Chicago dates, US federal holidays,
  * statistics, PRNG, hashing and small helpers (SPEC §4.1). PURE: runs under jsc with no DOM.
  */
@@ -11,20 +11,20 @@ window.VOC = window.VOC || {};
   /* ------------------------------------------------------------------ */
 
   const PRODUCTS = {
-    prolon_5day: 'ProLon 5-Day', prolon_nextgen: 'ProLon Next Gen', prolon_reset: 'ProLon 1-Day Reset', prolon_52: 'ProLon 5:2',
-    fast_bar: 'Fast Bar', fasting_shake: 'Fasting Shake', l_protein: 'L-Protein', l_pill: 'L-Pill', starter_pack: 'Longevity Starter Pack',
-    guided_health: 'Guided Health Program', lnutra_health: 'L-Nutra Health', subscription_account: 'Subscription & Account', general: 'General'
+    renewa_5day: 'Renewa 5-Day', renewa_nextgen: 'Renewa Next Gen', renewa_reset: 'Renewa 1-Day Reset', renewa_52: 'Renewa 5:2',
+    fuel_bar: 'Fuel Bar', lean_shake: 'Lean Shake', halden_protein: 'Halden Protein', halden_daily: 'Halden Daily', starter_pack: 'Longevity Starter Pack',
+    coached_health: 'Coached Health Program', halden_health: 'Halden Health', subscription_account: 'Subscription & Account', general: 'General'
   };
   const PRODUCT_CLASS = {
-    prolon_5day: 'conventional_food', prolon_nextgen: 'conventional_food', prolon_reset: 'conventional_food', prolon_52: 'conventional_food',
-    fast_bar: 'conventional_food', fasting_shake: 'conventional_food', l_protein: 'conventional_food', starter_pack: 'conventional_food',
-    l_pill: 'supplement', guided_health: 'program', lnutra_health: 'program', subscription_account: 'none', general: 'none'
+    renewa_5day: 'conventional_food', renewa_nextgen: 'conventional_food', renewa_reset: 'conventional_food', renewa_52: 'conventional_food',
+    fuel_bar: 'conventional_food', lean_shake: 'conventional_food', halden_protein: 'conventional_food', starter_pack: 'conventional_food',
+    halden_daily: 'supplement', coached_health: 'program', halden_health: 'program', subscription_account: 'none', general: 'none'
   };
   const PRODUCT_CLASSES = { supplement: 'Supplement', conventional_food: 'Conventional food', program: 'Program', none: 'None' };
   const KIT_COMPONENTS = {
     soup_tomato: 'Tomato soup', soup_vegetable: 'Vegetable soup', soup_minestrone: 'Minestrone soup', soup_minestrone_quinoa: 'Minestrone quinoa soup',
-    soup_artichoke: 'Artichoke soup', soup_broccoli_quinoa: 'Broccoli quinoa soup', soup_mushroom: 'Mushroom soup', l_bar: 'L-Bar', choco_crisp: 'Choco Crisp',
-    olives: 'Olives', kale_crackers: 'Kale crackers', l_drink: 'L-Drink', nr1: 'NR-1', algal_oil: 'Algal oil', tea: 'Herbal tea'
+    soup_artichoke: 'Artichoke soup', soup_broccoli_quinoa: 'Broccoli quinoa soup', soup_mushroom: 'Mushroom soup', halden_bar: 'Halden Bar', choco_crisp: 'Choco Crisp',
+    olives: 'Olives', kale_crackers: 'Kale crackers', halden_drink: 'Halden Drink', nr1: 'NR-1', algal_oil: 'Algal oil', tea: 'Herbal tea'
   };
   const CATEGORIES = {
     subscription_billing: 'Subscription & Billing', checkout_website: 'Checkout & Website', shipping_fulfillment: 'Shipping & Delivery',
@@ -38,7 +38,7 @@ window.VOC = window.VOC || {};
     checkout_website: ['checkout_error', 'mobile_checkout', 'unwanted_addon', 'promo_code', 'hcp_code_entry', 'login_account', 'app_bug'],
     shipping_fulfillment: ['late', 'lost', 'tracking', 'porch_drop', 'heat_damage', 'international_customs'],
     missing_damaged: ['missing_item', 'welcome_kit_missing', 'leaking', 'crushed_melted', 'damaged_seal'],
-    taste_quality: ['soup_taste', 'texture', 'l_drink_taste', 'olives', 'bar_taste', 'portion', 'expiry_short_dated'],
+    taste_quality: ['soup_taste', 'texture', 'halden_drink_taste', 'olives', 'bar_taste', 'portion', 'expiry_short_dated'],
     foreign_material_allergen: ['hard_bits', 'shell_fragment', 'allergen_exposure', 'mold_spoilage', 'undeclared_allergen'],
     side_effects: ['hunger', 'headache', 'fatigue', 'dizziness', 'brain_fog', 'nausea_gi', 'cold', 'sleep', 'inulin_ibs'],
     adverse_event: ['fainting', 'er_hospital', 'allergic_reaction', 'hypoglycemia_medication', 'pregnancy_minor', 'chest_pain'],
@@ -53,7 +53,7 @@ window.VOC = window.VOC || {};
     other_noise: ['auto_reply', 'bounce', 'newsletter', 'duplicate']
   };
   const SUBCATEGORY_LABEL_OVERRIDES = {
-    l_drink_taste: 'L-Drink taste', hcp_code_entry: 'HCP code entry', er_hospital: 'ER / hospital', hsa_fsa: 'HSA / FSA',
+    halden_drink_taste: 'Halden Drink taste', hcp_code_entry: 'HCP code entry', er_hospital: 'ER / hospital', hsa_fsa: 'HSA / FSA',
     inulin_ibs: 'Inulin / IBS', nextgen_taste: 'Next Gen taste', nausea_gi: 'Nausea / GI', app_bug: 'App bug'
   };
   const CHANNELS = {
@@ -61,12 +61,12 @@ window.VOC = window.VOC || {};
     social: 'Social', phone_note: 'Phone note', hcp_portal: 'HCP portal'
   };
   const SALES_CHANNELS = {
-    dtc_web: 'prolonlife.com', amazon: 'Amazon', hcp: 'Practitioner', lnutra_health: 'L-Nutra Health', employer: 'Employer program',
+    dtc_web: 'renewa-kit.com', amazon: 'Amazon', hcp: 'Practitioner', halden_health: 'Halden Health', employer: 'Employer program',
     social_affiliate: 'Social / affiliate', international: 'International store'
   };
   const SEGMENTS = {
     first_time: 'First-time', repeat: 'Repeat', subscriber: 'Subscriber', hcp: 'Practitioner', hcp_patient: 'Practitioner patient',
-    lnh_patient: 'L-Nutra Health patient', employer: 'Employer member', wholesale: 'Wholesale'
+    lnh_patient: 'Halden Health patient', employer: 'Employer member', wholesale: 'Wholesale'
   };
   const REGIONS = { US: 'United States', CA: 'Canada', UK: 'United Kingdom', EU: 'EU (other)', DE: 'Germany', IT: 'Italy', AU: 'Australia', AE: 'UAE', OTHER: 'Other' };
   const STATUSES = { new: 'New', open: 'Open', pending: 'Pending', resolved: 'Resolved', reopened: 'Reopened', escalated: 'Escalated', closed_noise: 'Closed (noise)' };

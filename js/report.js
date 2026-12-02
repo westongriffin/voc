@@ -1,4 +1,4 @@
-/* L-Nutra Voice of the Customer — report.js (H)
+/* Halden Nutrition Voice of the Customer — report.js (H)
  * Weekly and monthly report HTML fragments plus a printable wrapper (SPEC §4.8, §5 Reports). PURE: string building only, no DOM.
  * Every piece of record text passes through escapeHtml. Uses VOC.narrate for prose, VOC.metrics / VOC.analytics / VOC.predict when loaded.
  */
@@ -143,7 +143,7 @@ window.VOC = window.VOC || {};
     var meta = [periodLabel, 'Data range ' + rangeText(derived), 'n=' + fmtInt(n)];
     if (clock === 'demo') meta.push('Demo clock · as of ' + fmtDate(now.toISOString()));
     var title = ctx.title || (kind === 'weekly' ? 'Weekly Voice of the Customer report' : 'Monthly Voice of the Customer report');
-    return '<header class="report-header"><p class="report-kicker">L-Nutra · Voice of the Customer</p>' +
+    return '<header class="report-header"><p class="report-kicker">Halden Nutrition · Voice of the Customer</p>' +
       '<h1 class="report-h1 report__title">' + esc(title) + '</h1>' +
       '<p class="report-meta report__meta">' + esc(meta.join(' · ')) + '</p></header>';
   }
@@ -419,7 +419,7 @@ window.VOC = window.VOC || {};
       'Emerging issues: last 7 days vs the prior 28, Poisson surprise z = (recent − expected) / √(expected + 1) for sparse units and a two-proportion z for categories; "new" when the baseline is empty and recent ≥ 3.',
       'Drivers: 2×2 lift against the base negative rate with Yates chi-square and Benjamini–Hochberg adjustment; minimum support 10 records.',
       'What changed: Δ_v = (nNow_v − nPrior_v)·ratePrior_v + nNow_v·(rateNow_v − ratePrior_v), tail grouped as Other.',
-      'Regulatory clocks: MedWatch 15 business days (US federal holidays excluded) for every serious adverse event; the statutory 15-day filing applies to dietary supplements (L-Pill), so on a conventional-food kit or a program the same clock tracks a voluntary MedWatch report and the register marks it voluntary. Reportable Food Registry 24 hours for food-safety reports on conventional food and dietary supplements.'
+      'Regulatory clocks: MedWatch 15 business days (US federal holidays excluded) for every serious adverse event; the statutory 15-day filing applies to dietary supplements (Halden Daily), so on a conventional-food kit or a program the same clock tracks a voluntary MedWatch report and the register marks it voluntary. Reportable Food Registry 24 hours for food-safety reports on conventional food and dietary supplements.'
     ];
     parts.push('<h3>Methods</h3><ul class="report-methods-notes">' + notes.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>');
     return section('methodology', parts.join(''));
@@ -441,7 +441,7 @@ window.VOC = window.VOC || {};
     var n = derived && isNum(derived.n) ? derived.n : cleanRecords(derived && derived.records).length;
     bits.push('n=' + fmtInt(n));
     if (VOC.lexicon && VOC.lexicon.version) bits.push('Lexicon v' + VOC.lexicon.version);
-    bits.push('L-Nutra · Voice of the Customer');
+    bits.push('Halden Nutrition · Voice of the Customer');
     return bits.join(' · ');
   }
   function footerHtml(derived, ctx) {
@@ -528,7 +528,7 @@ window.VOC = window.VOC || {};
    */
   function wrapPrintable(fragmentHtml, opts) {
     opts = opts || {};
-    var title = opts.title || 'L-Nutra · Voice of the Customer report';
+    var title = opts.title || 'Halden Nutrition · Voice of the Customer report';
     var footer = typeof opts.footer === 'string' && opts.footer ? opts.footer : footerText(opts.derived || null, { generatedAt: opts.generatedAt });
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<title>' + esc(title) + '</title>' +

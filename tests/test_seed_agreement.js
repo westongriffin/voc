@@ -57,7 +57,7 @@
   if (rfr.length === 1) {
     var f = rfr[0];
     assert(asOfMs - Date.parse(f.received_at) <= 48 * 3600000, 'open food-safety record received within 48h of as_of (' + f.received_at + ')');
-    assert(f.lot_number === 'NG-0826-C' && f.product === 'prolon_nextgen' && f.urgency === 'P0' && f.category === 'foreign_material_allergen' && f.product_class === 'conventional_food', 'open food-safety record: Next Gen soup, lot NG-0826-C, P0, foreign material (24h RFR clock)');
+    assert(f.lot_number === 'NG-0826-C' && f.product === 'renewa_nextgen' && f.urgency === 'P0' && f.category === 'foreign_material_allergen' && f.product_class === 'conventional_food', 'open food-safety record: Next Gen soup, lot NG-0826-C, P0, foreign material (24h RFR clock)');
     assert(/NG-0826-C/.test(f.text), 'open food-safety record names its lot in the body');
   }
 
@@ -126,10 +126,10 @@
   var nps12 = 100 * (count(scored, function (r) { return r.nps >= 9; }) - count(scored, function (r) { return r.nps <= 6; })) / Math.max(1, scored.length);
   assert(scored.length >= 100 && nps12 >= 25 && nps12 <= 55, '12-month seed NPS between 25 and 55 (' + nps12.toFixed(1) + ', n=' + scored.length + ')');
   assert(every(live, function (r) { return !/\.\. /.test(r.text) && !/shaker/i.test(r.text); }), 'no double periods or shaker in any body');
-  assert(every(live.filter(function (r) { return ['fast_bar', 'fasting_shake', 'l_protein', 'l_pill'].indexOf(r.product) >= 0 && r.language === 'en'; }), function (r) {
-    return !/\bsoups?\b|\bl-drink\b|\bolives?\b|\bday [2-6]\b|five days/i.test(r.text);
-  }), 'bar, shake, protein and L-Pill records never talk about soups, the L-Drink, olives or day 2–6');
-  assert(every(live.filter(function (r) { return r.product === 'prolon_nextgen' && r.language === 'en'; }), function (r) { return !/powder|dissolve/i.test(r.text); }), 'Next Gen (ready-to-eat) records never talk about powder');
+  assert(every(live.filter(function (r) { return ['fuel_bar', 'lean_shake', 'halden_protein', 'halden_daily'].indexOf(r.product) >= 0 && r.language === 'en'; }), function (r) {
+    return !/\bsoups?\b|\bhalden drink\b|\bolives?\b|\bday [2-6]\b|five days/i.test(r.text);
+  }), 'bar, shake, protein and Halden Daily records never talk about soups, the Halden Drink, olives or day 2–6');
+  assert(every(live.filter(function (r) { return r.product === 'renewa_nextgen' && r.language === 'en'; }), function (r) { return !/powder|dissolve/i.test(r.text); }), 'Next Gen (ready-to-eat) records never talk about powder');
   assert(every(live, function (r) { return !r.hcp_code || /^HCP-[A-Z0-9]{5}$/.test(r.hcp_code); }), 'practitioner codes are HCP-XXXXX');
 
   /* ---------- 5. planted events ---------- */

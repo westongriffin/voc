@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Trends view (SPEC §5 item 2)
+/* Halden Nutrition · Voice of the Customer — Trends view (SPEC §5 item 2)
    Small multiples over time (volume, sentiment index + EWMA band + 14-day forecast, NPS + MoE band,
    first response, resolution median + p90, reopen rate), arrival heatmap, seasonality index and a
    sentiment-drift callout. Loads under jsc: the DOM is touched only inside mount/update/unmount. */
@@ -502,7 +502,7 @@
     METRICS.forEach(function (metric) {
       var card = ui().chartCard({
         id: 'trend-' + metric.id, title: metric.title, question: metric.question, formula: formulaOf(metric.id), n: nFor(metric, c),
-        height: 240, csvName: 'lnutra-voc-trends-' + metric.id + '.csv',
+        height: 240, csvName: 'halden-voc-trends-' + metric.id + '.csv',
         render: function (canvas) {
           var cc = data(cur.derived);
           var spec = specFor(metric, cc);
@@ -556,7 +556,7 @@
       id: 'trend-heatmap', title: 'Arrival heatmap', question: 'When does mail arrive, by weekday and hour (Central Time)? Click a cell to open the Inbox for that weekday and hour.',
       defaultMode: isPhone() ? 'table' : 'chart',
       formula: 'count(records) per (weekday, hour) in America/Chicago; shade = count ÷ max', n: derived.n, height: 260,
-      csvName: 'lnutra-voc-trends-heatmap.csv',
+      csvName: 'halden-voc-trends-heatmap.csv',
       render: renderHeatmap, table: function () { return heatmapTable(cur.derived); },
       footnote: 'Rows Mon–Sun, columns 0–23 h. Hover a cell for the count and mean sentiment.' + (isPhone() ? ' On a phone the table opens first; the Chart button shows the grid.' : '')
     });
@@ -566,7 +566,7 @@
     cur.cards.seasonality = ui().chartCard({
       id: 'trend-seasonality', title: 'Seasonality index', question: seasonalityQuestion(seasonRes),
       formula: 'index_m = value_m ÷ mean(value over months) × 100; value = monthly volume, or the category’s share of monthly volume', n: seasonRes ? seasonRes.n : 0, height: 260,
-      csvName: 'lnutra-voc-trends-seasonality.csv',
+      csvName: 'halden-voc-trends-seasonality.csv',
       render: function (canvas) { var r = seasonalityResult(cur.derived); return charts() ? charts().bar(canvas, seasonalitySpec(r)) : null; },
       table: function () { return seasonalityTable(seasonalityResult(cur.derived)); },
       footnote: 'Uses the full history, not the selected date range. Hidden when fewer than ' + SEASONALITY_MIN_MONTHS + ' months carry records.'

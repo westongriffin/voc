@@ -126,17 +126,17 @@ VOC.importers = (function () {
   }
 
   var PRODUCT_ALIASES = [
-    ['prolon_nextgen', /next\s*-?\s*gen|ready.to.eat/i],
-    ['prolon_reset', /\breset\b|\b1.?day\b|one.day/i],
-    ['prolon_52', /\b5\s*:\s*2\b|five.two/i],
+    ['renewa_nextgen', /next\s*-?\s*gen|ready.to.eat/i],
+    ['renewa_reset', /\breset\b|\b1.?day\b|one.day/i],
+    ['renewa_52', /\b5\s*:\s*2\b|five.two/i],
     ['starter_pack', /starter\s*pack/i],
-    ['fast_bar', /fast(ing)?\s?bars?/i],
-    ['fasting_shake', /shake/i],
-    ['l_protein', /l.?protein|protein powder/i],
-    ['l_pill', /l.?pill/i],
-    ['guided_health', /guided|coach|dietitian/i],
-    ['lnutra_health', /l.?nutra\s*health|diabetes remission|metabolic health program/i],
-    ['prolon_5day', /5.?day|prolon|fmd|fasting.mimicking|\bkit\b/i],
+    ['fuel_bar', /fast(ing)?\s?bars?/i],
+    ['lean_shake', /shake/i],
+    ['halden_protein', /l.?protein|protein powder/i],
+    ['halden_daily', /l.?pill/i],
+    ['coached_health', /coached|coach|dietitian/i],
+    ['halden_health', /l.?nutra\s*health|diabetes remission|metabolic health program/i],
+    ['renewa_5day', /5.?day|renewa|fmd|fasting.mimicking|\bkit\b/i],
     ['subscription_account', /subscription|auto.?renew|autoship/i]
   ];
 

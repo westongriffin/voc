@@ -1,5 +1,5 @@
-/* L-Nutra · Voice of the Customer — hash router (SPEC §4.12)
-   Hash form: #/inbox/r_000123?range=30d&product=fast_bar
+/* Halden Nutrition · Voice of the Customer — hash router (SPEC §4.12)
+   Hash form: #/inbox/r_000123?range=30d&product=fuel_bar
    Works without a DOM (jsc): falls back to an in-memory hash and dispatches synchronously. */
 (function () {
   'use strict';

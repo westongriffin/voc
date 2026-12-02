@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Briefing view (SPEC §5 item 1)
+/* Halden Nutrition · Voice of the Customer — Briefing view (SPEC §5 item 1)
  * Executive headline (3–4 bold statements from narrate.headlineParts), five insight cards, KPI strip with 8-week sparklines, weekly volume + 4-week outlook,
  * theme impact on NPS, share of voice vs order share, topic share by sentiment, alert feed and verbatims.
  * Touches the DOM only inside mount/update/unmount (loads silently under jsc).
@@ -355,7 +355,7 @@
         return c.line(canvas, volumeSpec(model));
       },
       table: function () { return model ? volumeRows(model) : { columns: [], rows: [] }; },
-      csvName: 'lnutra-voc-briefing-volume-forecast.csv',
+      csvName: 'halden-voc-briefing-volume-forecast.csv',
       footnote: model ? volumeFootnote(model) : 'The analytics or predict module is missing, so the volume outlook cannot be drawn.'
     });
   }
@@ -391,7 +391,7 @@
           rows: rows.map(function (r) { return { category: label('category', r.category), impact: round(r.impact, 1), npsAll: isNum(r.npsAll) ? round(r.npsAll, 1) : null, npsExcl: isNum(r.npsExcl) ? round(r.npsExcl, 1) : null, n: r.n }; })
         };
       },
-      csvName: 'lnutra-voc-briefing-theme-impact.csv',
+      csvName: 'halden-voc-briefing-theme-impact.csv',
       footnote: rows.length
         ? 'Negative bars drag NPS down, positive bars lift it. n = ' + fmtInt(nAll) + ' NPS respondents in range; a category with few respondents swings more. Click a bar to open Themes.'
         : 'Needs survey responses with an NPS score (0–10); none are in this range.'
@@ -434,7 +434,7 @@
           rows: rows.map(function (r) { return { product: label('product', r.product), mentions: r.mentions, mentionShare: round(r.mentionShare * 100, 1), orders: isNum(r.orders) ? Math.round(r.orders) : null, orderShare: isNum(r.orderShare) ? round(r.orderShare * 100, 1) : null, index: isNum(r.index) ? round(r.index, 2) : null }; })
         };
       },
-      csvName: 'lnutra-voc-briefing-share-of-voice.csv',
+      csvName: 'halden-voc-briefing-share-of-voice.csv',
       footnote: !rows.length ? 'No product mentions in range.'
         : hasOrders ? 'Colored bar = share of mentions in the product’s own color; grey bar = share of orders. Index = mention share ÷ order share; above 1.2 a product draws more feedback than its sales predict, below 0.8 less. Orders come from the monthly order counts for the months in this range' + (u && range.from ? ' (' + fmtDate(range.from, 'month') + ' – ' + fmtDate(range.to, 'month') + ')' : '') + '.'
         : 'No orders are on file for the months in this range, so only the share of mentions is shown. Add orders by month in Settings → Orders to compare against order share.'
@@ -497,7 +497,7 @@
           rows: rows.map(function (r) { return { category: label('category', r.id), count: r.count, share: n ? round(r.count / n * 100, 1) : null, mean: isNum(r.mean) ? round(r.mean, 2) : null, primary: r.primary }; })
         };
       },
-      csvName: 'lnutra-voc-briefing-topic-share.csv',
+      csvName: 'halden-voc-briefing-topic-share.csv',
       footnote: 'Multi-label — a record can carry a primary and secondary categories, so shares of the n = ' + fmtInt(n) + ' records can exceed 100%. Bar color = mean sentiment on the shared scale: red negative, grey neutral (within ±0.15), blue positive, full color at ±1 — the same shade the Themes category bars use. Click a bar to open Themes.'
     });
   }

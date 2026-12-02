@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Themes view (SPEC §5 item 3)
+/* Halden Nutrition · Voice of the Customer — Themes view (SPEC §5 item 3)
    Category bars (expandable to subcategories), priority matrix, driver analysis, what-changed waterfall,
    distinctive terms, n-gram themes table with KWIC, and the topic × product heat-table.
    Loads under jsc: the DOM is touched only inside mount/update/unmount. */
@@ -9,7 +9,7 @@
 
   var NAME = 'themes';
   var TITLE = 'Themes';
-  var SLOT_PRODUCTS = ['prolon_5day', 'prolon_nextgen', 'prolon_reset', 'fast_bar', 'fasting_shake', 'l_protein', 'l_pill', 'subscription_account'];
+  var SLOT_PRODUCTS = ['renewa_5day', 'renewa_nextgen', 'renewa_reset', 'fuel_bar', 'lean_shake', 'halden_protein', 'halden_daily', 'subscription_account'];
   var DIMENSIONS = [['category', 'Category'], ['subcategory', 'Subcategory'], ['product', 'Product'], ['channel', 'Channel'], ['segment', 'Segment']];
   var MIN_N = 10;
   var TERMS_TOP = 12;
@@ -774,7 +774,7 @@
     cur.cards.categories = ui().chartCard({
       id: 'themes-categories', title: 'Categories', question: 'What do customers write about, and how do they feel about each topic? Click a bar for subcategories.',
       formula: 'count(records) per primary category; bar color = mean lexicon sentiment on the diverging scale (red −1 … blue +1)', n: derived.n, height: 380,
-      csvName: 'lnutra-voc-themes-categories.csv',
+      csvName: 'halden-voc-themes-categories.csv',
       render: function (canvas) { var spec = categorySpec(data(cur.derived)); return spec ? charts().bar(canvas, spec) : null; },
       table: function () { return categoryTable(data(cur.derived)); },
       footnote: 'Primary category only; secondary categories are not double-counted here. Bar color = mean sentiment: red negative, grey neutral (within ±0.15), blue positive — the same scale as the Briefing.'
@@ -787,7 +787,7 @@
     cur.cards.matrix = ui().chartCard({
       id: 'themes-matrix', title: 'Priority matrix', question: 'Which topics are both loud and unhappy?',
       formula: 'x = messages per category; y = mean sentiment index (s+1)/2×100; bubble size = |NPS(all) − NPS(excluding category)|; quadrant lines at the median volume and index 50', n: derived.n, height: 380,
-      csvName: 'lnutra-voc-themes-priority.csv',
+      csvName: 'halden-voc-themes-priority.csv',
       render: renderMatrix, table: function () { return bubbleTable(data(cur.derived)); },
       footnote: matrixFoot(c)
     });
@@ -815,7 +815,7 @@
     cur.cards.drivers = ui().chartCard({
       id: 'themes-drivers', title: 'Driver analysis', question: 'Which values carry more negative mail than their volume explains?',
       formula: 'lift = negRate(value) ÷ negRate(all); excess = negatives − n × base rate; Yates χ² on the 2×2 table; Benjamini–Hochberg q; min support ' + MIN_N, n: c.drivers ? c.drivers.n : 0, height: 340,
-      csvName: 'lnutra-voc-themes-drivers.csv',
+      csvName: 'halden-voc-themes-drivers.csv',
       render: function (canvas) { var spec = driverSpec(data(cur.derived)); return spec ? charts().bar(canvas, spec) : null; },
       table: function () { return driverTable(data(cur.derived)); },
       footnote: driverFoot(c)
@@ -827,7 +827,7 @@
     cur.cards.changed = ui().chartCard({
       id: 'themes-changed', title: 'What changed', question: 'Where did the change in negative records come from, this period versus the comparison?',
       formula: 'Δ_v = (nNow_v − nPrior_v)·ratePrior_v + nNow_v·(rateNow_v − ratePrior_v); tail grouped as Other so bars sum to the total change', n: c.changed ? c.changed.n : derived.n, height: 340,
-      csvName: 'lnutra-voc-themes-what-changed.csv',
+      csvName: 'halden-voc-themes-what-changed.csv',
       render: function (canvas) { var spec = waterfallSpec(data(cur.derived)); return spec ? charts().waterfall(canvas, spec) : null; },
       table: function () { return waterfallTable(data(cur.derived)); }
     });
@@ -842,7 +842,7 @@
     cur.cards.terms = ui().chartCard({
       id: 'themes-terms', title: 'Distinctive terms', question: termsQuestion(c),
       formula: 'weighted log-odds with an informative Dirichlet prior (Monroe, Colaresi & Quinn 2008); z = δ ÷ √(1/(y_a+α) + 1/(y_b+α)); stems shown as their most common surface form', n: termsN(c), height: 420,
-      csvName: 'lnutra-voc-themes-terms.csv',
+      csvName: 'halden-voc-themes-terms.csv',
       render: function (canvas) { var spec = termsSpec(data(cur.derived)); return spec ? charts().diverging(canvas, spec) : null; },
       table: function () { return termsTable(data(cur.derived)); },
       footnote: termsFoot(c)
@@ -853,7 +853,7 @@
     var csvBtn = h('button', { class: 'btn btn--ghost btn--sm', type: 'button', title: 'Download CSV', 'aria-label': 'Download CSV of themes table', onclick: function () {
       var d = ngramCsv();
       if (!d.rows.length) { ui().toast('No phrases to export for this range.', 'warning'); return; }
-      ui().downloadText('lnutra-voc-themes-phrases.csv', ui().toCsv(d), 'text/csv;charset=utf-8');
+      ui().downloadText('halden-voc-themes-phrases.csv', ui().toCsv(d), 'text/csv;charset=utf-8');
     } }, [h('span', { html: ui().icons ? ui().icons.download : '', 'aria-hidden': 'true' }), 'CSV']);
     var fBtn = h('button', { class: 'btn btn--f', type: 'button', 'aria-label': 'Formula for themes table', title: 'Formula', onclick: function (e) {
       ui().popover(e.currentTarget, '<div class="popover__title">Themes table</div><code class="formula">' + esc('2–3 word phrases over stopword-filtered tokens within a sentence, counted once per record (df ≥ 3, top ' + NGRAM_TOP + '); bigrams absorbed into a trigram when df(tri) ≥ 0.8·df(bi); sparkline = records containing the phrase per ISO week') + '</code>');
@@ -873,7 +873,7 @@
     cur.cards.heat = ui().chartCard({
       id: 'themes-heat', title: 'Topic × product', question: 'Which topics cluster on which products, beyond what volume alone predicts?',
       formula: 'cell = count(category, product); expected = rowTotal × colTotal ÷ n; shade = observed ÷ expected on the green ramp (×0.25 … ×4); hatched when expected < 5', n: c.matrix.n, height: 420,
-      csvName: 'lnutra-voc-themes-topic-product.csv',
+      csvName: 'halden-voc-themes-topic-product.csv',
       render: renderHeatTable, table: matrixTable,
       footnote: 'Columns are the eight fixed product slots plus Other. Hatched cells have an expected count below 5, so their ratio is unstable.'
     });

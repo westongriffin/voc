@@ -22,9 +22,9 @@
   var CATS = ['subscription_billing', 'shipping_fulfillment', 'taste_quality', 'praise', 'usage_guidance', 'price_value', 'side_effects', 'customer_service', 'missing_damaged'];
   var CAT_NEG = { subscription_billing: 0.85, shipping_fulfillment: 0.7, taste_quality: 0.55, praise: 0, usage_guidance: 0.15, price_value: 0.6, side_effects: 0.5, customer_service: 0.6, missing_damaged: 0.75 };
   var SUBS = { subscription_billing: 'duplicate_charge', shipping_fulfillment: 'late', taste_quality: 'soup_taste', praise: 'results_praise', usage_guidance: 'general_question', price_value: 'too_expensive', side_effects: 'headache', customer_service: 'slow_response', missing_damaged: 'leaking' };
-  var PRODUCTS = ['prolon_5day', 'prolon_nextgen', 'fast_bar', 'l_pill', 'prolon_reset'];
-  var NEG_TEXT = 'I was charged twice for my ProLon 5-Day kit and there is no cancellation link anywhere. Support has not answered in four days and I want a refund <b>now</b>. Order #123456. This is not worth the money.';
-  var POS_TEXT = 'Day 4 and I feel energized and lighter. The Next Gen soups are delicious and the L-Drink is refreshing; I lost 6 lbs and my focus is back. Thank you to the team & to Maya for the quick reply!';
+  var PRODUCTS = ['renewa_5day', 'renewa_nextgen', 'fuel_bar', 'halden_daily', 'renewa_reset'];
+  var NEG_TEXT = 'I was charged twice for my Renewa 5-Day kit and there is no cancellation link anywhere. Support has not answered in four days and I want a refund <b>now</b>. Order #123456. This is not worth the money.';
+  var POS_TEXT = 'Day 4 and I feel energized and lighter. The Next Gen soups are delicious and the Halden Drink is refreshing; I lost 6 lbs and my focus is back. Thank you to the team & to Maya for the quick reply!';
   var EVIL = '<script>alert("x")</script> <img src=x onerror=alert(1)>';
   var counter = 0;
   function makeRecord(day, over) {
@@ -50,7 +50,7 @@
       lot_number: null, order_id: null, hcp_code: null, claim_related: false, cancel_intent: neg && rng() < 0.3, restricted: false,
       customer_id: 'c_' + Math.floor(rng() * 200), segment: 'repeat', region: 'US', thread_id: 't_' + counter, is_first_contact: true, message_id: null,
       source: 'seed', is_noise: false, noise_reason: null, assignee: rng() < 0.7 ? 'Maya R.' : null, tags: [], notes: [],
-      classifier: { confidence: 0.4 + rng() * 0.6, rule_category: cat, rule_subcategory: SUBS[cat], rule_product: 'prolon_5day', manual_override: false, needs_review: rng() < 0.06 }
+      classifier: { confidence: 0.4 + rng() * 0.6, rule_category: cat, rule_subcategory: SUBS[cat], rule_product: 'renewa_5day', manual_override: false, needs_review: rng() < 0.06 }
     };
     rec.sentiment_index = (sentiment + 1) / 2 * 100;
     rec.is_complaint = sentiment < -0.1 || VOC.enums.COMPLAINT_CATEGORIES.indexOf(cat) >= 0;
@@ -73,12 +73,12 @@
   var compare = spread(PRIOR_FROM, 118);
   // a serious AE on the MedWatch clock and a food-safety RFR record, both open, both outside the filtered set (regulatory ignores filters)
   var aeReceived = '2026-09-10T15:00:00Z';
-  var ae = makeRecord('2026-09-10', { id: 'r_ae0001', received_at: aeReceived, category: 'adverse_event', subcategory: 'fainting', product: 'l_pill', product_class: 'supplement',
+  var ae = makeRecord('2026-09-10', { id: 'r_ae0001', received_at: aeReceived, category: 'adverse_event', subcategory: 'fainting', product: 'halden_daily', product_class: 'supplement',
     is_adverse_event: true, serious_ae: true, ae_criteria: ['hospitalization'], urgency: 'P0', status: 'escalated', is_open: true, restricted: true, sentiment: -0.7, sentiment_label: 'negative',
-    regulatory_clock: 'medwatch_15bd', regulatory_deadline: u.addBusinessDays(aeReceived, 15), text: 'My mother fainted and went to the ER after the L-Pill. She takes metformin.' });
+    regulatory_clock: 'medwatch_15bd', regulatory_deadline: u.addBusinessDays(aeReceived, 15), text: 'My mother fainted and went to the ER after the Halden Daily. She takes metformin.' });
   ae.business_days_remaining = u.businessDaysBetween(AS_OF, ae.regulatory_deadline);
   var fsReceived = '2026-09-16T20:00:00Z';
-  var fs = makeRecord('2026-09-16', { id: 'r_fs0001', received_at: fsReceived, category: 'foreign_material_allergen', subcategory: 'hard_bits', product: 'prolon_nextgen',
+  var fs = makeRecord('2026-09-16', { id: 'r_fs0001', received_at: fsReceived, category: 'foreign_material_allergen', subcategory: 'hard_bits', product: 'renewa_nextgen',
     food_safety: true, urgency: 'P0', status: 'new', is_open: true, sentiment: -0.6, sentiment_label: 'negative', lot_number: 'NG-0426-B',
     regulatory_clock: 'rfr_24h', regulatory_deadline: new Date(Date.parse(fsReceived) + 24 * 3600000).toISOString(), text: 'Found hard bits like nut shell in the minestrone quinoa soup, lot NG-0426-B.' });
   fs.hours_remaining = (Date.parse(fs.regulatory_deadline) - NOW.getTime()) / 3600000;
@@ -315,8 +315,8 @@
 
   /* ---------- helpers ---------- */
   assert(N.filterContext(derived).indexOf('Last 30 days') === 0 && /Aug 18 – Sep 16, 2026/.test(N.filterContext(derived)), 'filterContext describes the range: ' + N.filterContext(derived));
-  var fc2 = N.filterContext(Object.assign({}, derived, { filters: Object.assign({}, derived.filters, { product: ['prolon_5day'], sentiment: ['negative'] }) }));
-  assert(/product: ProLon 5-Day/.test(fc2) && /sentiment: negative/i.test(fc2), 'filterContext lists dimension filters with labels: ' + fc2);
+  var fc2 = N.filterContext(Object.assign({}, derived, { filters: Object.assign({}, derived.filters, { product: ['renewa_5day'], sentiment: ['negative'] }) }));
+  assert(/product: Renewa 5-Day/.test(fc2) && /sentiment: negative/i.test(fc2), 'filterContext lists dimension filters with labels: ' + fc2);
   assert(N.dailySeries(derived).length === 30 && N.dailySeries({ records: records }).length >= 1, 'dailySeries uses byDay and falls back to records');
 
   /* ---------- reports ---------- */

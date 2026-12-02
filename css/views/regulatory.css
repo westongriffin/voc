@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Regulatory view styles (SPEC §5.7)
+/* Halden Nutrition · Voice of the Customer — Regulatory view styles (SPEC §5.7)
    Complements css/views.css (.regulatory-charts, .regulatory-table, .regulatory-lots, .empty-state--good, .countdown--*). */
 
 [data-view="regulatory"] .reg-clocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }

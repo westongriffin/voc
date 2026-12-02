@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Inbox view (SPEC §5.6)
+/* Halden Nutrition · Voice of the Customer — Inbox view (SPEC §5.6)
    Operator desk: command strip, saved views, selectable triage table, bulk actions with Undo, import drop zone,
    and the record drawer (#/inbox/:id) with editing, notes, customer/prediction panels, regulatory checklist, audit.
    Loads under jsc: nothing touches the DOM at parse time. */
@@ -546,7 +546,7 @@
     if (!ex || typeof ex.recordsCsv !== 'function') { toast('Exporter module is not loaded.', 'warning'); return; }
     var st = settings();
     var csv = ex.recordsCsv(recs, { redact: st.redactRestricted !== false, now: store().now() });
-    var name = typeof ex.filename === 'function' ? ex.filename(view || 'inbox') : 'lnutra-voc-inbox.csv';
+    var name = typeof ex.filename === 'function' ? ex.filename(view || 'inbox') : 'halden-voc-inbox.csv';
     if (typeof ex.downloadText === 'function') ex.downloadText(name, csv, 'text/csv;charset=utf-8');
     else if (ui() && ui().downloadText) ui().downloadText(name, csv, 'text/csv;charset=utf-8');
     toast('Exported ' + fmtInt(recs.length) + (recs.length === 1 ? ' record' : ' records') + (st.redactRestricted !== false ? ' (restricted rows redacted).' : '.'), 'info');

@@ -1,4 +1,4 @@
-"""Unit tests for the L-Nutra VoC sidecar.
+"""Unit tests for the Halden Nutrition VoC sidecar.
 
 Run from the project root:
     python3 -m unittest server/test_voc_server.py
@@ -27,10 +27,10 @@ INLINE_MULTIPART = (
     'Message-ID: <abc123@mail.example.com>\r\n'
     'Date: Mon, 14 Sep 2026 10:22:00 -0500\r\n'
     'From: =?utf-8?Q?Ren=C3=A9e_Dubois?= <Renee.Dubois@Example.net>\r\n'
-    'To: L-Nutra Support <support@l-nutra.com>\r\n'
-    'Cc: <orders@l-nutra.com>\r\n'
+    'To: Halden Nutrition Support <support@halden-nutrition.com>\r\n'
+    'Cc: <orders@halden-nutrition.com>\r\n'
     'Subject: =?utf-8?B?UmU6IE9yZGVyICMxNDY4MDIg4oCUIA==?=\r\n'
-    ' =?utf-8?B?RmFzdCBCYXIgY2Fmw6kgbW9jaGEgdGFzdGVzIHN0YWxl?=\r\n'
+    ' =?utf-8?B?RnVlbCBCYXIgY2Fmw6kgbW9jaGEgdGFzdGVzIHN0YWxl?=\r\n'
     'MIME-Version: 1.0\r\n'
     'Content-Type: multipart/mixed; boundary="mixed-1"\r\n'
     '\r\n'
@@ -43,12 +43,12 @@ INLINE_MULTIPART = (
     '\r\n'
     'Hi team,\r\n'
     '\r\n'
-    'The second box of Fast Bar caf=C3=A9 mocha tastes stale and I=E2=80=99m not h=\r\n'
+    'The second box of Fuel Bar caf=C3=A9 mocha tastes stale and I=E2=80=99m not h=\r\n'
     'appy. Order #146802.\r\n'
     '\r\n'
     'Ren=C3=A9e\r\n'
     '\r\n'
-    'On Tue, 8 Sep 2026 at 09:41, L-Nutra Support <support@l-nutra.com> wrote:\r\n'
+    'On Tue, 8 Sep 2026 at 09:41, Halden Nutrition Support <support@halden-nutrition.com> wrote:\r\n'
     '> Hi Ren=C3=A9e, could you send the lot number?\r\n'
     '> Maya R.\r\n'
     '\r\n'
@@ -81,13 +81,13 @@ def base_cfg(**overrides):
 class StripQuotesTests(unittest.TestCase):
     def test_on_wrote_shape(self):
         text = ('Thanks for the reply.\n\nThe bars taste stale.\n\n'
-                'On Tue, 8 Sep 2026 at 09:41, L-Nutra Support <support@l-nutra.com>\nwrote:\n'
+                'On Tue, 8 Sep 2026 at 09:41, Halden Nutrition Support <support@halden-nutrition.com>\nwrote:\n'
                 '> Hi, could you send the lot number?\n> Maya R.\n')
         out = vs.strip_quotes(text)
         self.assertEqual(out, 'Thanks for the reply.\n\nThe bars taste stale.')
 
     def test_original_message_shape(self):
-        text = ('Still not arrived.\r\n\r\n-----Original Message-----\r\nFrom: support@l-nutra.com\r\n'
+        text = ('Still not arrived.\r\n\r\n-----Original Message-----\r\nFrom: support@halden-nutrition.com\r\n'
                 'Sent: Monday\r\nTo: me\r\nSubject: Re: order\r\n\r\nWe shipped it.\r\n')
         self.assertEqual(vs.strip_quotes(text), 'Still not arrived.')
 
@@ -110,11 +110,11 @@ class NormalizeTests(unittest.TestCase):
     def test_inline_multipart_message(self):
         msg = parse(INLINE_MULTIPART)
         rec = vs.normalize(msg, base_cfg(), 'inbound', uid=42, folder='INBOX')
-        self.assertEqual(rec['subject'], 'Re: Order #146802 — Fast Bar café mocha tastes stale')
+        self.assertEqual(rec['subject'], 'Re: Order #146802 — Fuel Bar café mocha tastes stale')
         self.assertEqual(rec['from_name'], 'Renée Dubois')
         self.assertEqual(rec['from_email'], 'renee.dubois@example.net')
-        self.assertEqual(rec['to'], ['support@l-nutra.com'])
-        self.assertEqual(rec['cc'], ['orders@l-nutra.com'])
+        self.assertEqual(rec['to'], ['support@halden-nutrition.com'])
+        self.assertEqual(rec['cc'], ['orders@halden-nutrition.com'])
         self.assertEqual(rec['date'], '2026-09-14T15:22:00Z')
         self.assertEqual(rec['message_id'], 'abc123@mail.example.com')
         self.assertEqual(rec['thread_id'], 'abc123@mail.example.com')
@@ -140,11 +140,11 @@ class NormalizeTests(unittest.TestCase):
             self.assertIn(key, rec)
 
     def test_html_only_and_agent_outbound(self):
-        raw = ('Message-ID: <h1@x>\r\nDate: Tue, 8 Sep 2026 16:12:30 +0200\r\nFrom: Maya <support@l-nutra.com>\r\n'
+        raw = ('Message-ID: <h1@x>\r\nDate: Tue, 8 Sep 2026 16:12:30 +0200\r\nFrom: Maya <support@halden-nutrition.com>\r\n'
                'To: a@b.c\r\nSubject: Re: hi\r\nContent-Type: text/html; charset=utf-8\r\n\r\n'
                '<html><head><style>p{}</style></head><body><p>We shipped a <b>replacement</b>.</p>'
                '<div class="gmail_quote">On Mon, 7 Sep 2026 at 10:00, a@b.c wrote:<br>&gt; leaking</div></body></html>')
-        rec = vs.normalize(parse(raw), base_cfg(agent_addresses=['Support@L-Nutra.com']), 'inbound')
+        rec = vs.normalize(parse(raw), base_cfg(agent_addresses=['Support@halden-nutrition.com']), 'inbound')
         self.assertEqual(rec['text'], 'We shipped a replacement.')
         self.assertEqual(rec['direction'], 'outbound')
         self.assertEqual(rec['date'], '2026-09-08T14:12:30Z')
@@ -156,7 +156,7 @@ class NormalizeTests(unittest.TestCase):
         with open(path, 'rb') as fh:
             msg = email.message_from_bytes(fh.read(), policy=email.policy.default)
         rec = vs.normalize(msg, base_cfg(), 'inbound')
-        self.assertIn('L-Drink', rec['subject'])
+        self.assertIn('Halden Drink', rec['subject'])
         self.assertIn('leaked all over the box', rec['text'])
         self.assertEqual(len(rec['attachments']), 1)
         path2 = os.path.join(SAMPLES, 'sample-quoted-rfc2047.eml')
@@ -166,7 +166,7 @@ class NormalizeTests(unittest.TestCase):
             self.assertEqual(rec2['from_name'], 'Renée Dubois')
             self.assertIn('café mocha', rec2['subject'])
             self.assertNotIn('wrote:', rec2['text'])
-            self.assertEqual(rec2['thread_id'], 'support-88213@l-nutra.com')
+            self.assertEqual(rec2['thread_id'], 'support-88213@halden-nutrition.com')
 
 
 class NoiseTests(unittest.TestCase):
@@ -193,7 +193,7 @@ class NoiseTests(unittest.TestCase):
         self.assertEqual(vs.is_noise(msg), 'newsletter')
 
     def test_normal(self):
-        msg = parse('From: Marisol <m@example.com>\r\nSubject: Re: Leaking L-Drink\r\nAuto-Submitted: no\r\n\r\nStill leaking.')
+        msg = parse('From: Marisol <m@example.com>\r\nSubject: Re: Leaking Halden Drink\r\nAuto-Submitted: no\r\n\r\nStill leaking.')
         self.assertIsNone(vs.is_noise(msg))
         self.assertIsNone(vs.noise_reason({}, 'Order #145233 still not arrived', 'c@d.e', 'text/plain'))
 
@@ -215,8 +215,8 @@ class FilterAndRedactTests(unittest.TestCase):
     def test_restricted_redaction(self):
         raw = ('Message-ID: <r1@x>\r\nIn-Reply-To: <r0@x>\r\nReferences: <r0@x>\r\n'
                'Date: Tue, 8 Sep 2026 16:12:30 +0000\r\nFrom: Pat <pat@example.org>\r\n'
-               'To: med.ed@l-nutra.com, jane.doe@gmail.com\r\nCc: dr.smith@clinic.org\r\n'
-               'Subject: My A1c after ProLon, metformin question\r\n'
+               'To: med.ed@halden-nutrition.com, jane.doe@gmail.com\r\nCc: dr.smith@clinic.org\r\n'
+               'Subject: My A1c after Renewa, metformin question\r\n'
                'Content-Type: multipart/mixed; boundary="m"\r\n\r\n'
                '--m\r\nContent-Type: text/plain\r\n\r\nMy A1c dropped to 6.1 on metformin.\r\n'
                '--m\r\nContent-Type: application/pdf; name="labs-jane.pdf"\r\n'
@@ -233,7 +233,7 @@ class FilterAndRedactTests(unittest.TestCase):
         self.assertEqual(stored['from_hash'], vs.hash_email('pat@example.org'))
         self.assertEqual(len(stored['from_hash']), 16)
         # Company-owned addresses stay readable; every other party becomes <hash>@redacted.invalid.
-        self.assertEqual(stored['to'][0], 'med.ed@l-nutra.com')
+        self.assertEqual(stored['to'][0], 'med.ed@halden-nutrition.com')
         self.assertEqual(stored['to'][1], vs.hash_email('jane.doe@gmail.com') + '@' + vs.REDACTED_DOMAIN)
         self.assertEqual(stored['cc'], [vs.hash_email('dr.smith@clinic.org') + '@' + vs.REDACTED_DOMAIN])
         self.assertEqual(stored['attachments'], [{'name': '', 'type': '', 'size': rec['attachments'][0]['size']}])
@@ -270,7 +270,7 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(cfg['poll_interval_s'], 300)
         self.assertEqual(cfg['port'], 993)
         self.assertEqual(cfg['sender_deny'], ['a@b.c', '@d.e'])
-        self.assertEqual(cfg['restricted_recipients'], ['Med.Ed@l-nutra.com'])
+        self.assertEqual(cfg['restricted_recipients'], ['Med.Ed@halden-nutrition.com'])
         with self.assertRaises(vs.ConfigError):
             vs.validate_config({'password': 'hunter2'})
         with self.assertRaises(vs.ConfigError):
@@ -457,7 +457,7 @@ class ServerTests(unittest.TestCase):
 
     def test_ingest_records_and_report(self):
         payload = {'message_id': '<ingest-1@zapier>', 'from_email': 'Jo@Example.com', 'from_name': 'Jo',
-                   'to': ['support@l-nutra.com'], 'subject': 'Charged twice', 'date': '2026-09-10T12:00:00Z',
+                   'to': ['support@halden-nutrition.com'], 'subject': 'Charged twice', 'date': '2026-09-10T12:00:00Z',
                    'text': 'I was charged twice.\n\nOn Mon, someone wrote:\n> old'}
         status, body, _ = self.call('POST', '/api/ingest', body=payload, token=self.token)
         self.assertEqual(status, 200)

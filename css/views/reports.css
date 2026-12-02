@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Reports view styles (js/views/reports.js)
+/* Halden Nutrition · Voice of the Customer — Reports view styles (js/views/reports.js)
    Layout baseline lives in css/views.css ([data-view="reports"] .reports-layout etc.); this file adds the view's own parts. */
 
 [data-view="reports"] .reports-layout { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }

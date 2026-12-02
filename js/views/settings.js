@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Settings view (SPEC §5 item 12, §9 connector UI)
+/* Halden Nutrition · Voice of the Customer — Settings view (SPEC §5 item 12, §9 connector UI)
  * Clock, theme, SLA hours, agents, mailbox connector (config + token + status), import with CSV mapping dialog,
  * orders-by-month grid, classifier tester and the danger zone. Touches the DOM only inside mount/update/unmount.
  */
@@ -22,7 +22,7 @@
   };
   var PRESET_ORDER = ['gmail', 'google_workspace', 'yahoo', 'icloud', 'generic_imap', 'microsoft365'];
   var URGENCIES = ['P0', 'P1', 'P2', 'P3'];
-  var PHI_NOTICE = 'Client-side redaction is a display convenience, not access control: anyone with this browser profile can read the underlying records. Keep L-Nutra Health and Med.Ed mail in a separate mailbox or turn on server-side redaction so the body is replaced before it reaches the browser. HIPAA likely applies to L-Nutra Health patient mail; EU and UK senders imply GDPR handling (lawful basis, retention, erasure on request).';
+  var PHI_NOTICE = 'Client-side redaction is a display convenience, not access control: anyone with this browser profile can read the underlying records. Keep Halden Health and Med.Ed mail in a separate mailbox or turn on server-side redaction so the body is replaced before it reaches the browser. HIPAA likely applies to Halden Health patient mail; EU and UK senders imply GDPR handling (lawful basis, retention, erasure on request).';
 
   /* ------------------------------------------------------------------ */
   /* Helpers                                                             */
@@ -283,7 +283,7 @@
     return {
       provider_preset: 'gmail', host: 'imap.gmail.com', port: 993, username: '', auth: 'password', folder: 'INBOX', sent_folder: '[Gmail]/Sent Mail',
       agent_addresses: [], poll_interval_s: 300, since: '', max_per_poll: 200, sender_allow: [], sender_deny: [], subject_include: '', subject_exclude: '',
-      skip_autoreplies: true, order_prefix: '#', restricted_recipients: ['Med.Ed@l-nutra.com'], restricted_domains: [], redact_restricted_on_server: true, data_dir: ''
+      skip_autoreplies: true, order_prefix: '#', restricted_recipients: ['Med.Ed@halden-nutrition.com'], restricted_domains: [], redact_restricted_on_server: true, data_dir: ''
     };
   }
   function loadCfg() { return Object.assign(defaultCfg(), settingsOf().connector || {}); }
@@ -354,7 +354,7 @@
 
     f.host = h('input', { type: 'text', id: 'conn-host', autocomplete: 'off', spellcheck: 'false', placeholder: 'imap.example.com' });
     f.port = h('input', { type: 'number', id: 'conn-port', min: '1', max: '65535', step: '1' });
-    f.username = h('input', { type: 'email', id: 'conn-username', autocomplete: 'off', spellcheck: 'false', placeholder: 'support@l-nutra.com' });
+    f.username = h('input', { type: 'email', id: 'conn-username', autocomplete: 'off', spellcheck: 'false', placeholder: 'support@halden-nutrition.com' });
     f.folder = h('input', { type: 'text', id: 'conn-folder', autocomplete: 'off', spellcheck: 'false' });
     f.sent_folder = h('input', { type: 'text', id: 'conn-sent-folder', autocomplete: 'off', spellcheck: 'false' });
     f.agent_addresses = h('textarea', { id: 'conn-agent-addresses', rows: '2', spellcheck: 'false', placeholder: 'one address per line' });
@@ -368,7 +368,7 @@
     f.skip_autoreplies = h('input', { type: 'checkbox', id: 'conn-skip-autoreplies' });
     f.order_prefix = h('input', { type: 'text', id: 'conn-order-prefix', maxlength: '8', autocomplete: 'off' });
     f.restricted_recipients = h('textarea', { id: 'conn-restricted-recipients', rows: '2', spellcheck: 'false' });
-    f.restricted_domains = h('textarea', { id: 'conn-restricted-domains', rows: '2', spellcheck: 'false', placeholder: 'lnutrahealth.example' });
+    f.restricted_domains = h('textarea', { id: 'conn-restricted-domains', rows: '2', spellcheck: 'false', placeholder: 'haldenhealth.example' });
     f.redact_restricted_on_server = h('input', { type: 'checkbox', id: 'conn-redact-server' });
     f.data_dir = h('input', { type: 'text', id: 'conn-data-dir', autocomplete: 'off', spellcheck: 'false', placeholder: '~/Library/Application Support/voc' });
 
@@ -863,7 +863,7 @@
       sec.appendChild(box);
       return sec;
     }
-    var subject = h('input', { type: 'text', id: 'tester-subject', placeholder: 'Subject, e.g. Charged twice for my ProLon subscription', autocomplete: 'off' });
+    var subject = h('input', { type: 'text', id: 'tester-subject', placeholder: 'Subject, e.g. Charged twice for my Renewa subscription', autocomplete: 'off' });
     var text = h('textarea', { id: 'tester-text', rows: '6', placeholder: 'Paste the email body here…' });
     var run = h('button', { type: 'button', class: 'btn btn--primary', id: 'tester-run' }, 'Explain');
     var out = h('div', { class: 'tester-output', id: 'tester-output', 'aria-live': 'polite' });

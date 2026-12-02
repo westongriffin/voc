@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — UI kit (SPEC §4.10)
+/* Halden Nutrition · Voice of the Customer — UI kit (SPEC §4.10)
    DOM-only module. Loads under jsc (nothing touches the DOM at parse time); every builder is a function.
    Uses VOC.util / VOC.charts / VOC.exporter when present and degrades quietly when they are missing. */
 (function () {
@@ -562,7 +562,7 @@
         onclick: function () {
           var data = safeTable();
           if (!data || !data.rows || !data.rows.length) { toast('No rows to export for this range.', 'warning'); return; }
-          downloadText(opts.csvName || ('lnutra-voc-' + (opts.id || 'chart') + '-' + datestamp() + '.csv'), toCsv(data), 'text/csv;charset=utf-8');
+          downloadText(opts.csvName || ('halden-voc-' + (opts.id || 'chart') + '-' + datestamp() + '.csv'), toCsv(data), 'text/csv;charset=utf-8');
         }
       }, [h('span', { html: ICON.download, 'aria-hidden': 'true' }), 'CSV']));
     }

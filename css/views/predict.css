@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Forecast Lab view styles (js/views/predict.js)
+/* Halden Nutrition · Voice of the Customer — Forecast Lab view styles (js/views/predict.js)
    Extends the [data-view="predict"] baseline in css/views.css. Tokens only; no hard-coded colors. */
 
 [data-view="predict"] .lab-asof { align-items: center; gap: var(--sp-2); }

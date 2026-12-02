@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Inbox view styles (SPEC §5.6)
+/* Halden Nutrition · Voice of the Customer — Inbox view styles (SPEC §5.6)
    Complements css/views.css (.inbox-strip, .inbox-views, .inbox-bulk, .inbox-table, .record-drawer*, .checklist, .countdown). */
 
 [data-view="inbox"] .inbox-header-actions { align-items: center; }

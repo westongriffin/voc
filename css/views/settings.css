@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Settings view styles (js/views/settings.js)
+/* Halden Nutrition · Voice of the Customer — Settings view styles (js/views/settings.js)
    Layout baseline lives in css/views.css ([data-view="settings"] .settings-layout etc.); this file adds the view's own parts. */
 
 [data-view="settings"] .settings-section { display: flex; flex-direction: column; gap: var(--sp-3); }

@@ -11,8 +11,8 @@ if (typeof VOC === 'undefined' || !VOC.router) {
   var R = VOC.router;
 
   /* parse */
-  var p = R.parse('#/inbox/r_000123?range=30d&product=fast_bar');
-  assert(p.name === 'inbox' && p.id === 'r_000123' && p.query === 'range=30d&product=fast_bar', 'router.parse splits name/id/query');
+  var p = R.parse('#/inbox/r_000123?range=30d&product=fuel_bar');
+  assert(p.name === 'inbox' && p.id === 'r_000123' && p.query === 'range=30d&product=fuel_bar', 'router.parse splits name/id/query');
   var p2 = R.parse('');
   assert(p2.name === '' && p2.id === null && p2.query === '', 'router.parse handles an empty hash');
   var p3 = R.parse('#/briefing?x=1');

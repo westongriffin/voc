@@ -10,5 +10,5 @@ js/live-data.js
 __pycache__/
 *.pyc
 # stray exports and scratch
-lnutra-voc-*.csv
+halden-voc-*.csv
 *.log

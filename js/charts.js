@@ -12,8 +12,8 @@
 
   /** Fixed series slot per entity (§4.9). Everything else maps to 'other'. */
   var SLOTS = {
-    prolon_5day: 1, prolon_nextgen: 2, prolon_reset: 3, fast_bar: 4,
-    fasting_shake: 5, l_protein: 6, l_pill: 7, subscription_account: 8
+    renewa_5day: 1, renewa_nextgen: 2, renewa_reset: 3, fuel_bar: 4,
+    lean_shake: 5, halden_protein: 6, halden_daily: 7, subscription_account: 8
   };
 
   var FONT_FALLBACK = 'system-ui, -apple-system, "Segoe UI", sans-serif';

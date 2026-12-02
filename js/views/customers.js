@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Customers view (SPEC §5 item 5)
+/* Halden Nutrition · Voice of the Customer — Customers view (SPEC §5 item 5)
    Segment comparison (three small bar charts), cancellation-risk table with method badge, score histogram with
    reliability twin when fitted, first-contact cohort heatmap, HCP practice rollup and region bars.
    Classic script; touches the DOM only inside mount/update/unmount. */
@@ -114,7 +114,7 @@
         onclick: function () {
           var data = null; try { data = opts.csv(); } catch (e) { data = null; }
           if (!data || !data.rows || !data.rows.length) { if (ui().toast) ui().toast('No rows to export for this range.', 'warning'); return; }
-          ui().downloadText(opts.csvName || ('lnutra-voc-' + opts.id + '.csv'), ui().toCsv(data), 'text/csv;charset=utf-8');
+          ui().downloadText(opts.csvName || ('halden-voc-' + opts.id + '.csv'), ui().toCsv(data), 'text/csv;charset=utf-8');
         }
       }, 'CSV'));
     }
@@ -185,7 +185,7 @@
           return { columns: [{ key: 'segment', label: 'Segment' }, { key: 'n', label: 'Records' }, { key: 'value', label: title }, { key: 'basis', label: 'Basis n' }, { key: 'note', label: 'Note' }],
             rows: rows.map(function (r) { return { segment: label('segment', r.segment), n: r.n, value: isNum(r[key]) ? Math.round(r[key] * 10) / 10 : null, basis: isNum(r[nKey]) ? r[nKey] : null, note: r.n < SMALL_N ? 'small n' : '' }; }) };
         },
-        csvName: 'lnutra-voc-customers-segments-' + id + '.csv'
+        csvName: 'halden-voc-customers-segments-' + id + '.csv'
       });
     }
     grid.appendChild(metricCard('nps', 'NPS', 'Which segments recommend us?', '%9–10 − %0–6 among records carrying an NPS answer', 'nps', 'NPS (−100 to 100)', 'npsN'));
@@ -320,7 +320,7 @@
         }
         return { columns: [{ key: 'label', label: 'Score' }, { key: 'count', label: 'Customers' }], rows: buckets.map(function (x) { return { label: x.label, count: x.count }; }) };
       },
-      csvName: fitted ? 'lnutra-voc-customers-risk-reliability.csv' : 'lnutra-voc-customers-risk-histogram.csv'
+      csvName: fitted ? 'halden-voc-customers-risk-reliability.csv' : 'halden-voc-customers-risk-histogram.csv'
     });
   }
 
@@ -342,7 +342,7 @@
         var columns = [{ key: 'month', label: 'Cohort month' }, { key: 'size', label: 'Customers' }].concat(cols.map(function (c) { return { key: c, label: c + ' %' }; }));
         return { columns: columns, rows: cohorts.map(function (c) { var o = { month: c.month, size: c.size }; cols.forEach(function (k, i) { var v = c.retention[i]; o[k] = isNum(v) ? Math.round(v * 1000) / 10 : null; }); return o; }) };
       },
-      csvName: 'lnutra-voc-customers-cohorts.csv'
+      csvName: 'halden-voc-customers-cohorts.csv'
     });
     if (!cohorts.length || !C || typeof C.heatmap !== 'function') {
       ui().emptyState(shell.body, { title: cohorts.length ? 'Heatmap unavailable' : 'No cohorts in this range', text: cohorts.length ? 'VOC.charts.heatmap is missing.' : 'Cohorts need customers with a first contact inside the range.' });
@@ -396,7 +396,7 @@
         return { columns: [{ key: 'name', label: 'Practice' }, { key: 'type', label: 'Type' }, { key: 'region', label: 'Region' }, { key: 'records', label: 'Records' }, { key: 'negatives', label: 'Negatives' }, { key: 'nps', label: 'NPS' }, { key: 'npsN', label: 'NPS n' }, { key: 'evidenceRequests', label: 'Evidence requests' }],
           rows: rows.map(function (r) { return { name: r.name, type: titleCase(r.type), region: label('region', r.region), records: r.records, negatives: r.negatives, nps: isNum(r.nps) ? Math.round(r.nps) : null, npsN: r.npsN, evidenceRequests: r.evidenceRequests }; }) };
       },
-      csvName: 'lnutra-voc-customers-practices.csv',
+      csvName: 'halden-voc-customers-practices.csv',
       footnote: rows.length ? 'NPS per practice rests on very few surveys; the n beside it is the number of answers.' : undefined
     });
     if (!rows.length) {
@@ -438,7 +438,7 @@
       footnote: 'Click a bar to open that region in the Inbox.', height: Math.max(220, 40 + rows.length * 28),
       render: guarded(gen, function (canvas) { return C && rows.length ? C.bar(canvas, spec) : null; }),
       table: function () { return { columns: [{ key: 'label', label: 'Region' }, { key: 'count', label: 'Records' }, { key: 'share', label: 'Share %' }], rows: rows.map(function (r) { return { label: r.label, count: r.count, share: Math.round(r.share * 10) / 10 }; }) }; },
-      csvName: 'lnutra-voc-customers-regions.csv'
+      csvName: 'halden-voc-customers-regions.csv'
     });
   }
 

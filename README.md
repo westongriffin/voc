@@ -1,6 +1,8 @@
-# L-Nutra Voice of the Customer
+# Halden Nutrition Voice of the Customer
 
-A reporting site for L-Nutra's customer feedback (ProLon, Fast Bar, Fasting Shake, L-Protein, L-Pill, Guided Health, L-Nutra Health). It opens as an executive briefing, works as a triage inbox for the support team, and behind that is an analytics workstation: trends, themes, products, customers, regulatory clocks, forecasts and risk scores. Everything runs in the browser from plain HTML, CSS and JavaScript; there is no build step, no account and no data leaves your machine. Mail comes in two ways: drop exported files onto the page, or run the small Python sidecar in `server/` that reads a mailbox over IMAP and feeds the site.
+> Halden Nutrition and its products are fictional. Every record in the demo is generated sample data.
+
+A reporting site for Halden Nutrition's customer feedback (Renewa, Fuel Bar, Lean Shake, Halden Protein, Halden Daily, Coached Health, Halden Health). It opens as an executive briefing, works as a triage inbox for the support team, and behind that is an analytics workstation: trends, themes, products, customers, regulatory clocks, forecasts and risk scores. Everything runs in the browser from plain HTML, CSS and JavaScript; there is no build step, no account and no data leaves your machine. Mail comes in two ways: drop exported files onto the page, or run the small Python sidecar in `server/` that reads a mailbox over IMAP and feeds the site.
 
 ## Open it
 
@@ -17,14 +19,14 @@ The demo runs on a **demo clock**: every age, SLA, deadline and date preset coun
 
 Planted incidents, so the detectors have something to find (Methods › Planted events lists all of them):
 
-- Guided Health launch (Oct–Nov 2025) and Longevity Starter Pack launch (Aug 2026) as new-product emerging issues
+- Coached Health launch (Oct–Nov 2025) and Longevity Starter Pack launch (Aug 2026) as new-product emerging issues
 - Black Friday / Cyber Monday surge, New Year reset wave and a September back-to-routine lift (volume anomalies)
 - Holiday carrier incident (Dec 2025 shipping spike)
 - Double-charge billing bug (Feb 2026, a P1 cluster within 72 hours)
-- Foreign material in lot NG-0426-B (May 2026, food safety, P0) and an L-Drink leak ramp (Jul 2026)
+- Foreign material in lot NG-0426-B (May 2026, food safety, P0) and a Halden Drink leak ramp (Jul 2026)
 - Next Gen taste drift (Jun–Jul 2026, sentiment decline)
 - Six serious adverse events across the year, two inside the last ten business days (live MedWatch countdowns)
-- A restricted queue of L-Nutra Health and practitioner-patient mail, and a handful of auto-replies, bounces and newsletters flagged as noise
+- A restricted queue of Halden Health and practitioner-patient mail, and a handful of auto-replies, bounces and newsletters flagged as noise
 
 Settings › **Reset to demo data** removes anything you imported and returns to this seed.
 
@@ -50,7 +52,7 @@ The sidecar (`server/voc_server.py`, Python 3.9 standard library, nothing to ins
 Gmail or Google Workspace with an App Password, in five steps:
 
 1. Turn on 2-Step Verification for the mailbox account, then create an App Password at <https://myaccount.google.com/apppasswords> (Google shows it once; copy it without spaces). Make sure IMAP is enabled in Gmail settings.
-2. Store the password outside the project: `security add-generic-password -s voc-mail -a support@l-nutra.com -w` (macOS Keychain), or export `VOC_MAIL_SECRET` in the shell that runs the server.
+2. Store the password outside the project: `security add-generic-password -s voc-mail -a support@halden-nutrition.com -w` (macOS Keychain), or export `VOC_MAIL_SECRET` in the shell that runs the server.
 3. `cp server/config.example.json server/config.json` and set `username`, `folder` (INBOX or a Gmail label such as `VoC`) and `since` (YYYY-MM-DD).
 4. `python3 server/voc_server.py`. It prints `TOKEN = …` and `URL = http://127.0.0.1:8765/`.
 5. Open that URL, go to **Settings › Mailbox connector**, paste the token, click **Save token**, then **Sync now**. The header dot turns green and new mail appears in the Inbox on every poll.
@@ -70,7 +72,7 @@ Every number carries its n, forecasts are shown as ranges, and the ƒ button on 
 - **Escalation risk**: open records ranked by the chance they escalate, from urgency, sentiment, age against SLA and category.
 - **Predicted CSAT**: ridge regression on resolved records, applied to open ones, so the team knows which open cases are heading for a bad survey.
 - **Drivers and what-changed**: which categories, products and segments moved the sentiment index and complaint rate between periods.
-- **Regulatory clocks**: MedWatch 15-business-day countdowns for serious adverse events (the statutory filing applies to the L-Pill as a dietary supplement; on ProLon kits and bars the same clock tracks a voluntary report) and 24-hour Reportable Food Registry clocks for food-safety reports on conventional food and dietary supplements, with US federal holidays accounted for. The deadline table labels a voluntary MedWatch row as such.
+- **Regulatory clocks**: MedWatch 15-business-day countdowns for serious adverse events (the statutory filing applies to the Halden Daily as a dietary supplement; on Renewa kits and bars the same clock tracks a voluntary report) and 24-hour Reportable Food Registry clocks for food-safety reports on conventional food and dietary supplements, with US federal holidays accounted for. The deadline table labels a voluntary MedWatch row as such.
 - **Alerts**: threshold rules (P0 open, SLA breaches, spikes, serious AE received, emerging lots) with acknowledge and snooze.
 - **Reports**: weekly and monthly report previews you can print, save through the sidecar, and carry actions forward from.
 
@@ -103,7 +105,7 @@ docs/SPEC.md          the build specification every module follows
 
 ## Privacy and PHI
 
-Everything the browser imports stays in the browser (IndexedDB and localStorage on this machine); the sidecar stores its JSON under `~/Library/Application Support/voc/`, outside the project folder, so it is not synced by iCloud Drive or zipped up with the site. Mail addressed to restricted recipients (`Med.Ed@l-nutra.com` by default) or from L-Nutra Health / practitioner patients is marked **restricted**: the site shows it redacted unless you open the restricted queue, and the sidecar can redact it before it is stored. Client-side redaction is a display convenience, not access control. HIPAA likely applies to L-Nutra Health patient mail and GDPR to EU/UK senders; keep that mail in a separate mailbox or enable server-side redaction, and keep the browser profile and data directory on a managed machine.
+Everything the browser imports stays in the browser (IndexedDB and localStorage on this machine); the sidecar stores its JSON under `~/Library/Application Support/voc/`, outside the project folder, so it is not synced by iCloud Drive or zipped up with the site. Mail addressed to restricted recipients (`Med.Ed@halden-nutrition.com` by default) or from Halden Health / practitioner patients is marked **restricted**: the site shows it redacted unless you open the restricted queue, and the sidecar can redact it before it is stored. Client-side redaction is a display convenience, not access control. HIPAA likely applies to Halden Health patient mail and GDPR to EU/UK senders; keep that mail in a separate mailbox or enable server-side redaction, and keep the browser profile and data directory on a managed machine.
 
 ## Known limitations
 

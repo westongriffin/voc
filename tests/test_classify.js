@@ -12,7 +12,7 @@
   assert(C && R && L, 'VOC.classify, VOC.rules and VOC.lexicon load');
   assert(L.version === '1.0.0' && R.version === '1.0.0' && C.version === '1.0.0', 'versions');
   assert(Object.keys(L.BASE).length >= 450 && Object.keys(L.DOMAIN).length >= 120 && L.STOPWORDS.length >= 170, 'lexicon sizes (BASE ≥450, DOMAIN ≥120, STOPWORDS ≥170)');
-  assert(L.valence('love') === 3.2 && L.valence('terrible') === -3.1 && L.valence('prolon') === undefined && L.valence('delicious') === 2.0, 'lexicon.valence base/domain/brand');
+  assert(L.valence('love') === 3.2 && L.valence('terrible') === -3.1 && L.valence('renewa') === undefined && L.valence('delicious') === 2.0, 'lexicon.valence base/domain/brand');
 
   /* Rules shape: every SPEC §3 category and subcategory, 3–10 patterns each */
   var EXPECTED = {
@@ -20,7 +20,7 @@
     checkout_website: ['checkout_error', 'mobile_checkout', 'unwanted_addon', 'promo_code', 'hcp_code_entry', 'login_account', 'app_bug'],
     shipping_fulfillment: ['late', 'lost', 'tracking', 'porch_drop', 'heat_damage', 'international_customs'],
     missing_damaged: ['missing_item', 'welcome_kit_missing', 'leaking', 'crushed_melted', 'damaged_seal'],
-    taste_quality: ['soup_taste', 'texture', 'l_drink_taste', 'olives', 'bar_taste', 'portion', 'expiry_short_dated'],
+    taste_quality: ['soup_taste', 'texture', 'halden_drink_taste', 'olives', 'bar_taste', 'portion', 'expiry_short_dated'],
     foreign_material_allergen: ['hard_bits', 'shell_fragment', 'allergen_exposure', 'mold_spoilage', 'undeclared_allergen'],
     side_effects: ['hunger', 'headache', 'fatigue', 'dizziness', 'brain_fog', 'nausea_gi', 'cold', 'sleep', 'inulin_ibs'],
     adverse_event: ['fainting', 'er_hospital', 'allergic_reaction', 'hypoglycemia_medication', 'pregnancy_minor', 'chest_pain'],
@@ -60,7 +60,7 @@
     ['The promo code was not applied at checkout and I was charged full price.', 'subscription_billing', 'promo_not_applied'],
     ['Can I pause my subscription for two months?', 'subscription_billing', 'pause_skip'],
     ['The checkout page kept giving an error when I tried to pay.', 'checkout_website', 'checkout_error'],
-    ['A Fast Bar box was automatically added to my cart and I never wanted it.', 'checkout_website', 'unwanted_addon'],
+    ['A Fuel Bar box was automatically added to my cart and I never wanted it.', 'checkout_website', 'unwanted_addon'],
     ['My doctor gave me a practitioner code PP-12345 but it will not apply at checkout.', 'checkout_website', 'hcp_code_entry'],
     ["I can't log in to my account; the password reset email never arrives.", 'checkout_website', 'login_account'],
     ['The app crashes every time I open the day tracker.', 'checkout_website', 'app_bug'],
@@ -71,17 +71,17 @@
     ['Package is held at customs and they want import duties.', 'shipping_fulfillment', 'international_customs'],
     ['Day 3 box was missing the olives and the kale crackers.', 'missing_damaged', 'missing_item'],
     ['There was no welcome kit or instructions in the box.', 'missing_damaged', 'welcome_kit_missing'],
-    ['The L-Drink leaked all over the inside of the box, everything is sticky.', 'missing_damaged', 'leaking'],
+    ['The Halden Drink leaked all over the inside of the box, everything is sticky.', 'missing_damaged', 'leaking'],
     ['The box arrived crushed and the bars were in pieces.', 'missing_damaged', 'crushed_melted'],
     ['The seal on the tomato soup was broken when it arrived.', 'missing_damaged', 'damaged_seal'],
     ['The minestrone soup tasted bland and watery, like astronaut food.', 'taste_quality', 'soup_taste'],
     ['The shake was chalky and gritty and would not dissolve.', 'taste_quality', 'texture'],
-    ['The L-Drink tastes like cough syrup, way too sweet.', 'taste_quality', 'l_drink_taste'],
+    ['The Halden Drink tastes like cough syrup, way too sweet.', 'taste_quality', 'halden_drink_taste'],
     ['The olives were mushy and slimy.', 'taste_quality', 'olives'],
-    ['The L-Bar was dry and crumbly, honestly stale.', 'taste_quality', 'bar_taste'],
+    ['The Halden Bar was dry and crumbly, honestly stale.', 'taste_quality', 'bar_taste'],
     ['The soups expire next month, short dated stock.', 'taste_quality', 'expiry_short_dated'],
     ['I found hard bits in the Minestrone Quinoa soup, lot NG-0426-B. I think I chipped a tooth.', 'foreign_material_allergen', 'hard_bits'],
-    ['There was a piece of nut shell in my L-Bar.', 'foreign_material_allergen', 'shell_fragment'],
+    ['There was a piece of nut shell in my Halden Bar.', 'foreign_material_allergen', 'shell_fragment'],
     ['The mushroom soup smelled off and had fuzzy spots, looked moldy.', 'foreign_material_allergen', 'mold_spoilage'],
     ['The label does not list soy but the ingredients say soy lecithin. Undeclared allergen!', 'foreign_material_allergen', 'undeclared_allergen'],
     ['I was so hungry on day 2, constant cravings.', 'side_effects', 'hunger'],
@@ -89,7 +89,7 @@
     ['I felt so tired and had no energy at all on day 4.', 'side_effects', 'fatigue'],
     ['Got dizzy and lightheaded standing up.', 'side_effects', 'dizziness'],
     ['Brain fog all day, could not concentrate at work.', 'side_effects', 'brain_fog'],
-    ['Nauseous and bloated after the L-Drink, stomach cramps too.', 'side_effects', 'nausea_gi'],
+    ['Nauseous and bloated after the Halden Drink, stomach cramps too.', 'side_effects', 'nausea_gi'],
     ['I was freezing the whole time, cold hands and feet.', 'side_effects', 'cold'],
     ['Could not fall asleep and woke up at 3am hungry.', 'side_effects', 'sleep'],
     ['The inulin in the bars gave me terrible gas, I have IBS.', 'side_effects', 'inulin_ibs'],
@@ -105,7 +105,7 @@
     ['My A1c dropped from 6.2 to 5.6 and my doctor was impressed with my labs.', 'efficacy_results', 'labs_biomarkers'],
     ['$250 for five days of soup is too expensive, I cannot afford it.', 'price_value', 'too_expensive'],
     ['That works out to $40 a day for soup.', 'price_value', 'per_day_cost'],
-    ['Can I use my HSA or FSA card to pay for ProLon?', 'price_value', 'hsa_fsa'],
+    ['Can I use my HSA or FSA card to pay for Renewa?', 'price_value', 'hsa_fsa'],
     ['Is there a discount for buying a 3-pack bundle?', 'price_value', 'bundle_value'],
     ['The price went up $50 since last year. It used to be $199.', 'price_value', 'price_increase'],
     ['I have emailed three times and gotten no response. Being ignored.', 'customer_service', 'no_response'],
@@ -119,22 +119,22 @@
     ['Stop sending me so many marketing emails! I unsubscribed twice and they keep coming.', 'marketing_email', 'too_many_emails'],
     ['Saw this on TikTok from an influencer, seems like a scam with fake reviews.', 'marketing_email', 'influencer_skepticism'],
     ['I need a return label for my unopened kit. How do I send it back for a refund?', 'subscription_billing', 'refund_status'],
-    ['Started an Amazon return on the Fast Bar box, the RMA page asks for a reason.', 'subscription_billing', 'refund_status'],
+    ['Started an Amazon return on the Fuel Bar box, the RMA page asks for a reason.', 'subscription_billing', 'refund_status'],
     ['Cancel my Subscribe & Save before the next box ships.', 'subscription_billing', null],
     ['My Loop subscription auto-renewed and shipped another box I did not want.', 'subscription_billing', 'auto_renew_surprise'],
-    ['We order through Fullscript for our clinic. Can practitioners get ProLon on the dispensary?', 'hcp_practitioner', 'account_setup'],
+    ['We order through Fullscript for our clinic. Can practitioners get Renewa on the dispensary?', 'hcp_practitioner', 'account_setup'],
     ['My doctor gave me code HCP-K7M2P and it is rejected at checkout as invalid.', 'checkout_website', 'hcp_code_entry'],
-    ['The L-Pill bottle had white mold under the seal when I opened it.', 'foreign_material_allergen', 'mold_spoilage'],
+    ['The Halden Daily bottle had white mold under the seal when I opened it.', 'foreign_material_allergen', 'mold_spoilage'],
     ['You claim it is clinically proven to reverse biological age. That is a misleading claim.', 'marketing_email', 'misleading_claim'],
     ['Can I have black coffee during the fast? What about a light workout?', 'usage_guidance', 'coffee_exercise'],
-    ['I take levothyroxine for my thyroid, is it safe to take during ProLon?', 'usage_guidance', 'medications'],
+    ['I take levothyroxine for my thyroid, is it safe to take during Renewa?', 'usage_guidance', 'medications'],
     ['What should I eat on day 6 for the refeed transition?', 'usage_guidance', 'refeed_transition'],
     ['How often can I do a cycle? Is back-to-back ok?', 'usage_guidance', 'cycle_frequency'],
     ['Do I heat the soup or can I eat it cold?', 'usage_guidance', 'general_question'],
     ['Please make a spicy lentil soup flavor, and bring back the old bar!', 'product_request', 'new_flavor'],
     ['Do you have a nut-free version of the kit? My son is allergic to tree nuts.', 'product_request', 'allergen_free'],
     ['Can I buy just the soups separately without the whole kit?', 'product_request', 'sample_pack'],
-    ['Is there a longer 10-day version or a maintenance program after ProLon?', 'product_request', 'longer_program'],
+    ['Is there a longer 10-day version or a maintenance program after Renewa?', 'product_request', 'longer_program'],
     ['Lost 7 pounds and feel amazing, highly recommend to everyone!', 'praise', 'results_praise'],
     ['So easy to follow, everything is laid out day by day. No guesswork.', 'praise', 'convenience'],
     ['The Next Gen soups are so much better than the old powder ones, actually delicious.', 'praise', 'nextgen_taste'],
@@ -163,21 +163,21 @@
 
   /* Product detection for every product id */
   var PROD = [
-    ['My ProLon 5-day kit arrived today', 'prolon_5day'], ['The Next Gen soups are ready to eat', 'prolon_nextgen'], ['I tried the 1-Day Reset', 'prolon_reset'],
-    ['Question about the 5:2 plan', 'prolon_52'], ['The Fast Bar is dry', 'fast_bar'], ['My fasting shake was clumpy', 'fasting_shake'],
-    ['L-Protein powder does not dissolve', 'l_protein'], ['Does the L-Pill contain nicotinamide riboside?', 'l_pill'], ['I ordered the Longevity Starter Pack', 'starter_pack'],
-    ['My Guided Health coach never replied', 'guided_health'], ['I am in the diabetes remission program and my A1c improved', 'lnutra_health'],
+    ['My Renewa 5-day kit arrived today', 'renewa_5day'], ['The Next Gen soups are ready to eat', 'renewa_nextgen'], ['I tried the 1-Day Reset', 'renewa_reset'],
+    ['Question about the 5:2 plan', 'renewa_52'], ['The Fuel Bar is dry', 'fuel_bar'], ['My lean shake was clumpy', 'lean_shake'],
+    ['Halden Protein powder does not dissolve', 'halden_protein'], ['Does the Halden Daily contain nicotinamide riboside?', 'halden_daily'], ['I ordered the Longevity Starter Pack', 'starter_pack'],
+    ['My Coached Health coach never replied', 'coached_health'], ['I am in the diabetes remission program and my A1c improved', 'halden_health'],
     ['Please cancel my subscription and stop auto-renew', 'subscription_account'], ['Hello, quick question.', 'general']
   ];
   var prodFail = 0;
   PROD.forEach(function (p) { var d = C.detectProduct(p[0]); if (d.product !== p[1]) { prodFail += 1; console.log('  product miss: "' + p[0] + '" → ' + d.product); } });
   assert(prodFail === 0, 'detectProduct finds every product id (' + PROD.length + ')');
   var comp = C.detectProduct('The minestrone quinoa soup had hard bits');
-  assert(comp.kit_component === 'soup_minestrone_quinoa' && comp.product === 'prolon_5day', 'component minestrone quinoa before minestrone; component implies kit');
-  assert(C.detectProduct('the L-Drink leaked').kit_component === 'l_drink', 'component l_drink');
-  assert(C.detectProduct('Next Gen', 'Re: my order').product_class === 'conventional_food' && C.detectProduct('L-Pill').product_class === 'supplement' && C.detectProduct('guided health').product_class === 'program', 'product_class mapping');
-  assert(C.detectProduct('the password reset link is broken').product !== 'prolon_reset', '"password reset" is not the Reset product');
-  assert(C.detectProduct('hello', 'Fast Bar question').product === 'fast_bar', 'subject drives product');
+  assert(comp.kit_component === 'soup_minestrone_quinoa' && comp.product === 'renewa_5day', 'component minestrone quinoa before minestrone; component implies kit');
+  assert(C.detectProduct('the Halden Drink leaked').kit_component === 'halden_drink', 'component halden_drink');
+  assert(C.detectProduct('Next Gen', 'Re: my order').product_class === 'conventional_food' && C.detectProduct('Halden Daily').product_class === 'supplement' && C.detectProduct('coached health').product_class === 'program', 'product_class mapping');
+  assert(C.detectProduct('the password reset link is broken').product !== 'renewa_reset', '"password reset" is not the Reset product');
+  assert(C.detectProduct('hello', 'Fuel Bar question').product === 'fuel_bar', 'subject drives product');
 
   /* Safety */
   var s1 = C.assessSafety('I fainted on day 3 and my husband called an ambulance. I spent the night in the ER.');
@@ -198,8 +198,8 @@
   assert(s9.is_adverse_event && !s9.serious_ae, 'an urgent-care walk-in is an adverse event but not a seriousness criterion');
   var s10 = C.assessSafety('They kept me overnight at the hospital after day 3.');
   assert(s10.serious_ae && s10.ae_criteria.indexOf('hospitalization') >= 0, 'an overnight hospital stay is a hospitalization');
-  var s11 = C.assessSafety('The L-Pill bottle had white mold under the seal when I opened it.');
-  assert(s11.food_safety && !s11.serious_ae && C.detectProduct('The L-Pill bottle had white mold under the seal.').product === 'l_pill', 'mold on an L-Pill bottle is a food-safety report on the supplement');
+  var s11 = C.assessSafety('The Halden Daily bottle had white mold under the seal when I opened it.');
+  assert(s11.food_safety && !s11.serious_ae && C.detectProduct('The Halden Daily bottle had white mold under the seal.').product === 'halden_daily', 'mold on a Halden Daily bottle is a food-safety report on the supplement');
   var s6 = C.assessSafety('The plastic packaging is wasteful.');
   assert(!s6.food_safety, 'plastic without foreign-material context is not food safety');
   var s7 = C.assessSafety('I had an allergic reaction, my throat closed and I used my EpiPen.');
@@ -228,7 +228,7 @@
   assert(u0d.urgency === 'P0' && u0d.escalated_to === 'medical', 'P0: pregnancy contraindication → medical');
   var u1 = urg('I was charged twice for my order.');
   assert(u1.urgency === 'P1' && u1.escalated_to === 'finance', 'P1: duplicate_charge → finance');
-  var u1b = urg('The L-Drink leaked all over the box.');
+  var u1b = urg('The Halden Drink leaked all over the box.');
   assert(u1b.urgency === 'P1', 'P1: leaking');
   var u1c = urg('The soup was bland and I hated every bite, terrible experience.', { nps: 2 });
   assert(u1c.urgency === 'P1', 'P1: detractor (nps ≤6) with strongly negative sentiment');
@@ -279,7 +279,7 @@
   var f3 = C.flags('My A1c went from 7.1 to 6.4 and my doctor prescribed a lower metformin dose.');
   assert(f3.restricted, 'flags: restricted via A1c / prescription text');
   assert(C.flags('hello', { segment: 'lnh_patient' }).restricted && C.flags('hello', { segment: 'hcp_patient' }).restricted, 'flags: restricted via segment');
-  assert(C.flags('hello', { to: ['Med.Ed@l-nutra.com'] }).restricted, 'flags: restricted via Med.Ed recipient');
+  assert(C.flags('hello', { to: ['Med.Ed@halden-nutrition.com'] }).restricted, 'flags: restricted via Med.Ed recipient');
   assert(!C.flags('I love the soup.').cancel_intent && !C.flags('I love the soup.').claim_related && !C.flags('I love the soup.').restricted, 'flags: all false on praise');
 
   /* Noise */
@@ -306,7 +306,7 @@
   assert(C.detectLanguage('Il mio ordine non è ancora arrivato e sono molto deluso. Vorrei un rimborso per favore, grazie mille per la vostra attenzione.') === 'other', 'language: Italian → other');
 
   /* Preprocess */
-  var raw = 'Hi team,\n\nMy kit still hasn\'t arrived.\n\nThanks,\nJo\n\nSent from my iPhone\n\nOn Tue, Sep 2, 2026 at 3:14 PM Support <support@prolon.com> wrote:\n> Hi Jo,\n> Your order shipped.';
+  var raw = 'Hi team,\n\nMy kit still hasn\'t arrived.\n\nThanks,\nJo\n\nSent from my iPhone\n\nOn Tue, Sep 2, 2026 at 3:14 PM Support <support@renewa-kit.com> wrote:\n> Hi Jo,\n> Your order shipped.';
   var pre = C.preprocess(raw);
   assert(pre.indexOf('wrote:') < 0 && pre.indexOf('Your order shipped') < 0, 'preprocess cuts "On … wrote:" tail');
   assert(pre.indexOf('Sent from my iPhone') < 0 && pre.indexOf('Jo') >= 0, 'preprocess cuts "Sent from my iPhone" signature, keeps body');
@@ -326,7 +326,7 @@
     ['Pleasantly surprised, the Next Gen is tasty.', 1], ['Worth every penny.', 1], ['The bars were surprisingly good.', 1], ['My energy on day 4 was incredible.', 1],
     ['Not happy with this at all.', -1], ['Never received my kit.', -1], ['Terrible experience, total scam.', -1], ['The soup was bland and disgusting.', -1],
     ['I was charged twice and nobody responded.', -1], ['Awful taste, like astronaut food.', -1], ['This is NOT worth the money!!!', -1], ['Frustrated and disappointed.', -1],
-    ['I am not happy.', -1], ['The L-Drink leaked everywhere, what a mess.', -1], ['Rude and unhelpful support.', -1], ['I do not recommend this at all.', -1],
+    ['I am not happy.', -1], ['The Halden Drink leaked everywhere, what a mess.', -1], ['Rude and unhelpful support.', -1], ['I do not recommend this at all.', -1],
     ['Hard bits in the soup, unacceptable.', -1], ['Still waiting, no response after three emails.', -1], ['Headache and nausea the whole time.', -1], ['Worst purchase I have ever made.', -1],
     ['I gained it all back, waste of money.', -1], ['Never again.', -1], ['The kit was fine but the price is ridiculous.', -1], ['Disappointing results, no weight loss.', -1],
     ['I hate the olives but love everything else.', 1], ['It was okay.', 1]
@@ -348,14 +348,14 @@
   assert(C.scoreSentiment('The soup was great but the service was awful.').compound < 0, '"but" weights the clause after it');
   var empty = C.scoreSentiment('');
   assert(empty.compound === 0 && empty.min === 0 && empty.sentences.length === 0 && empty.hits.length === 0, 'scoreSentiment on empty text');
-  assert(C.scoreSentiment('ProLon Fast Bar reset').compound === 0, 'brand stoplist carries no valence');
+  assert(C.scoreSentiment('Renewa Fuel Bar reset').compound === 0, 'brand stoplist carries no valence');
 
   /* Full classifyRecord on a RawEmail */
   var rawEmail = {
     message_id: '<abc123@mail.example.com>', thread_id: null, in_reply_to: null, references: [], date: '2026-09-14T15:22:00Z',
-    from_name: 'Jane Doe', from_email: 'Jane.Doe+promo@gmail.com', to: ['support@l-nutra.com'], cc: [],
+    from_name: 'Jane Doe', from_email: 'Jane.Doe+promo@gmail.com', to: ['support@halden-nutrition.com'], cc: [],
     subject: 'Charged twice for order #123456',
-    text: 'Hi team,\n\nI was charged twice for my ProLon 5-day kit order #123456. Please refund the duplicate charge, this is really frustrating.\n\nThanks,\nJane\n\nSent from my iPhone\n\nOn Mon, Sep 14, 2026 at 9:00 AM Support wrote:\n> earlier message',
+    text: 'Hi team,\n\nI was charged twice for my Renewa 5-day kit order #123456. Please refund the duplicate charge, this is really frustrating.\n\nThanks,\nJane\n\nSent from my iPhone\n\nOn Mon, Sep 14, 2026 at 9:00 AM Support wrote:\n> earlier message',
     html: null, direction: 'inbound', attachments: [], headers: { content_type: 'text/plain' }, source: 'imap'
   };
   var rec = C.classifyRecord(rawEmail, { now: '2026-09-16T23:59:00Z', settings: {}, source: 'imap' });
@@ -370,7 +370,7 @@
   assert(nan.length === 0, 'classifyRecord has no NaN fields');
   assert(/^em_[0-9a-f]{16}$/.test(rec.id), 'id = em_ + hex16 for imap source');
   assert(rec.customer_id === 'c_' + VOC.util.fnv64('janedoe@gmail.com'), 'customer_id = c_ + fnv64(normalizeEmail(from))');
-  assert(rec.category === 'subscription_billing' && rec.subcategory === 'duplicate_charge' && rec.product === 'prolon_5day', 'record category/subcategory/product');
+  assert(rec.category === 'subscription_billing' && rec.subcategory === 'duplicate_charge' && rec.product === 'renewa_5day', 'record category/subcategory/product');
   assert(rec.urgency === 'P1' && rec.escalated_to === 'finance' && rec.status === 'new' && rec.reopen_count === 0, 'record urgency P1 → finance, status new');
   assert(rec.order_id === '#123456' && rec.cancel_intent === true && rec.claim_related === false && rec.restricted === false, 'record entities and flags');
   assert(rec.sentiment < 0 && rec.sentiment_label === 'negative' && rec.sentiment_min <= rec.sentiment, 'record sentiment negative');
@@ -391,9 +391,9 @@
   assert(ae.serious_ae && ae.urgency === 'P0' && ae.escalated_to === 'medical' && ae.lot_number === 'NG-0426-B' && ae.category === 'adverse_event', 'AE record → P0 medical with lot');
 
   /* reclassify */
-  var seedRec = Object.assign({}, rec, { id: 'r_000001', source: 'seed', category: 'praise', subcategory: 'general_praise', product: 'fast_bar', urgency: 'P3', status: 'resolved', assignee: 'Maya R.', tags: ['x'] });
+  var seedRec = Object.assign({}, rec, { id: 'r_000001', source: 'seed', category: 'praise', subcategory: 'general_praise', product: 'fuel_bar', urgency: 'P3', status: 'resolved', assignee: 'Maya R.', tags: ['x'] });
   var re1 = C.reclassify(seedRec);
-  assert(re1.id === 'r_000001' && re1.category === 'praise' && re1.product === 'fast_bar' && re1.status === 'resolved' && re1.assignee === 'Maya R.' && re1.tags[0] === 'x', 'reclassify(seed) keeps id/labels/status/overlay fields');
+  assert(re1.id === 'r_000001' && re1.category === 'praise' && re1.product === 'fuel_bar' && re1.status === 'resolved' && re1.assignee === 'Maya R.' && re1.tags[0] === 'x', 'reclassify(seed) keeps id/labels/status/overlay fields');
   assert(re1.classifier.rule_category === 'subscription_billing' && re1.classifier.needs_review === true && re1.sentiment < 0, 'reclassify(seed) writes rule_* and lexicon sentiment, flags disagreement');
   var imp = Object.assign({}, rec, { category: 'praise', subcategory: 'general_praise', urgency: 'P3', classifier: { manual_override: false } });
   var re2 = C.reclassify(imp);
@@ -414,7 +414,7 @@
 
   /* Performance: 1 KB email under 3 ms, 1,000 records reclassified under 2 s */
   var body = rawEmail.text;
-  while (body.length < 1024) body += ' The soups were bland and the L-Drink leaked. I also had a headache on day 3 and felt tired.';
+  while (body.length < 1024) body += ' The soups were bland and the Halden Drink leaked. I also had a headache on day 3 and felt tired.';
   var big = Object.assign({}, rawEmail, { text: body });
   C.classifyRecord(big, {});
   var t0 = Date.now(), N = 300;

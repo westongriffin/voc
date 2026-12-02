@@ -50,7 +50,7 @@
   function dow(k) { return (new Date(dayMs(k)).getUTCDay() + 6) % 7; }
   const DOW_FACTOR = [1.35, 1.25, 1.05, 1.0, 0.9, 0.55, 0.6];
   const CATS = ['subscription_billing', 'shipping_fulfillment', 'taste_quality', 'praise', 'usage_guidance', 'price_value', 'side_effects', 'customer_service'];
-  const PRODUCTS = ['prolon_5day', 'prolon_nextgen', 'fast_bar', 'l_pill'];
+  const PRODUCTS = ['renewa_5day', 'renewa_nextgen', 'fuel_bar', 'halden_daily'];
   let recCounter = 0;
   function makeRecord(day, over) {
     recCounter++;
@@ -58,7 +58,7 @@
     const sentiment = over && typeof over.sentiment === 'number' ? over.sentiment : randNormal(rng, 0.1, 0.5);
     const rec = Object.assign({
       id: 'r_' + String(recCounter).padStart(6, '0'), received_at: day + 'T' + String(hour + 5).padStart(2, '0') + ':15:00Z',
-      subject: 'About my order', text: 'I have a question about my ProLon kit and delivery timing.',
+      subject: 'About my order', text: 'I have a question about my Renewa kit and delivery timing.',
       category: CATS[Math.floor(rng() * CATS.length)], subcategory: 'general_question', product: PRODUCTS[Math.floor(rng() * PRODUCTS.length)],
       kit_component: null, lot_number: null, sentiment, sentiment_label: sentiment <= -0.15 ? 'negative' : sentiment >= 0.15 ? 'positive' : 'neutral',
       urgency: 'P2', status: 'resolved', first_response_at: null, resolved_at: null, nps: null, csat: null, customer_id: 'c_' + Math.floor(rng() * 300),
@@ -168,12 +168,12 @@
     for (let t = 0; t < 35; t++) {
       const day = addDays(start, t);
       const recent = t >= 28;
-      for (let i = 0; i < 3; i++) recs.push(makeRecord(day, { category: 'praise', subcategory: 'general_praise', product: 'prolon_5day', sentiment: 0.6, text: 'Loved the program, energy on day four was great.' }));
+      for (let i = 0; i < 3; i++) recs.push(makeRecord(day, { category: 'praise', subcategory: 'general_praise', product: 'renewa_5day', sentiment: 0.6, text: 'Loved the program, energy on day four was great.' }));
       const shipN = recent ? 6 : (rng() < 0.5 ? 1 : 0);
-      for (let i = 0; i < shipN; i++) recs.push(makeRecord(day, { category: 'shipping_fulfillment', subcategory: 'late', product: 'fast_bar', text: 'My package is late and tracking has not moved.' }));
+      for (let i = 0; i < shipN; i++) recs.push(makeRecord(day, { category: 'shipping_fulfillment', subcategory: 'late', product: 'fuel_bar', text: 'My package is late and tracking has not moved.' }));
       if (recent) {
         recs.push(makeRecord(day, { category: 'subscription_billing', subcategory: 'duplicate_charge', product: 'subscription_account', text: 'I was charged twice for the same order this month.' }));
-        if (t >= 31) recs.push(makeRecord(day, { category: 'foreign_material_allergen', subcategory: 'hard_bits', product: 'prolon_nextgen', kit_component: 'soup_minestrone_quinoa', lot_number: 'NG-0426-B', text: 'Found hard bits in the minestrone quinoa soup.' }));
+        if (t >= 31) recs.push(makeRecord(day, { category: 'foreign_material_allergen', subcategory: 'hard_bits', product: 'renewa_nextgen', kit_component: 'soup_minestrone_quinoa', lot_number: 'NG-0426-B', text: 'Found hard bits in the minestrone quinoa soup.' }));
       }
     }
     const res = P.detectEmerging(recs, { asOf: AS_OF });
@@ -505,12 +505,12 @@
       const spike = day >= addDays(AS_OF_DAY, -40) && day <= addDays(AS_OF_DAY, -37);
       if (spike) n = n * 3 + 8;
       for (let i = 0; i < n; i++) recs.push(makeRecord(day, spike ? { category: 'shipping_fulfillment', sentiment: -0.5, text: 'FedEx says delivered but nothing arrived on my porch.' } : {}));
-      if (day >= addDays(AS_OF_DAY, -8)) for (let i = 0; i < 3; i++) recs.push(makeRecord(day, { category: 'missing_damaged', subcategory: 'leaking', kit_component: 'l_drink', text: 'The L-Drink bottle was leaking inside the box.' }));
+      if (day >= addDays(AS_OF_DAY, -8)) for (let i = 0; i < 3; i++) recs.push(makeRecord(day, { category: 'missing_damaged', subcategory: 'leaking', kit_component: 'halden_drink', text: 'The Halden Drink bottle was leaking inside the box.' }));
     }
     recs.push(makeRecord(addDays(AS_OF_DAY, -4), { category: 'adverse_event', serious_ae: true, is_adverse_event: true, urgency: 'P0' }));
     const events = [
       { id: 'E3', from: addDays(AS_OF_DAY, -40), to: addDays(AS_OF_DAY, -37), title: 'Carrier incident', detector: 'volume_zscore', expected: 'daily anomaly z≥3' },
-      { id: 'E8', from: addDays(AS_OF_DAY, -8), to: AS_OF_DAY, title: 'L-Drink leak ramp', detector: 'emerging_unit', expected: "emerging 'new' on missing_damaged/leaking" },
+      { id: 'E8', from: addDays(AS_OF_DAY, -8), to: AS_OF_DAY, title: 'Halden Drink leak ramp', detector: 'emerging_unit', expected: "emerging 'new' on missing_damaged/leaking" },
       { id: 'E10', from: addDays(AS_OF_DAY, -5), to: AS_OF_DAY, title: 'Serious AE received', detector: 'ae_received', expected: 'serious AE in window' },
       { id: 'E7', from: addDays(AS_OF_DAY, -60), to: AS_OF_DAY, title: 'Taste drift', detector: 'sentiment_drift', expected: 'taste_quality index slides' },
       { id: 'EX', from: AS_OF_DAY, to: AS_OF_DAY, title: 'Unknown', detector: 'mystery', expected: '' }
@@ -519,7 +519,7 @@
     const byId = id => res.rows.find(r => r.id === id);
     assert(res.rows.length === 5 && byId('EX').detected === null, 'unmapped detector reports detected=null');
     assert(byId('E3').detected === true && byId('E3').leadDays >= 0 && byId('E3').leadDays <= 3, 'volume spike detected with lead days ' + byId('E3').leadDays);
-    assert(byId('E8').detected === true && /leaking|L-Drink|l_drink/i.test(byId('E8').detail), 'emerging ramp detected: ' + byId('E8').detail);
+    assert(byId('E8').detected === true && /leaking|Halden Drink|halden_drink/i.test(byId('E8').detail), 'emerging ramp detected: ' + byId('E8').detail);
     assert(byId('E10').detected === true, 'AE presence detected');
     assert(byId('E7').detected === false && /slope/.test(byId('E7').detail), 'flat sentiment → drift not detected, detail explains');
     assert(res.evaluated === 4 && near(res.recall, 0.75, 1e-9), 'recall computed over mapped events only (' + res.recall + ')');
@@ -533,8 +533,8 @@
     assert(h1.phrases.indexOf('final sale') >= 0 && !h1.ids.has('new') && !h1.ids.has('min_recent') && h1.text.indexOf('[object') < 0, 'eventHints: phrase collected, status/settings keys skipped');
     const h2 = P.eventHints({ id: 'E2', title: 'BFCM surge', detector: 'anomaly', expected: { metric: 'volume', multiplier: 1.6, category_share: { checkout_website: 0.25 } } });
     assert(h2.ids.has('checkout_website') && !h2.ids.has('volume') && !h2.ids.has('category_share'), 'eventHints: category_share keys become ids, metric/key names do not');
-    const h3 = P.eventHints({ id: 'E6', title: 'Foreign material ramp, lot NG-0426-B', detector: 'emerging', expected: { unit: 'lot', value: 'NG-0426-B', weekly: [1, 6, 11], kit_component: 'soup_minestrone_quinoa', product: 'prolon_nextgen', food_safety: true } });
-    assert(h3.ids.has('NG-0426-B') && h3.ids.has('soup_minestrone_quinoa') && h3.ids.has('prolon_nextgen') && h3.unitType === 'lot', 'eventHints: lot id, kit component and product collected; numbers/booleans ignored');
+    const h3 = P.eventHints({ id: 'E6', title: 'Foreign material ramp, lot NG-0426-B', detector: 'emerging', expected: { unit: 'lot', value: 'NG-0426-B', weekly: [1, 6, 11], kit_component: 'soup_minestrone_quinoa', product: 'renewa_nextgen', food_safety: true } });
+    assert(h3.ids.has('NG-0426-B') && h3.ids.has('soup_minestrone_quinoa') && h3.ids.has('renewa_nextgen') && h3.unitType === 'lot', 'eventHints: lot id, kit component and product collected; numbers/booleans ignored');
     const h4 = P.eventHints({ id: 'E5', title: 'Double-charge bug', detector: 'p1_cluster', expected: { subcategory: 'duplicate_charge', bigram: 'charged twice', urgency: 'P1' } });
     assert(h4.ids.has('duplicate_charge') && h4.phrases.indexOf('charged twice') >= 0 && !h4.ids.has('P1'), 'eventHints: subcategory id and bigram phrase; urgency skipped');
     const h5 = P.eventHints({ id: 'S', title: 'Legacy', detector: 'emerging_unit', expected: "emerging 'new' on missing_damaged/leaking" });
@@ -557,7 +557,7 @@
     const events = [
       { id: 'E9', from: addDays(AS_OF_DAY, -9), to: AS_OF_DAY, title: 'Longevity Starter Pack launch', detector: 'emerging', expected: { unit: 'product', value: 'starter_pack', status: 'new', phrase: 'final sale' } },
       { id: 'E2', from: addDays(AS_OF_DAY, -9), to: AS_OF_DAY, title: 'Surge', detector: 'anomaly', expected: { metric: 'volume', multiplier: 1.6, category_share: { praise: 0.25 } } },
-      { id: 'EM', from: addDays(AS_OF_DAY, -9), to: AS_OF_DAY, title: 'Missing unit', detector: 'emerging', expected: { unit: 'product', value: 'l_protein', status: 'new' } }
+      { id: 'EM', from: addDays(AS_OF_DAY, -9), to: AS_OF_DAY, title: 'Missing unit', detector: 'emerging', expected: { unit: 'product', value: 'halden_protein', status: 'new' } }
     ];
     const res = P.detectorBacktest(recs, events, { now: AS_OF });
     const byId = id => res.rows.find(r => r.id === id);

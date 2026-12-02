@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Products view (SPEC §5 item 4)
+/* Halden Nutrition · Voice of the Customer — Products view (SPEC §5 item 4)
    Segmented product switcher (local state; the global filter bar owns store filters), per-product tiles computed
    through the metrics registry with product-scoped orders, topic mix vs company, sentiment small multiples,
    kit-component bars, lot × week heat-table and top praise / complaint lists.
@@ -306,7 +306,7 @@
         if (hasB) cols.push({ key: 'b', label: bName + ' %' }, { key: 'nb', label: bName + ' n' }, { key: 'index', label: 'Index' });
         return { columns: cols, rows: rows.map(function (r) { return { label: r.label, a: isNum(r.a) ? Math.round(r.a * 10) / 10 : null, na: r.na, b: isNum(r.b) ? Math.round(r.b * 10) / 10 : null, nb: r.nb, index: isNum(r.index) ? Math.round(r.index * 100) / 100 : null }; }) };
       },
-      csvName: 'lnutra-voc-products-topic-mix.csv'
+      csvName: 'halden-voc-products-topic-mix.csv'
     });
   }
 
@@ -358,7 +358,7 @@
         question: 'Weekly mean sentiment index (0–100)', formula: 'mean((sentiment + 1) ÷ 2 × 100) per ISO week; weeks without scored records are gaps',
         render: guarded(gen, function (canvas) { return C ? C.line(canvas, spec) : null; }),
         table: function () { return { columns: [{ key: 'week', label: 'Week' }, { key: 'value', label: 'Sentiment index' }], rows: weeks.map(function (k, i) { return { week: k, value: isNum(data[i]) ? Math.round(data[i] * 10) / 10 : null }; }) }; },
-        csvName: 'lnutra-voc-products-sentiment-' + p.id + '.csv'
+        csvName: 'halden-voc-products-sentiment-' + p.id + '.csv'
       }));
     });
     section.appendChild(grid);
@@ -398,7 +398,7 @@
         return { columns: [{ key: 'component', label: 'Component' }, { key: 'count', label: 'Mentions' }, { key: 'index', label: 'Sentiment index' }, { key: 'neg', label: 'Negative %' }],
           rows: rows.map(function (r) { return { component: label('kit_component', r.component), count: r.count, index: isNum(r.meanSentiment) ? Math.round((r.meanSentiment + 1) / 2 * 100) : null, neg: isNum(r.negShare) ? Math.round(r.negShare * 100) : null }; }) };
       },
-      csvName: 'lnutra-voc-products-components.csv'
+      csvName: 'halden-voc-products-components.csv'
     });
   }
 
@@ -432,7 +432,7 @@
         onclick: function () {
           var cols = [{ key: 'lot', label: 'Lot' }, { key: 'products', label: 'Products' }, { key: 'foodSafety', label: 'Food safety' }].concat(weeks.map(function (k) { return { key: k, label: k }; }), [{ key: 'total', label: 'Total' }]);
           var rows = lots.map(function (l) { var o = { lot: l.lot, products: productNames(l), foodSafety: l.foodSafety ? 'yes' : 'no', total: l.total }; weeks.forEach(function (k) { o[k] = l.weeks[k] || 0; }); return o; });
-          ui().downloadText('lnutra-voc-products-lots.csv', ui().toCsv({ columns: cols, rows: rows }), 'text/csv;charset=utf-8');
+          ui().downloadText('halden-voc-products-lots.csv', ui().toCsv({ columns: cols, rows: rows }), 'text/csv;charset=utf-8');
         }
       }, 'CSV'));
     }

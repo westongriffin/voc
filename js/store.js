@@ -1,4 +1,4 @@
-/* L-Nutra Voice of the Customer — store.js (A1)
+/* Halden Nutrition Voice of the Customer — store.js (A1)
  * Integration hub: records (seed + imported + live), filters, overlays with audit, derived state, settings,
  * saved views and a tiny event emitter. SPEC §4.5. PURE*: loads under jsc; every browser API is guarded and
  * every sibling module (classify, metrics, predict, alerts, db, router) is called only when present.
@@ -82,7 +82,7 @@ window.VOC = window.VOC || {};
       connector: {
         provider_preset: 'gmail', host: 'imap.gmail.com', port: 993, username: '', auth: 'password', folder: 'INBOX', sent_folder: '[Gmail]/Sent Mail',
         agent_addresses: [], poll_interval_s: 300, since: '', max_per_poll: 200, sender_allow: [], sender_deny: [], subject_include: '', subject_exclude: '',
-        skip_autoreplies: true, order_prefix: '#', restricted_recipients: ['Med.Ed@l-nutra.com'], restricted_domains: [], redact_restricted_on_server: true, data_dir: ''
+        skip_autoreplies: true, order_prefix: '#', restricted_recipients: ['Med.Ed@halden-nutrition.com'], restricted_domains: [], redact_restricted_on_server: true, data_dir: ''
       },
       redactRestricted: true,
       predictParams: {},      // Forecast Lab slider state (alpha, beta, gamma, phi, horizon, level) — views/predict.js
@@ -470,7 +470,7 @@ window.VOC = window.VOC || {};
     if (rec.serious_ae) clock = 'medwatch_15bd';
     else if (rec.food_safety && RFR_CLASSES.includes(cls)) clock = 'rfr_24h';
     rec.regulatory_clock = clock;
-    // The 15-business-day serious-AE report is statutory for dietary supplements (L-Pill); on a conventional-food kit or a
+    // The 15-business-day serious-AE report is statutory for dietary supplements (Halden Daily); on a conventional-food kit or a
     // program the same clock tracks a voluntary MedWatch report. RFR is statutory wherever it applies.
     rec.regulatory_clock_basis = clock === 'none' ? null : (clock === 'medwatch_15bd' && cls !== 'supplement' ? 'voluntary' : 'statutory');
     rec.regulatory_deadline = null;

@@ -15,15 +15,15 @@
 
   /* Enums */
   assert(en.label('category', 'taste_quality') === 'Taste & Food Quality', 'label(category)');
-  assert(en.label('product', 'prolon_nextgen') === 'ProLon Next Gen', 'label(product)');
-  assert(en.label('subcategory', 'l_drink_taste') === 'L-Drink taste' && en.label('subcategory', 'hsa_fsa') === 'HSA / FSA', 'subcategory label overrides');
+  assert(en.label('product', 'renewa_nextgen') === 'Renewa Next Gen', 'label(product)');
+  assert(en.label('subcategory', 'halden_drink_taste') === 'Halden Drink taste' && en.label('subcategory', 'hsa_fsa') === 'HSA / FSA', 'subcategory label overrides');
   assert(en.label('subcategory', 'unauthorized_signup') === 'Unauthorized signup', 'subcategory default label');
   assert(en.label('status', 'nope') === 'nope', 'label falls back to id');
   assert(en.list('category').length === 17 && en.list('category')[0].id === 'subscription_billing' && en.list('category')[16].id === 'other_noise', 'list(category) order and size');
   assert(en.list('product').length === 13, 'list(product) size');
   assert(en.subcategories('subscription_billing').length === 9 && en.subcategories('praise')[3].label === 'Next Gen taste', 'subcategories()');
   assert(en.categoryOf('hard_bits') === 'foreign_material_allergen', 'categoryOf');
-  assert(en.productClass('l_pill') === 'supplement' && en.productClass('fast_bar') === 'conventional_food' && en.productClass('guided_health') === 'program' && en.productClass('general') === 'none', 'PRODUCT_CLASS');
+  assert(en.productClass('halden_daily') === 'supplement' && en.productClass('fuel_bar') === 'conventional_food' && en.productClass('coached_health') === 'program' && en.productClass('general') === 'none', 'PRODUCT_CLASS');
   assert(en.SLA_FRT_HOURS.P0 === 1 && en.SLA_FRT_HOURS.P3 === 72, 'SLA_FRT_HOURS');
   assert(en.COMPLAINT_CATEGORIES.length === 10 && en.COMPLAINT_CATEGORIES.indexOf('praise') < 0, 'COMPLAINT_CATEGORIES');
   assert(Object.keys(en.KIT_COMPONENTS).length === 15 && en.KIT_COMPONENTS.nr1 === 'NR-1', 'KIT_COMPONENTS');
@@ -103,9 +103,9 @@
   assert(u.normalizeEmail('  Jane.Doe+promo@Gmail.com ') === 'janedoe@gmail.com' && u.normalizeEmail('Bob+x@Example.org') === 'bob@example.org' && u.normalizeEmail('') === null, 'normalizeEmail');
   var masked = u.maskPii('call 312-555-0199 or jane@x.com about #123456 and 113-1234567-1234567');
   assert(masked.indexOf('312') < 0 && masked.indexOf('jane@') < 0 && masked.indexOf('123456') < 0 && masked.indexOf('[order]') >= 0, 'maskPii');
-  var red = u.redactRecord({ from_name: 'Jane', from_email: 'j@x.com', text: 'my a1c', subject: 'hi', order_id: '#123456', hcp_code: 'HCP-9', lot_number: 'NG-1', category: 'usage_guidance', product: 'l_pill' });
+  var red = u.redactRecord({ from_name: 'Jane', from_email: 'j@x.com', text: 'my a1c', subject: 'hi', order_id: '#123456', hcp_code: 'HCP-9', lot_number: 'NG-1', category: 'usage_guidance', product: 'halden_daily' });
   assert(red.from_name === 'Redacted' && red.from_email === null && red.text.indexOf('restricted') >= 0 && red.subject === '[restricted]' && red.order_id === null && red.hcp_code === null && red.redacted === true, 'redactRecord blanks sender, subject, body, order id and HCP code');
-  assert(red.lot_number === 'NG-1' && red.category === 'usage_guidance' && red.product === 'l_pill', 'redactRecord keeps lot, category and product');
+  assert(red.lot_number === 'NG-1' && red.category === 'usage_guidance' && red.product === 'halden_daily', 'redactRecord keeps lot, category and product');
 
   /* Text */
   var toks = u.tokenize("Day 3 headache, I'm SO hungry! it's a 'test'");

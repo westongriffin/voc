@@ -1,4 +1,4 @@
-/* L-Nutra VoC — js/classify.js (PURE)
+/* Halden Nutrition VoC — js/classify.js (PURE)
  * Text pipeline: preprocess → isNoise → detectLanguage → scoreSentiment → scoreCategories → detectProduct →
  * assessSafety → assignUrgency → extractEntities → flags → identity → defaults (SPEC §4.4, §7).
  * Depends on VOC.lexicon and VOC.rules at call time; uses VOC.util when present with private fallbacks.
@@ -64,9 +64,9 @@ window.VOC = window.VOC || {};
   function sentences(text) { var u = util(); return u && u.sentences ? u.sentences(text) : localSentences(text); }
 
   var LOCAL_PRODUCT_CLASS = {
-    prolon_5day: 'conventional_food', prolon_nextgen: 'conventional_food', prolon_reset: 'conventional_food', prolon_52: 'conventional_food',
-    fast_bar: 'conventional_food', fasting_shake: 'conventional_food', l_protein: 'conventional_food', starter_pack: 'conventional_food',
-    l_pill: 'supplement', guided_health: 'program', lnutra_health: 'program', subscription_account: 'none', general: 'none'
+    renewa_5day: 'conventional_food', renewa_nextgen: 'conventional_food', renewa_reset: 'conventional_food', renewa_52: 'conventional_food',
+    fuel_bar: 'conventional_food', lean_shake: 'conventional_food', halden_protein: 'conventional_food', starter_pack: 'conventional_food',
+    halden_daily: 'supplement', coached_health: 'program', halden_health: 'program', subscription_account: 'none', general: 'none'
   };
   function productClass(productId) {
     var en = window.VOC && VOC.enums;
@@ -77,8 +77,8 @@ window.VOC = window.VOC || {};
   var CATEGORY_IDS = ['subscription_billing', 'checkout_website', 'shipping_fulfillment', 'missing_damaged', 'taste_quality', 'foreign_material_allergen',
     'side_effects', 'adverse_event', 'efficacy_results', 'price_value', 'customer_service', 'hcp_practitioner', 'marketing_email', 'usage_guidance',
     'product_request', 'praise', 'other_noise'];
-  var PRODUCT_IDS = ['prolon_5day', 'prolon_nextgen', 'prolon_reset', 'prolon_52', 'fast_bar', 'fasting_shake', 'l_protein', 'l_pill', 'starter_pack',
-    'guided_health', 'lnutra_health', 'subscription_account', 'general'];
+  var PRODUCT_IDS = ['renewa_5day', 'renewa_nextgen', 'renewa_reset', 'renewa_52', 'fuel_bar', 'lean_shake', 'halden_protein', 'halden_daily', 'starter_pack',
+    'coached_health', 'halden_health', 'subscription_account', 'general'];
 
   /* ------------------------------------------------------------------ */
   /* Precompiled lexicon structures (built lazily once)                  */
@@ -461,7 +461,7 @@ window.VOC = window.VOC || {};
   /* ------------------------------------------------------------------ */
 
   var RE_NOT_PRODUCT = /\b(password|pass ?code|pin|link|email|account|timer|tracker|app|progress|streak|counter|browser|cache|phone|device|router|settings?) reset\b|\breset (my |the |your )?(password|pass ?code|pin|link|email|account|timer|tracker|app|progress|streak|counter|browser|cache|phone|device|router|settings?)\b|\bgold[- ]?bar\b|\bsalad bar\b|\bstatus bar\b|\bprogress bar\b|\bcandy bars?\b|\bprotein shake\b/gi;
-  var KIT_PRODUCTS = { prolon_5day: 1, prolon_nextgen: 1, prolon_reset: 1, prolon_52: 1, starter_pack: 1, general: 1, subscription_account: 1 };
+  var KIT_PRODUCTS = { renewa_5day: 1, renewa_nextgen: 1, renewa_reset: 1, renewa_52: 1, starter_pack: 1, general: 1, subscription_account: 1 };
 
   /**
    * Product from alias table (subject ×1.5); kit component by name; product class from enums.
@@ -491,7 +491,7 @@ window.VOC = window.VOC || {};
     var component = null;
     if (KIT_PRODUCTS[best]) {
       for (var c = 0; c < R.components.length; c++) if (R.components[c].re.test(t) || (subj && R.components[c].re.test(subj))) { component = R.components[c].id; break; }
-      if (component && best === 'general') { best = 'prolon_5day'; bv = 1; }
+      if (component && best === 'general') { best = 'renewa_5day'; bv = 1; }
     }
     return { product: best, product_variant: variants[best] || null, kit_component: component, product_class: productClass(best), score: Math.round(bv * 100) / 100 };
   }
@@ -789,13 +789,13 @@ window.VOC = window.VOC || {};
     var segment = providedSegment;
     if (!segment) {
       if (a.categories.category === 'hcp_practitioner') segment = 'hcp';
-      else if (a.product.product === 'lnutra_health') segment = 'lnh_patient';
+      else if (a.product.product === 'halden_health') segment = 'lnh_patient';
       else if (a.entities.hcp_code) segment = 'hcp_patient';
       else if (a.product.product === 'subscription_account' || a.categories.category === 'subscription_billing') segment = 'subscriber';
       else segment = 'first_time';
     }
     var restricted = a.flags.restricted || segment === 'lnh_patient' || segment === 'hcp_patient';
-    var salesChannel = r.sales_channel || (a.entities.order_id && /^\d{3}-\d{7}-\d{7}$/.test(a.entities.order_id) ? 'amazon' : segment === 'hcp' || segment === 'hcp_patient' ? 'hcp' : segment === 'lnh_patient' ? 'lnutra_health' : 'dtc_web');
+    var salesChannel = r.sales_channel || (a.entities.order_id && /^\d{3}-\d{7}-\d{7}$/.test(a.entities.order_id) ? 'amazon' : segment === 'hcp' || segment === 'hcp_patient' ? 'hcp' : segment === 'lnh_patient' ? 'halden_health' : 'dtc_web');
     var providedCategory = r.category && CATEGORY_IDS.indexOf(r.category) >= 0 ? r.category : null;
     var category = providedCategory || a.categories.category;
     var subcategory = providedCategory ? (r.subcategory || a.categories.subcategory) : a.categories.subcategory;

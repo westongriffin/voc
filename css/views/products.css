@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Products view styles (js/views/products.js)
+/* Halden Nutrition · Voice of the Customer — Products view styles (js/views/products.js)
    Layout only; colors come from tokens. Loaded after css/views.css. */
 
 [data-view="products"] .product-switcher { margin-bottom: var(--sp-5); overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; padding-bottom: 2px; }

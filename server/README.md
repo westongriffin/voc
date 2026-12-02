@@ -1,4 +1,4 @@
-# L-Nutra VoC sidecar (`server/voc_server.py`)
+# Halden Nutrition VoC sidecar (`server/voc_server.py`)
 
 A zero-dependency Python 3.9 process that does two things:
 
@@ -14,14 +14,14 @@ Contents: [Quick start](#quick-start) · [Gmail](#gmail-and-google-workspace) ·
 ```bash
 cd "/path/to/VoC"
 cp server/config.example.json server/config.json      # edit username, folder, since
-security add-generic-password -s voc-mail -a support@l-nutra.com -w   # paste the app password when prompted
+security add-generic-password -s voc-mail -a support@halden-nutrition.com -w   # paste the app password when prompted
 python3 server/voc_server.py
 ```
 
 The server prints something like:
 
 ```
-L-Nutra VoC sidecar 1.0.0
+Halden Nutrition VoC sidecar 1.0.0
 TOKEN    = 3kQ9…
 URL      = http://127.0.0.1:8765/
 MODE     = imap
@@ -49,7 +49,7 @@ Gmail accepts IMAP logins only with an **App Password**, and App Passwords exist
 |---|---|
 | `provider_preset` | `gmail` (or `google_workspace`) |
 | `host` / `port` | `imap.gmail.com` / `993` |
-| `username` | the full address, e.g. `support@l-nutra.com` |
+| `username` | the full address, e.g. `support@halden-nutrition.com` |
 | `folder` | `INBOX`, or a **label** name such as `VoC` or `Support/Reviews` (labels appear as folders over IMAP) |
 | `sent_folder` | `[Gmail]/Sent Mail` (leave empty to skip outbound mail) |
 
@@ -99,9 +99,9 @@ The server reads the secret from, in order:
 **Keychain (recommended)**
 
 ```bash
-security add-generic-password -s voc-mail -a support@l-nutra.com -w        # prompts for the password, hides input
-security find-generic-password -s voc-mail -a support@l-nutra.com -w        # verify (prints it)
-security delete-generic-password -s voc-mail -a support@l-nutra.com         # rotate: delete, then add again
+security add-generic-password -s voc-mail -a support@halden-nutrition.com -w        # prompts for the password, hides input
+security find-generic-password -s voc-mail -a support@halden-nutrition.com -w        # verify (prints it)
+security delete-generic-password -s voc-mail -a support@halden-nutrition.com         # rotate: delete, then add again
 ```
 
 The first lookup from a new terminal may show a Keychain prompt; click **Always Allow** for `security`.
@@ -142,7 +142,7 @@ Logs go to **stderr** with timestamps; the token, URL, mode and data directory g
 
 **Polling.** Every `poll_interval_s` (60–900 s) the poller logs in, `SELECT`s the folder read-only, runs `UID SEARCH UID <last+1>:*` (first pass: `SINCE <since>` or `ALL`), fetches at most `max_per_poll` messages with `UID FETCH (UID INTERNALDATE BODY.PEEK[])`, then the optional `sent_folder` with `direction: "outbound"`. UID positions and `UIDVALIDITY` persist in `state.json`; when a server changes `UIDVALIDITY` the folder is re-scanned from `since`. Errors back off exponentially (doubling from the interval, capped at 30 minutes) and surface as `last_error`.
 
-**Run it in the background** with a `launchd` agent (`~/Library/LaunchAgents/com.l-nutra.voc.plist`) that runs `python3 …/voc_server.py --token "$(cat ~/.voc-token)"`, or with `--once` on a schedule when you only need `live-data.js` refreshed.
+**Run it in the background** with a `launchd` agent (`~/Library/LaunchAgents/com.halden.voc.plist`) that runs `python3 …/voc_server.py --token "$(cat ~/.voc-token)"`, or with `--once` on a schedule when you only need `live-data.js` refreshed.
 
 ## Connecting the site
 
@@ -184,7 +184,7 @@ That is why `data_dir` defaults to `~/Library/Application Support/voc/` (outside
 - **Token on every API call** except `GET /api/health`. Compared in constant time; a new random token per start unless you pass one. `401` for missing or wrong tokens.
 - **No secrets in config.** `config.json` is validated on load and on `POST /api/config`; any key named like a secret is rejected with `400`. String fields (folder names, host, username, regexes, list entries) must not contain control characters (`0x00–0x1f`, `0x7f`): a CR/LF inside a folder name would otherwise be spliced into the IMAP command stream and could turn the read-only session into `STORE`/`EXPUNGE` commands. Non-ASCII folder names are sent as RFC 3501 modified UTF-7. The file is written `0600`.
 - **Read-only mailbox access.** `SELECT … readonly`, `BODY.PEEK[]`; the server never sets `\Seen`, never moves, flags or deletes. Under `--no-poll` no code path opens IMAP: `POST /api/sync` answers `200 {ok:false, reason:"no mailbox configured", detail:"--no-poll …"}`.
-- **Server-side redaction.** Mail to `restricted_recipients` (default `Med.Ed@l-nutra.com`) or matching `restricted_domains` is stored, when `redact_restricted_on_server` is true (default), with: body and subject replaced by markers; sender name `Redacted`, address removed, a 16-hex `from_hash` kept for grouping; every `to`/`cc` address that is not company-owned (the mailbox, `agent_addresses`, `restricted_recipients`) replaced by `<hash>@redacted.invalid`; `message_id`, `in_reply_to`, `references` and `thread_id` replaced by keyed hashes so threads still link; attachment names and MIME types blanked (sizes kept). All hashes are HMAC-SHA256 under a per-install random key stored `0600` at `<data_dir>/salt`, so a known address cannot be confirmed from a stored hash without that file. Client-side redaction in the browser is a display convenience, not access control; keep L-Nutra Health / Med.Ed mail in a separate mailbox or leave server-side redaction on. HIPAA likely applies to L-Nutra Health patient mail; EU/UK senders imply GDPR handling.
+- **Server-side redaction.** Mail to `restricted_recipients` (default `Med.Ed@halden-nutrition.com`) or matching `restricted_domains` is stored, when `redact_restricted_on_server` is true (default), with: body and subject replaced by markers; sender name `Redacted`, address removed, a 16-hex `from_hash` kept for grouping; every `to`/`cc` address that is not company-owned (the mailbox, `agent_addresses`, `restricted_recipients`) replaced by `<hash>@redacted.invalid`; `message_id`, `in_reply_to`, `references` and `thread_id` replaced by keyed hashes so threads still link; attachment names and MIME types blanked (sizes kept). All hashes are HMAC-SHA256 under a per-install random key stored `0600` at `<data_dir>/salt`, so a known address cannot be confirmed from a stored hash without that file. Client-side redaction in the browser is a display convenience, not access control; keep Halden Health / Med.Ed mail in a separate mailbox or leave server-side redaction on. HIPAA likely applies to Halden Health patient mail; EU/UK senders imply GDPR handling.
 - **Same origin, no CORS.** The site is served by the same process, so no `Access-Control-Allow-*` headers exist; `OPTIONS` answers `204` harmlessly. Static responses carry `Cache-Control: no-store` and `X-Content-Type-Options: nosniff`.
 - **Static files.** The request path is percent-decoded and normalized before the deny rules run, so `/./server/config.json`, `/%73erver/config.json` and `/js/../server/config.json` all answer `404` like `/server/config.json`; every dot-file and dot-folder (`.claude/`, `.git`, `.DS_Store`) is `404` too, and no directory is listable (`/js/` answers `404`, `/` still serves `index.html`). `js/live-data.js` is gated as described above.
 - **Bounded, typed input.** Request bodies over 25 MB (2 MB for `/api/ingest`) are rejected; JSON nested too deeply, wrongly typed fields (a numeric `from_email`, a list where a header string belongs, an infinite attachment size) and non-object bodies answer `400` with a JSON error instead of dropping the connection, so a misconfigured webhook sees the problem rather than retrying forever. Report filenames are reduced to `[A-Za-z0-9._-]` and always land under `data_dir/reports/`.

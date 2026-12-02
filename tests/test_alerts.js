@@ -30,7 +30,7 @@
     var frt = o.frt === undefined ? 2 : o.frt;
     var r = {
       id: id, received_at: iso, day_key: dayKey, week_key: u.weekKey(iso), month_key: dayKey.slice(0, 7), subject: o.subject || 'Note', text: o.text || 'Everything is fine, thanks.',
-      from_name: 'Customer', from_email: id + '@example.com', channel: 'email', product: o.product || 'prolon_5day', kit_component: o.kit_component || null,
+      from_name: 'Customer', from_email: id + '@example.com', channel: 'email', product: o.product || 'renewa_5day', kit_component: o.kit_component || null,
       category: o.category || 'praise', subcategory: o.subcategory || 'general_praise', sentiment: o.sentiment === undefined ? 0.5 : o.sentiment,
       sentiment_label: o.label || (o.sentiment !== undefined && o.sentiment < -0.15 ? 'negative' : 'positive'), urgency: o.urgency || 'P2', status: status, is_open: open,
       assignee: o.assignee === undefined ? 'Maya R.' : o.assignee, lot_number: o.lot || null, serious_ae: false, food_safety: !!o.food, is_noise: false, is_adverse_event: false,
@@ -54,7 +54,7 @@
   }
   // E6-style ramp: 12 lot records in the last 7 days, none in the prior 28 — lot, kit component, subcategory and phrases all describe them
   for (var k = 0; k < 12; k++) {
-    records.push(rec('lot_' + k, u.addDays(TODAY, -(k % 7)), { lot: 'NG-0426-B', kit_component: 'soup_minestrone_quinoa', product: 'prolon_nextgen', category: 'foreign_material_allergen', subcategory: 'hard_bits',
+    records.push(rec('lot_' + k, u.addDays(TODAY, -(k % 7)), { lot: 'NG-0426-B', kit_component: 'soup_minestrone_quinoa', product: 'renewa_nextgen', category: 'foreign_material_allergen', subcategory: 'hard_bits',
       sentiment: -0.7, urgency: 'P0', food: true, subject: 'Hard bits in the minestrone quinoa', text: 'Found hard bits like nut shell in the minestrone quinoa soup. Lot NG-0426-B on the box.' }));
   }
   // SLA: 3 open records with no first response past their SLA (one P1), oldest 9 days
@@ -124,13 +124,13 @@
   if (hasPredict) {
     var praiseRecs = [];
     for (var pk = 0; pk < 14; pk++) {
-      praiseRecs.push(rec('praise_' + pk, u.addDays(TODAY, -(pk % 7)), { product: 'l_protein', category: 'praise', subcategory: 'results_praise', sentiment: 0.7, label: 'positive',
-        subject: 'Loving the L-Protein', text: 'Loving the L-Protein shake, great taste and steady energy all week.' }));
+      praiseRecs.push(rec('praise_' + pk, u.addDays(TODAY, -(pk % 7)), { product: 'halden_protein', category: 'praise', subcategory: 'results_praise', sentiment: 0.7, label: 'positive',
+        subject: 'Loving the Halden Protein', text: 'Loving the Halden Protein shake, great taste and steady energy all week.' }));
     }
     var withPraise = records.concat(praiseRecs);
     AL.reset();
     var praiseAlerts = AL.evaluate({ now: nowD, records: withPraise, allRecords: withPraise, byDay: byDay, byWeek: weekly(12, 30, 0), regulatory: { openSerious: [], openFoodSafety: [], deadlines: [] } }, { predict: VOC.predict });
-    var praiseEmerging = praiseAlerts.filter(function (a) { return a.ruleId === 'emerging_unit' && /results_praise|l_protein|praise|l-protein|steady energy|great taste/i.test(a.id + ' ' + a.title); });
+    var praiseEmerging = praiseAlerts.filter(function (a) { return a.ruleId === 'emerging_unit' && /results_praise|halden_protein|praise|halden protein|steady energy|great taste/i.test(a.id + ' ' + a.title); });
     assert(praiseEmerging.length > 0, 'a praise ramp still surfaces as an emerging unit (' + praiseEmerging.map(function (a) { return a.id; }).join(', ') + ')');
     assert(praiseEmerging.every(function (a) { return a.severity === 'info'; }), 'emerging units that are praise or ≥70% positive are capped at info (' + praiseEmerging.map(function (a) { return a.id + '=' + a.severity; }).join(', ') + ')');
     var lotStill = praiseAlerts.filter(function (a) { return a.id === 'emerging_unit:lot:NG-0426-B'; })[0];

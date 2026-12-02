@@ -46,10 +46,10 @@
   assert(p.grid === '#ECE6E0' && p.axis === '#C9C0B8' && p.surface === '#FFFFFF', 'palette reads grid/axis/surface');
   assert(p.surface2 === '#F2EAE5', 'missing token (--surface-2) falls back to the light default');
 
-  assert(C.SLOTS.prolon_5day === 1 && C.SLOTS.subscription_account === 8, 'SLOTS mapping matches spec');
-  assert(C.slotColor('prolon_5day') === '#56A511', 'slotColor prolon_5day → s1');
-  assert(C.slotColor('fast_bar') === '#EB6834', 'slotColor fast_bar → s4');
-  assert(C.slotColor('l_pill') === '#4A3AA7', 'slotColor l_pill → s7');
+  assert(C.SLOTS.renewa_5day === 1 && C.SLOTS.subscription_account === 8, 'SLOTS mapping matches spec');
+  assert(C.slotColor('renewa_5day') === '#56A511', 'slotColor renewa_5day → s1');
+  assert(C.slotColor('fuel_bar') === '#EB6834', 'slotColor fuel_bar → s4');
+  assert(C.slotColor('halden_daily') === '#4A3AA7', 'slotColor halden_daily → s7');
   assert(C.slotColor('general') === '#9AA39E', 'slotColor unknown entity → other');
   assert(C.slotColor('starter_pack') === '#9AA39E', 'slotColor starter_pack → other');
 

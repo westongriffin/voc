@@ -34,30 +34,30 @@
   var asOfMs = Date.parse(AS_OF);
   var DAY = 86400000, HOUR = 3600000;
   var GAP_DAY = '2026-08-02';                       // no records on this CT day → bucket must zero-fill it
-  var PRODUCTS = ['prolon_5day', 'prolon_nextgen', 'prolon_reset', 'fast_bar', 'fasting_shake', 'l_pill', 'subscription_account', 'general'];
+  var PRODUCTS = ['renewa_5day', 'renewa_nextgen', 'renewa_reset', 'fuel_bar', 'lean_shake', 'halden_daily', 'subscription_account', 'general'];
   var CATEGORIES = ['subscription_billing', 'shipping_fulfillment', 'taste_quality', 'side_effects', 'praise', 'usage_guidance', 'price_value', 'customer_service'];
   var SEGMENTS = ['first_time', 'repeat', 'subscriber', 'hcp', 'hcp_patient'];
   var STATUSES = ['resolved', 'resolved', 'resolved', 'resolved', 'open', 'pending', 'new', 'reopened', 'escalated'];
   var URGENCY = ['P0', 'P1', 'P2', 'P2', 'P2', 'P3'];
   var BODIES = {
-    subscription_billing: ['I was charged twice for my ProLon order this month. Please refund the duplicate charge.',
+    subscription_billing: ['I was charged twice for my Renewa order this month. Please refund the duplicate charge.',
       'You charged twice on my card and there is no cancellation link anywhere in the account.',
       'Charged twice again. I want to cancel the subscription and get a refund now.'],
     shipping_fulfillment: ['My box was left on the porch in the heat and the soup bags were warm. Still not arrived for the second kit.',
       'FedEx says delivered but nothing on my porch. The tracking has not moved in four days.',
       'The porch delivery was crushed. Package sat on the porch all afternoon.'],
-    taste_quality: ['The minestrone soup tasted bland and the L-Drink was too sweet. The kale crackers were fine.',
+    taste_quality: ['The minestrone soup tasted bland and the Halden Drink was too sweet. The kale crackers were fine.',
       'Astronaut food honestly. The tomato soup is the only edible thing in the kit.',
       'Next Gen soups taste better than before. Olives are salty but good.'],
     side_effects: ['Day 3 headache and hunger were rough but energy on day 4 was great.',
-      'Felt dizzy and lightheaded on day 2. Is that normal with the fasting shake?',
+      'Felt dizzy and lightheaded on day 2. Is that normal with the lean shake?',
       'Nausea on the first day. Brain fog cleared by day four.'],
     praise: ['Lost 6 lbs and feel lighter. Great customer service from Maya as well.',
       'Delicious bars and the program was easy to follow. Energized and focused.',
       'Best reset I have done. Clarity and energy all week. Thank you team.'],
     usage_guidance: ['Can I drink coffee during the five day program? What about light exercise?',
       'How often should I repeat the cycle? Every month or every quarter?',
-      'Can I take my medications with the L-Pill? My doctor asked me to check.'],
+      'Can I take my medications with the Halden Daily? My doctor asked me to check.'],
     price_value: ['At $40 a day this is too expensive for a monthly cycle. Any bundle discount?',
       'Price increase again. The per day cost is hard to justify without HSA coverage.',
       'Not worth the price for the reset kit. Would buy again with a discount.'],
@@ -102,8 +102,8 @@
       id: 'r_' + String(made + 1).padStart(6, '0'), schema_version: 1, received_at: received, channel: chance(0.7) ? 'email' : 'survey',
       sales_channel: cust.sales_channel, from_name: cust.display_name, from_email: cust.email, subject: cat.replace('_', ' ') + ' question',
       text: pick(BODIES[cat]), language: 'en', has_attachment: false, product: product, product_variant: null,
-      kit_component: cat === 'taste_quality' ? pick(['soup_minestrone', 'l_drink', 'olives', 'kale_crackers']) : null,
-      product_class: product === 'l_pill' ? 'supplement' : 'conventional_food', category: cat, subcategory: 'general_question',
+      kit_component: cat === 'taste_quality' ? pick(['soup_minestrone', 'halden_drink', 'olives', 'kale_crackers']) : null,
+      product_class: product === 'halden_daily' ? 'supplement' : 'conventional_food', category: cat, subcategory: 'general_question',
       secondary_categories: chance(0.15) ? [pick(CATEGORIES)] : [], sentiment: sentiment, sentiment_min: sentiment - 0.1,
       sentiment_label: sentiment >= 0.15 ? 'positive' : sentiment <= -0.15 ? 'negative' : 'neutral',
       nps: nps, rating: chance(0.2) ? 1 + Math.floor(rng() * 5) : null, csat: status === 'resolved' && chance(0.45) ? 1 + Math.floor(rng() * 5) : null,
@@ -125,10 +125,10 @@
   }
   assert(records.length === 200, 'fixture has 200 records');
 
-  var orders = { _total: {}, prolon_5day: {}, prolon_nextgen: {}, prolon_reset: {}, fast_bar: {}, fasting_shake: {}, l_pill: {} };
+  var orders = { _total: {}, renewa_5day: {}, renewa_nextgen: {}, renewa_reset: {}, fuel_bar: {}, lean_shake: {}, halden_daily: {} };
   ['2026-06', '2026-07', '2026-08', '2026-09'].forEach(function (ym) {
-    orders._total[ym] = 2500; orders.prolon_5day[ym] = 1000; orders.prolon_nextgen[ym] = 500; orders.prolon_reset[ym] = 400;
-    orders.fast_bar[ym] = 300; orders.fasting_shake[ym] = 200; orders.l_pill[ym] = 100;
+    orders._total[ym] = 2500; orders.renewa_5day[ym] = 1000; orders.renewa_nextgen[ym] = 500; orders.renewa_reset[ym] = 400;
+    orders.fuel_bar[ym] = 300; orders.lean_shake[ym] = 200; orders.halden_daily[ym] = 100;
   });
   var ctx = {
     now: AS_OF, from: '2026-06-19', to: '2026-09-16', orders: orders,
@@ -245,7 +245,7 @@
 
   /* ---------------- other analytics ---------------- */
   var sov = A.shareOfVoice(records, orders, '2026-06-19', '2026-09-16');
-  var fiveDay = sov.filter(function (r) { return r.product === 'prolon_5day'; })[0];
+  var fiveDay = sov.filter(function (r) { return r.product === 'renewa_5day'; })[0];
   assert(fiveDay && fiveDay.index !== null && isFinite(fiveDay.index) && near(fiveDay.index, fiveDay.mentionShare / fiveDay.orderShare, 1e-9), 'shareOfVoice index = mentionShare / orderShare');
   var general = sov.filter(function (r) { return r.product === 'general'; })[0];
   assert(!general || (general.orders === null && general.index === null), 'shareOfVoice index null without order data');
@@ -268,7 +268,7 @@
   assert(sp && sp.partialCoverage === true && sp.coverageMonths === 2 && sp.coverage && sp.coverage.months.join(',') === '2026-08,2026-09' && sp.coverage.mentions === 10 && sp.coverage.n > 10, 'partial-coverage product: flagged, 2 of 4 months, mention share measured inside its months');
   assert(sp.index !== null && near(sp.index, sp.coverage.mentionShare / sp.coverage.orderShare, 1e-9) && sp.index < naiveSp, 'partial-coverage index = covered mention share / covered order share, below the whole-range ratio (' + sp.index.toFixed(2) + ' vs ' + naiveSp.toFixed(2) + ')');
   assert(ghost && ghost.index === null && ghost.partialCoverage === false && ghost.coverageMonths === 0, 'a product with no orders at all in the range gets index null');
-  assert(sov2.filter(function (r) { return r.product === 'prolon_5day'; })[0].partialCoverage === false, 'other rows unchanged by the partial-coverage product');
+  assert(sov2.filter(function (r) { return r.product === 'renewa_5day'; })[0].partialCoverage === false, 'other rows unchanged by the partial-coverage product');
   assert(A.ordersInRange(orders, '2026-07-01', '2026-07-31', null) === 2500 && near(A.ordersInRange(orders, '2026-07-01', '2026-07-16', null), 2500 * 16 / 31, 1e-6), 'ordersInRange prorates partial months');
   assert(A.ordersInRange(orders, '2026-05-15', '2026-06-15', null) === null, 'ordersInRange is null when a month is missing');
 
@@ -342,7 +342,7 @@
   assert(A.distinctiveTerms([], [], {}).rising.length === 0, 'distinctiveTerms on empty input is empty');
 
   /* ---------------- text-mining hygiene: signatures, names, quoted tails, sentence boundaries ---------------- */
-  var tail = '\n\nRegards,\nSophie Baker\n\nOn Wed, Sep 2, 2026 at 1:05 PM, L-Nutra Customer Care <care@prolonlife.com> wrote:\n> Hi Sophie, thanks for reaching out! Could you share the lot number printed on the box?\n> Best, Maya R.\n\nSent from my iPhone';
+  var tail = '\n\nRegards,\nSophie Baker\n\nOn Wed, Sep 2, 2026 at 1:05 PM, Halden Nutrition Customer Care <care@renewa-kit.com> wrote:\n> Hi Sophie, thanks for reaching out! Could you share the lot number printed on the box?\n> Best, Maya R.\n\nSent from my iPhone';
   var hyg = [];
   for (var hi = 0; hi < 4; hi++) {
     hyg.push({ id: 'h_' + hi, received_at: '2026-09-0' + (hi + 1) + 'T15:00:00Z', from_name: 'Sophie Baker', subject: 'Charged twice', text: 'Charged twice. Refund please. Maya said Sophie Baker gets a refund.' + tail,

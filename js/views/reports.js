@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Reports view (SPEC §5 item 10)
+/* Halden Nutrition · Voice of the Customer — Reports view (SPEC §5 item 10)
  * Weekly / monthly report preview (VOC.report), carried-forward actions (settings.reportActions), print, save to the
  * sidecar, CSV / JSON export, restore from a backup, and the data-quality panel (derived.dq). Touches the DOM only
  * inside mount/update/unmount so the file parses and runs silently under jsc.
@@ -107,7 +107,7 @@
   function exportName(view, ext) {
     var ex = VOC.exporter;
     if (ex && typeof ex.filename === 'function') return ex.filename(view, ext || 'csv');
-    return 'lnutra-voc-' + view + '.' + (ext || 'csv');
+    return 'halden-voc-' + view + '.' + (ext || 'csv');
   }
 
   /* ------------------------------------------------------------------ */
@@ -494,11 +494,11 @@
 
   function reportTitle() {
     var p = st.lastPeriod || periodFor(st.kind);
-    return 'L-Nutra VoC · ' + (st.kind === 'weekly' ? 'Weekly report · ' : 'Monthly report · ') + p.label;
+    return 'Halden Nutrition VoC · ' + (st.kind === 'weekly' ? 'Weekly report · ' : 'Monthly report · ') + p.label;
   }
   function reportFilename(ext) {
     var p = st.lastPeriod || periodFor(st.kind);
-    return 'lnutra-voc-' + st.kind + '-' + (st.kind === 'weekly' ? p.to : monthKeyOf(p.from)) + '.' + ext;
+    return 'halden-voc-' + st.kind + '-' + (st.kind === 'weekly' ? p.to : monthKeyOf(p.from)) + '.' + ext;
   }
   function printableDocument() {
     var rep = VOC.report;

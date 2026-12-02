@@ -1,4 +1,4 @@
-/* L-Nutra Voice of the Customer — db.js (A1)
+/* Halden Nutrition Voice of the Customer — db.js (A1)
  * IndexedDB wrapper ('voc' v1; stores records / overlays / meta, keyPath 'id') with an in-memory Map fallback
  * used when indexedDB is undefined (jsc, private windows) or open() rejects, blocks or exceeds 2 s. SPEC §4.2.
  */

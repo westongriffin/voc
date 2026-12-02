@@ -1,4 +1,4 @@
-/* L-Nutra Voice of the Customer — alerts.js (A1)
+/* Halden Nutrition Voice of the Customer — alerts.js (A1)
  * Alert rules and evaluate(derived): statistical rules through VOC.predict when present (with small local fallbacks)
  * plus rule-based safety/SLA rules. Ack/snooze state persists in localStorage when available. SPEC §4.8. PURE.
  */

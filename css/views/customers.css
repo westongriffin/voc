@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Customers view styles (js/views/customers.js)
+/* Halden Nutrition · Voice of the Customer — Customers view styles (js/views/customers.js)
    Layout only; colors come from tokens. Loaded after css/views.css. */
 
 [data-view="customers"] .customers-segments-section .section-title { margin-top: 0; }

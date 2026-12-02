@@ -1,4 +1,4 @@
-/* L-Nutra Voice of the Customer — narrate.js (H)
+/* Halden Nutrition Voice of the Customer — narrate.js (H)
  * Headline, insight cards, metric explanations, forecast / what-changed sentences, verbatim selection,
  * recommendations and a copy linter (SPEC §4.8). PURE: runs under jsc with no DOM.
  * Copy rules: active voice, ranges not point claims, never the word "will", every statistic carries its n.
@@ -114,7 +114,7 @@ window.VOC = window.VOC || {};
   /**
    * One-line description of the active filters, for footers and card labels.
    * @param {object} derived
-   * @returns {string} e.g. 'Last 30 days (Aug 18 – Sep 16, 2026) · product: ProLon 5-Day · sentiment: negative'
+   * @returns {string} e.g. 'Last 30 days (Aug 18 – Sep 16, 2026) · product: Renewa 5-Day · sentiment: negative'
    */
   function filterContext(derived) {
     var f = derived && derived.filters;

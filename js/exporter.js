@@ -10,7 +10,7 @@
  *   regulatoryCsv(records, {redact, now, all}) → string   AE / food-safety register with clock and deadline
  *   backupJson(store) → string                     { schema_version, exported_at, seed_meta, records (imported only), overlays, settings, orders }
  *   downloadText(filename, text, mime) → Promise<'download'|'clipboard'|'failed'>   (browser only)
- *   filename(view, ext='csv') → 'lnutra-voc-{view}-{YYYYMMDD}.csv'
+ *   filename(view, ext='csv') → 'halden-voc-{view}-{YYYYMMDD}.csv'
  * Additions: RECORD_COLUMNS, REGULATORY_COLUMNS, toCsv(columns, rows), csvCell(v).
  */
 window.VOC = window.VOC || {};
@@ -410,7 +410,7 @@ VOC.exporter = (function () {
   }
 
   /**
-   * Standard export filename: lnutra-voc-{view}-{YYYYMMDD}.{ext} (date in America/Chicago, store clock).
+   * Standard export filename: halden-voc-{view}-{YYYYMMDD}.{ext} (date in America/Chicago, store clock).
    * @param {string} view e.g. 'inbox', 'metrics', 'regulatory', 'backup'
    * @param {string} [ext='csv']
    * @param {{now?: Date|string}} [opts]
@@ -418,7 +418,7 @@ VOC.exporter = (function () {
    */
   function filename(view, ext, opts) {
     var slug = String(view || 'export').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'export';
-    return 'lnutra-voc-' + slug + '-' + yyyymmdd(opts) + '.' + (ext || 'csv').replace(/^\./, '');
+    return 'halden-voc-' + slug + '-' + yyyymmdd(opts) + '.' + (ext || 'csv').replace(/^\./, '');
   }
 
   return {

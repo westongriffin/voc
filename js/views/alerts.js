@@ -1,4 +1,4 @@
-/* L-Nutra · Voice of the Customer — Alerts view (SPEC §5 item 9)
+/* Halden Nutrition · Voice of the Customer — Alerts view (SPEC §5 item 9)
  * Active alerts grouped by severity (Ack / Snooze 24h / Show me), rules with enable toggles and threshold inputs
  * (edits re-evaluate through the store), and a paginated history. Touches the DOM only inside mount/update/unmount.
  */
